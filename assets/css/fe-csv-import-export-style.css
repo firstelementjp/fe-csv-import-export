@@ -1050,12 +1050,24 @@ a.nav-tab:last-of-type {
 
 .fe-csv-import-export-pro-field-row {
 	margin-bottom: 8px;
+	display: flex;
+	align-items: center;
+	gap: 4px;
 }
 
 .fe-csv-import-export-pro-field-row label {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
+}
+
+/* Pro TOTP status */
+.fe-csv-import-export-pro-totp-status-enabled {
+	color: #46b450;
+}
+
+.fe-csv-import-export-pro-totp-status-disabled {
+	color: #1d2327;
 }
 
 /* ==========================================================================
