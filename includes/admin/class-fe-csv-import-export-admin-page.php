@@ -119,11 +119,6 @@ class FE_CSV_Import_Export_Admin_Page {
 				<a href="?page=fe-csv-import-export&tab=import" class="nav-tab <?php echo 'import' === $tab ? 'nav-tab-active' : ''; ?>">
 				<?php esc_html_e( 'Import', 'fe-csv-import-export' ); ?>
 				</a>
-				<?php if ( $can_manage_options ) : ?>
-					<a href="?page=fe-csv-import-export&tab=advanced" class="nav-tab <?php echo 'advanced' === $tab ? 'nav-tab-active' : ''; ?>">
-					<?php esc_html_e( 'Advanced Settings', 'fe-csv-import-export' ); ?>
-					</a>
-				<?php endif; ?>
 				<?php
 					/**
 					 * Fires within the settings page's tab wrapper to add custom navigation tabs.
@@ -135,6 +130,11 @@ class FE_CSV_Import_Export_Admin_Page {
 					 */
 					do_action( 'fe_csv_import_export_settings_tabs', $tab );
 				?>
+				<?php if ( $can_manage_options ) : ?>
+					<a href="?page=fe-csv-import-export&tab=advanced" class="nav-tab <?php echo 'advanced' === $tab ? 'nav-tab-active' : ''; ?>">
+					<?php esc_html_e( 'Advanced Settings', 'fe-csv-import-export' ); ?>
+					</a>
+				<?php endif; ?>
 				<?php
 				// Add license tab directly as default tab (always last).
 				$icon = '';
