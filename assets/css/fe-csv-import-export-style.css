@@ -121,7 +121,7 @@
 	font-size: 21px;
 	font-weight: 500;
 	display: flex;
-	align-items: self-end;
+	align-items: center;
 }
 
 #plugin_header #plugin_header_title span {
@@ -1046,6 +1046,16 @@ a.nav-tab:last-of-type {
 
 .fe-csv-import-export-pro-promo .button:hover {
 	opacity: 1;
+}
+
+.fe-csv-import-export-pro-field-row {
+	margin-bottom: 8px;
+}
+
+.fe-csv-import-export-pro-field-row label {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
 }
 
 /* ==========================================================================
