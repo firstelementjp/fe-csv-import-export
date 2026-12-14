@@ -171,6 +171,8 @@ npm run format         # Prettier
 | 013 | JS       | Import log shows error as `undefined`    | `wp_send_json_error( $string )` places the message under `data`, but the client read `data.error` | In AJAX error handlers, read `data.error \|\| (data.data && (data.data.message \|\| data.data))` to cover both response shapes |
 | 014 | JS       | "No file selected" despite file shown as selected | Drop handler never set `input.files`; completion cleared the input | Assign `input.files` on drop; keep the file selection after import completes |
 | 015 | PHP      | TypeError on import when CSV ID column is empty | `resolve_post_id_and_update_flag()` typed `int` while CSV values are strings | Keep CSV-derived values `string` at the boundary; cast only after emptiness checks |
+| 016 | PHP      | All posts lose author after re-import | Update path wrote display name string into `%d` column; `get_user_by()` never supported display_name | Resolve names via direct `$wpdb->users` lookup on update; drop empty author cells |
+| 017 | PHP      | Zero-valued meta rows vanish on round-trip | Callback-less `array_filter()` drops falsy string `"0"` | Use `array_filter( $arr, 'strlen' )` for non-empty-string semantics |
 
 ## Detailed Documentation
 

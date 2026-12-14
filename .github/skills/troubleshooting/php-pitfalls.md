@@ -133,3 +133,56 @@ Type `int` hints on values read straight from CSV rows will TypeError on empty
 cells — keep them `string` at the boundary and cast only after emptiness checks.
 This also existed since the file was introduced, so test imports with an empty
 ID column (create mode), not only numeric-ID update rows.
+
+## #016 post_author Zeroed on Re-Import (2026-12-14)
+
+**Symptom**: After exporting posts and re-importing the CSV, every updated post
+loses its author (`post_author` becomes 0).
+
+**Cause**: Two stacked bugs:
+
+1. The export writes author **display names**, but `build_post_data_for_update()`
+   copied the raw CSV string into `$post_data['post_author']`. The `%d` write
+   format then coerced the name to 0. Only the insert path resolved names.
+2. The resolution itself never worked anywhere: `get_user_by()` does not
+   support the `display_name` field (`WP_User::get_data_by()` only accepts
+   id/slug/email/login), so the lookup always returned false.
+
+**Fix** (`includes/import/class-fe-csv-import-export-import-persister.php`, v1.1.2):
+
+- `build_post_data_for_update()` now resolves non-empty author values through
+  `resolve_post_author_id()` and drops empty author cells entirely (an empty
+  cell would otherwise zero the author).
+- `find_user_id_by_display_name()` queries `$wpdb->users` directly with a
+  static per-request cache.
+
+**Lesson**:
+
+- Any CSV-written representation must have a symmetric reader; test round
+  trips export → import with real data, not just insert paths.
+- `get_user_by()` supports only id/slug/email/login — display_name lookups
+  need `$wpdb` or `WP_User_Query` with exact-match filtering.
+- Display names are not unique in WordPress; first match wins, so numeric
+  IDs are the only unambiguous author reference.
+
+## #017 Export Drops Zero-Valued Meta Rows (2026-12-14)
+
+**Symptom**: A post with multi-row meta values `["1", "0"]` exports only `1`;
+re-importing silently deletes the `0` row.
+
+**Cause**: `array_filter()` without a callback removes every falsy value —
+including the legitimate string `"0"` — from the meta rows collected for
+pipe-joined export.
+
+**Fix** (`includes/export/class-fe-csv-import-export-export-wp-compatible.php`, v1.1.2):
+
+- Pass `'strlen'` as the callback so only empty strings are dropped.
+  Applied to both meta rows and taxonomy term lists (a term literally named
+  "0" hits the same bug). The Pro Direct SQL export had the same pattern and
+  was fixed in the Pro hotfix.
+
+**Lesson**:
+
+- Never use callback-less `array_filter()` on string data unless dropping
+  `"0"` is intentional. Use `array_filter( $arr, 'strlen' )` for "non-empty
+  string" semantics.
