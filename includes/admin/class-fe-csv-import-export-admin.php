@@ -71,6 +71,7 @@ class FE_CSV_Import_Export_Admin {
 		add_action( 'admin_enqueue_scripts', [ $this->assets, 'enqueue_scripts' ] );
 
 		add_action( 'admin_init', [ $this->settings, 'register_settings' ] );
+		add_action( 'fe_csv_import_export_after_export_settings_fields', [ $this->settings, 'render_export_headers_filter_notice' ] );
 		add_action( 'wp_ajax_fe_csv_import_export_save_advanced_settings', [ $this->ajax, 'ajax_save_advanced_settings' ] );
 		add_action( 'wp_ajax_fe_csv_import_export_pro_manage_license', [ $this->ajax, 'ajax_manage_license' ] );
 	}
