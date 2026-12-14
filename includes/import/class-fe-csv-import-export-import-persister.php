@@ -36,9 +36,9 @@ class FE_CSV_Import_Export_Import_Persister {
 			if ( is_numeric( $author_display_name ) ) {
 				$post_author_id = (int) $author_display_name;
 			} else {
-				$author_user = get_user_by( 'display_name', $author_display_name );
-				if ( $author_user ) {
-					$post_author_id = (int) $author_user->ID;
+				$resolved_user_id = $this->find_user_id_by_display_name( $author_display_name );
+				if ( $resolved_user_id > 0 ) {
+					$post_author_id = $resolved_user_id;
 				} elseif ( get_current_user_id() ) {
 					$post_author_id = (int) get_current_user_id();
 				}
@@ -48,6 +48,39 @@ class FE_CSV_Import_Export_Import_Persister {
 		}
 
 		return $post_author_id;
+	}
+
+	/**
+	 * Find a user ID by exact display name.
+	 *
+	 * The get_user_by() function does not support the display_name field, so the lookup
+	 * queries the users table directly. Display names are not unique in
+	 * WordPress; when multiple users share a name the first match wins.
+	 *
+	 * @since 1.1.2
+	 * @param string $display_name Author display name.
+	 * @return int User ID, or 0 when no user matches.
+	 */
+	private function find_user_id_by_display_name( string $display_name ): int {
+		global $wpdb;
+
+		static $display_name_cache = [];
+
+		if ( array_key_exists( $display_name, $display_name_cache ) ) {
+			return $display_name_cache[ $display_name ];
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Cached in the static array above; user data has no object-cache-backed display name lookup.
+		$user_id = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT ID FROM $wpdb->users WHERE display_name = %s LIMIT 1",
+				$display_name
+			)
+		);
+
+		$display_name_cache[ $display_name ] = $user_id ? (int) $user_id : 0;
+
+		return $display_name_cache[ $display_name ];
 	}
 
 	/**
@@ -206,6 +239,21 @@ class FE_CSV_Import_Export_Import_Persister {
 		foreach ( $post_fields_from_csv as $key => $value ) {
 			$post_data[ $key ] = $value;
 		}
+
+		if ( array_key_exists( 'post_author', $post_data ) ) {
+			$author_value = trim( (string) $post_data['post_author'] );
+			if ( '' === $author_value ) {
+				// An empty author cell would be coerced to 0 by the %d write format;
+				// preserve the existing author instead.
+				unset( $post_data['post_author'] );
+			} else {
+				// The export writes author display names, so resolve them back to
+				// user IDs the same way the insert path does. Without this the raw
+				// display name reaches the %d write format and becomes 0.
+				$post_data['post_author'] = $this->resolve_post_author_id( $author_value );
+			}
+		}
+
 		$post_data['post_modified']     = current_time( 'mysql' );
 		$post_data['post_modified_gmt'] = current_time( 'mysql', true );
 		return $post_data;

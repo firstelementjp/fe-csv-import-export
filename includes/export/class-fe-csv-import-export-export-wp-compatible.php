@@ -261,7 +261,8 @@ class FE_CSV_Import_Export_Export_WP_Compatible extends \FE_CSV_Import_Export_Ex
 									return (string) maybe_serialize( $value );
 								},
 								$values
-							)
+							),
+							'strlen'
 						)
 					) : [];
 					$row[ $header ] = \FE_CSV_Import_Export_Helper::join_pipe_separated_values( $values );
@@ -271,7 +272,7 @@ class FE_CSV_Import_Export_Export_WP_Compatible extends \FE_CSV_Import_Export_Ex
 			if ( ! empty( $this->config['include_taxonomies'] ) ) {
 				foreach ( $taxonomy_names as $taxonomy ) {
 					$values                    = $taxonomy_data[ $post_id ][ $taxonomy ] ?? [];
-					$values                    = array_values( array_unique( array_filter( array_map( 'strval', $values ) ) ) );
+					$values                    = array_values( array_unique( array_filter( array_map( 'strval', $values ), 'strlen' ) ) );
 					$row[ 'tax_' . $taxonomy ] = \FE_CSV_Import_Export_Helper::join_pipe_separated_values( $values );
 				}
 			}
