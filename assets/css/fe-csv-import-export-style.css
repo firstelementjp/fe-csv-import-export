@@ -239,7 +239,7 @@ a.nav-tab:last-of-type {
 
 .fe-csv-import-export-layout {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	gap: 20px;
 	margin-top: 0;
 	box-shadow: 0 2px 0px #e9e9e9;
@@ -319,6 +319,7 @@ a.nav-tab:last-of-type {
 	padding: 2px 0;
 	margin-bottom: 1px;
 	border-radius: 2px;
+	overflow-wrap: anywhere;
 }
 
 .log-entry.log-info {
