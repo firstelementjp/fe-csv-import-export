@@ -121,7 +121,7 @@
 	font-size: 21px;
 	font-weight: 500;
 	display: flex;
-	align-items: self-end;
+	align-items: center;
 }
 
 #plugin_header #plugin_header_title span {

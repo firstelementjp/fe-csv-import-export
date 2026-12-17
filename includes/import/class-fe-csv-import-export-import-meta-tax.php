@@ -255,6 +255,27 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 		$tax_started_at = microtime( true );
 		$this->apply_prepared_taxonomies_for_batch( $wpdb, $items, $context, $dry_run_log, $profile, $diff_rows );
 		$profile['tax_apply'] = (float) ( $profile['tax_apply'] ?? 0.0 ) + microtime( true ) - $tax_started_at;
+
+		if ( ! empty( $context['dry_run'] ) && null !== $diff_rows ) {
+			/**
+			 * Filters the dry run diff rows after post field, meta and
+			 * taxonomy diffs have been merged.
+			 *
+			 * Extensions that persist fields outside the cf_/tax_ pipeline
+			 * (e.g. the Pro ACF integration) can append their own field
+			 * entries keyed by row number:
+			 * $rows[row_number]['fields'][label] = [ 'old' => ?string, 'new' => ?string ].
+			 *
+			 * @since 1.1.1
+			 * @param array $diff_rows Diff rows keyed by CSV row number.
+			 * @param array $items Prepared batch items (post_id, row_number, meta_fields).
+			 * @param array $context Batch context including dry_run flag.
+			 */
+			$filtered = apply_filters( 'fe_csv_import_export_dry_run_diff_rows', $diff_rows, $items, $context );
+			if ( is_array( $filtered ) ) {
+				$diff_rows = $filtered;
+			}
+		}
 	}
 
 	/**

@@ -191,6 +191,12 @@ Use local time, not UTC.
 - `README.md` — Project overview and setup instructions
 - `phpcs.xml.dist` — PHP CodeSniffer configuration
 
+## CSS Ownership Policy
+
+- Free owns styles for elements it renders itself (including the license tab Pro promotion and the header Pro badge).
+- Pro owns styles for its own UI in `assets/css/fe-csv-import-export-pro-admin.css`. New Pro visuals must never be added to the Free stylesheet.
+- Exception during migration: legacy Pro progress rules (`#fe-csv-import-export-pro-export-progress`, `#fe-csv-import-export-pro-ajax-export-progress`) exist in both stylesheets because old Pro releases depend on the Free copies. Once those old Pro versions have aged out (a few releases), delete the duplicates from Free. Keep the two copies byte-identical until then.
+
 ## Documentation Maintenance
 
 - `docs/pro.md` and `docs/ja/pro.md` document Pro version features, but the Pro code lives in the separate `fe-csv-import-export-pro` repository. When the Pro plugin ships a new feature, update both pages here so the docs stay in sync.
