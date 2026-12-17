@@ -275,6 +275,23 @@ abstract class FE_CSV_Import_Export_Export_Base {
 			}
 		}
 
+		// Volatile runtime meta keys carry no content meaning and only create
+		// diff noise on round-trips: WordPress rewrites _edit_lock every time
+		// the editor opens, so the exported value is stale by definition.
+		/**
+		 * Filter the meta keys treated as volatile runtime state.
+		 *
+		 * Volatile keys are excluded from export headers and dropped on import
+		 * because their values change outside the content editing workflow.
+		 *
+		 * @since 1.2.1
+		 * @param array $volatile_meta_keys Meta keys to exclude. Default [ '_edit_lock' ].
+		 */
+		$volatile_meta_keys = apply_filters( 'fe_csv_import_export_volatile_meta_keys', [ '_edit_lock' ] );
+		if ( ! empty( $volatile_meta_keys ) ) {
+			$all_meta_keys = array_values( array_diff( $all_meta_keys, (array) $volatile_meta_keys ) );
+		}
+
 		// Hook for meta key classification.
 		/**
 		 * Filter and classify discovered meta keys

@@ -339,7 +339,8 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 	public function collect_meta_fields_from_row( array $headers, array $data, array $allowed_post_fields ): array {
 		$meta_fields = [];
 
-		$headers_count = count( $headers );
+		$headers_count      = count( $headers );
+		$volatile_meta_keys = (array) apply_filters( 'fe_csv_import_export_volatile_meta_keys', [ '_edit_lock' ] );
 		for ( $j = 0; $j < $headers_count; $j++ ) {
 			$header_name            = $headers[ $j ] ?? '';
 			$header_name_normalized = $this->normalize_field_name( (string) $header_name );
@@ -361,6 +362,12 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 			// Handle regular custom fields (cf_<field> => <field>) ONLY.
 			if ( 0 !== strpos( $header_name_normalized, 'cf_' ) ) {
 				continue; // Skip non-cf_ fields.
+			}
+
+			// Volatile runtime meta (for example _edit_lock) is stale by
+			// definition; drop it even when present in older CSVs.
+			if ( in_array( substr( $header_name_normalized, 3 ), $volatile_meta_keys, true ) ) {
+				continue;
 			}
 
 			$clean_field_name                 = substr( $header_name_normalized, 3 );
