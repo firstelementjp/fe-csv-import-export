@@ -66,6 +66,10 @@ class FE_CSV_Import_Export_Import_Dry_Run_Diff {
 				continue;
 			}
 
+			if ( self::datetime_values_equivalent( $key, $old_value, $new_value ) ) {
+				continue;
+			}
+
 			$diff[ $key ] = [
 				'old' => $old_value,
 				'new' => $new_value,
@@ -73,6 +77,36 @@ class FE_CSV_Import_Export_Import_Dry_Run_Diff {
 		}
 
 		return $diff;
+	}
+
+	/**
+	 * Check whether two datetime column values would store identically.
+	 *
+	 * DATETIME columns (post_date, post_modified and their GMT twins) are
+	 * normalized by MySQL on write: non-zero-padded fragments like
+	 * "2026-02-24 9:13:27" are stored as "2026-02-24 09:13:27", and MySQL
+	 * rejects localized forms outright. Spreadsheets frequently strip the
+	 * zero padding when round-tripping CSVs, so a strict string comparison
+	 * reports noise diffs for values that would be byte-identical after
+	 * import. Comparing canonical timestamps tells the truth about the
+	 * effective end state: equal means no real change, while unparseable
+	 * or genuinely different values still surface as diffs.
+	 *
+	 * @since 1.1.1
+	 * @param string $field wp_posts column name.
+	 * @param string $old_value Currently stored value.
+	 * @param string $new_value Value that would be written.
+	 * @return bool True when both values canonicalize to the same datetime.
+	 */
+	public static function datetime_values_equivalent( string $field, string $old_value, string $new_value ): bool {
+		if ( ! in_array( $field, [ 'post_date', 'post_date_gmt', 'post_modified', 'post_modified_gmt' ], true ) ) {
+			return false;
+		}
+
+		$old_ts = strtotime( $old_value );
+		$new_ts = strtotime( $new_value );
+
+		return false !== $old_ts && false !== $new_ts && $old_ts === $new_ts;
 	}
 
 	/**
