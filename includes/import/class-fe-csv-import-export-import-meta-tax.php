@@ -474,6 +474,17 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 						$term_id,
 						$taxonomy
 					);
+					continue;
+				}
+
+				$virtual_term = FE_CSV_Import_Export_Import_Taxonomy_Util::get_virtual_term_data( (int) $term_id );
+				if ( null !== $virtual_term ) {
+					$dry_run_log[] = sprintf(
+						/* translators: 1: term name, 2: taxonomy name */
+						__( 'New term: %1$s (taxonomy: %2$s, would be created)', 'fe-csv-import-export' ),
+						$virtual_term['name'],
+						$taxonomy
+					);
 				}
 			}
 			return;
@@ -556,7 +567,8 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 					$terms,
 					$taxonomy_format,
 					$taxonomy_format_validation,
-					$term_id_cache
+					$term_id_cache,
+					! $dry_run
 				);
 				$profile['tax_resolve'] = (float) ( $profile['tax_resolve'] ?? 0.0 ) + microtime( true ) - $resolve_started_at;
 
@@ -688,12 +700,15 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 	 * @return array<int, int>
 	 */
 	private function normalize_term_ids_for_comparison( array $term_ids ): array {
+		// Zero means an unresolvable term value and is dropped. Negative IDs are
+		// virtual dry run terms and must be kept so the diff reflects terms that
+		// a real import would create and assign.
 		$term_ids = array_values(
 			array_unique(
 				array_filter(
 					array_map( 'intval', $term_ids ),
 					static function ( int $term_id ): bool {
-						return $term_id > 0;
+						return 0 !== $term_id;
 					}
 				)
 			)
@@ -712,6 +727,7 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 	 * @param string             $taxonomy_format Taxonomy format.
 	 * @param array              $taxonomy_format_validation Taxonomy format validation.
 	 * @param array              $term_id_cache Resolved term ID cache.
+	 * @param bool               $allow_create Whether missing terms may be created.
 	 * @return array<int, int>
 	 */
 	private function resolve_taxonomy_term_ids_with_cache(
@@ -719,7 +735,8 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 		array $terms,
 		string $taxonomy_format,
 		array $taxonomy_format_validation,
-		array &$term_id_cache
+		array &$term_id_cache,
+		bool $allow_create = true
 	): array {
 		$term_ids = [];
 		foreach ( $terms as $term_value ) {
@@ -734,7 +751,8 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 					$taxonomy,
 					$term_value,
 					$taxonomy_format,
-					$taxonomy_format_validation
+					$taxonomy_format_validation,
+					$allow_create
 				);
 			}
 
@@ -754,19 +772,22 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 	 * @param string $term_value Term value.
 	 * @param string $taxonomy_format Taxonomy format.
 	 * @param array  $taxonomy_format_validation Taxonomy format validation.
+	 * @param bool   $allow_create Whether missing terms may be created.
 	 * @return array<int, int>
 	 */
 	public function resolve_term_ids_for_term_value(
 		string $taxonomy,
 		string $term_value,
 		string $taxonomy_format,
-		array $taxonomy_format_validation
+		array $taxonomy_format_validation,
+		bool $allow_create = true
 	): array {
 		$term_ids = $this->get_taxonomy_util()->resolve_term_ids_from_value(
 			$taxonomy,
 			$term_value,
 			$taxonomy_format,
-			$taxonomy_format_validation
+			$taxonomy_format_validation,
+			$allow_create
 		);
 
 		return $term_ids;

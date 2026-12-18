@@ -18,6 +18,33 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class FE_CSV_Import_Export_Import_Taxonomy_Util {
 	/**
+	 * Virtual term registry for dry run resolution, keyed by taxonomy/parent/name.
+	 *
+	 * Static so every consumer in the same request (batch apply, dry run log,
+	 * diff rendering) shares the same negative-ID assignments.
+	 *
+	 * @since 1.1.2
+	 * @var array<string, int>
+	 */
+	private static $virtual_term_ids = [];
+
+	/**
+	 * Virtual term data keyed by negative term ID.
+	 *
+	 * @since 1.1.2
+	 * @var array<int, array{name:string,taxonomy:string,parent:int}>
+	 */
+	private static $virtual_term_data = [];
+
+	/**
+	 * Next negative ID to allocate for a virtual term.
+	 *
+	 * @since 1.1.2
+	 * @var int
+	 */
+	private static $next_virtual_term_id = -1;
+
+	/**
 	 * Analyze term values to determine format type.
 	 *
 	 * @since 0.9.0
@@ -164,16 +191,71 @@ class FE_CSV_Import_Export_Import_Taxonomy_Util {
 	}
 
 	/**
+	 * Determine whether a term ID refers to a virtual dry run term.
+	 *
+	 * @since 1.1.2
+	 * @param int $term_id Term ID.
+	 * @return bool Whether the ID belongs to a virtual term.
+	 */
+	public static function is_virtual_term_id( int $term_id ): bool {
+		return $term_id < 0 && isset( self::$virtual_term_data[ $term_id ] );
+	}
+
+	/**
+	 * Get virtual term data for a negative dry run term ID.
+	 *
+	 * @since 1.1.2
+	 * @param int $term_id Virtual term ID.
+	 * @return array{name:string,taxonomy:string,parent:int}|null Virtual term data or null.
+	 */
+	public static function get_virtual_term_data( int $term_id ): ?array {
+		return self::$virtual_term_data[ $term_id ] ?? null;
+	}
+
+	/**
+	 * Get or allocate a virtual term ID for a not-yet-existing term.
+	 *
+	 * Virtual IDs are negative so they can never collide with real term IDs.
+	 * They exist only for display within a single dry run request and are
+	 * never written to the database.
+	 *
+	 * @since 1.1.2
+	 * @param string $term_name Term name.
+	 * @param string $taxonomy Taxonomy name.
+	 * @param int    $parent_id Parent term ID (may itself be virtual).
+	 * @return int Virtual (negative) term ID.
+	 */
+	private function get_virtual_term_id( string $term_name, string $taxonomy, int $parent_id = 0 ): int {
+		$key = $taxonomy . "\n" . $parent_id . "\n" . $term_name;
+		if ( isset( self::$virtual_term_ids[ $key ] ) ) {
+			return self::$virtual_term_ids[ $key ];
+		}
+
+		$virtual_id                             = self::$next_virtual_term_id--;
+		self::$virtual_term_ids[ $key ]         = $virtual_id;
+		self::$virtual_term_data[ $virtual_id ] = [
+			'name'     => $term_name,
+			'taxonomy' => $taxonomy,
+			'parent'   => $parent_id,
+		];
+
+		return $virtual_id;
+	}
+
+	/**
 	 * Resolve term by name, creating if not found.
 	 *
 	 * @since 0.9.0
 	 * @param string $term_name Term name.
 	 * @param string $taxonomy Taxonomy name.
+	 * @param bool   $allow_create Whether missing terms may be created. Pass false
+	 *                             during dry runs so the database stays unchanged;
+	 *                             a virtual negative term ID is returned instead.
 	 * @return array{valid:bool,term_id:int|null,error:string|null}
 	 */
-	public function resolve_term_by_name( string $term_name, string $taxonomy ): array {
+	public function resolve_term_by_name( string $term_name, string $taxonomy, bool $allow_create = true ): array {
 		if ( $this->should_resolve_hierarchical_path( $term_name, $taxonomy ) ) {
-			return $this->resolve_term_by_path( $term_name, $taxonomy );
+			return $this->resolve_term_by_path( $term_name, $taxonomy, $allow_create );
 		}
 
 		$term = get_term_by( 'name', $term_name, $taxonomy );
@@ -181,6 +263,14 @@ class FE_CSV_Import_Export_Import_Taxonomy_Util {
 			return [
 				'valid'   => true,
 				'term_id' => (int) $term->term_id,
+				'error'   => null,
+			];
+		}
+
+		if ( ! $allow_create ) {
+			return [
+				'valid'   => true,
+				'term_id' => $this->get_virtual_term_id( $term_name, $taxonomy ),
 				'error'   => null,
 			];
 		}
@@ -227,9 +317,10 @@ class FE_CSV_Import_Export_Import_Taxonomy_Util {
 	 * @since 0.9.8
 	 * @param string $term_path Hierarchical term path.
 	 * @param string $taxonomy Taxonomy name.
+	 * @param bool   $allow_create Whether missing terms may be created.
 	 * @return array{valid:bool,term_id:int|null,error:string|null}
 	 */
-	private function resolve_term_by_path( string $term_path, string $taxonomy ): array {
+	private function resolve_term_by_path( string $term_path, string $taxonomy, bool $allow_create = true ): array {
 		$segments = array_values( array_filter( array_map( 'trim', explode( '>', $term_path ) ), 'strlen' ) );
 
 		if ( empty( $segments ) ) {
@@ -244,7 +335,7 @@ class FE_CSV_Import_Export_Import_Taxonomy_Util {
 		$resolved_term = null;
 
 		foreach ( $segments as $segment ) {
-			$resolved_term = $this->resolve_term_in_parent( $segment, $taxonomy, $parent_id );
+			$resolved_term = $this->resolve_term_in_parent( $segment, $taxonomy, $parent_id, $allow_create );
 
 			if ( ! $resolved_term['valid'] ) {
 				return $resolved_term;
@@ -263,28 +354,40 @@ class FE_CSV_Import_Export_Import_Taxonomy_Util {
 	 * @param string $term_name Term name.
 	 * @param string $taxonomy Taxonomy name.
 	 * @param int    $parent_id Parent term ID.
+	 * @param bool   $allow_create Whether missing terms may be created.
 	 * @return array{valid:bool,term_id:int|null,error:string|null}
 	 */
-	private function resolve_term_in_parent( string $term_name, string $taxonomy, int $parent_id ): array {
-		$existing_terms = get_terms(
-			[
-				'taxonomy'   => $taxonomy,
-				'hide_empty' => false,
-				'name'       => $term_name,
-				'parent'     => $parent_id,
-			]
-		);
+	private function resolve_term_in_parent( string $term_name, string $taxonomy, int $parent_id, bool $allow_create = true ): array {
+		// A negative parent is a virtual dry run term, so no real term can exist under it.
+		if ( $parent_id >= 0 ) {
+			$existing_terms = get_terms(
+				[
+					'taxonomy'   => $taxonomy,
+					'hide_empty' => false,
+					'name'       => $term_name,
+					'parent'     => $parent_id,
+				]
+			);
 
-		if ( ! is_wp_error( $existing_terms ) && ! empty( $existing_terms ) ) {
-			$term = reset( $existing_terms );
+			if ( ! is_wp_error( $existing_terms ) && ! empty( $existing_terms ) ) {
+				$term = reset( $existing_terms );
 
-			if ( $term instanceof \WP_Term ) {
-				return [
-					'valid'   => true,
-					'term_id' => (int) $term->term_id,
-					'error'   => null,
-				];
+				if ( $term instanceof \WP_Term ) {
+					return [
+						'valid'   => true,
+						'term_id' => (int) $term->term_id,
+						'error'   => null,
+					];
+				}
 			}
+		}
+
+		if ( ! $allow_create ) {
+			return [
+				'valid'   => true,
+				'term_id' => $this->get_virtual_term_id( $term_name, $taxonomy, $parent_id ),
+				'error'   => null,
+			];
 		}
 
 		$created = wp_insert_term(
@@ -318,16 +421,19 @@ class FE_CSV_Import_Export_Import_Taxonomy_Util {
 	 * @param string $term_value Term value.
 	 * @param string $taxonomy_format Taxonomy format.
 	 * @param array  $taxonomy_format_validation Taxonomy format validation data.
+	 * @param bool   $allow_create Whether missing terms may be created. Pass false
+	 *                             during dry runs so the database stays unchanged.
 	 * @return array<int, int>
 	 */
 	public function resolve_term_ids_from_value(
 		string $taxonomy,
 		string $term_value,
 		string $taxonomy_format,
-		array $taxonomy_format_validation
+		array $taxonomy_format_validation,
+		bool $allow_create = true
 	): array {
 		if ( 'name' === $taxonomy_format && $this->should_resolve_hierarchical_path( $term_value, $taxonomy ) ) {
-			return $this->resolve_term_ids_from_path( $term_value, $taxonomy );
+			return $this->resolve_term_ids_from_path( $term_value, $taxonomy, $allow_create );
 		}
 
 		if ( 'id' === $taxonomy_format ) {
@@ -338,7 +444,7 @@ class FE_CSV_Import_Export_Import_Taxonomy_Util {
 				isset( $taxonomy_format_validation[ $taxonomy ] ) &&
 				! empty( $taxonomy_format_validation[ $taxonomy ]['mixed'] )
 				) {
-					$name_result = $this->resolve_term_by_name( $term_value, $taxonomy );
+					$name_result = $this->resolve_term_by_name( $term_value, $taxonomy, $allow_create );
 					if ( $name_result['valid'] ) {
 						return [ (int) $name_result['term_id'] ];
 					}
@@ -355,7 +461,7 @@ class FE_CSV_Import_Export_Import_Taxonomy_Util {
 			return [];
 		}
 
-		$name_result = $this->resolve_term_by_name( $term_value, $taxonomy );
+		$name_result = $this->resolve_term_by_name( $term_value, $taxonomy, $allow_create );
 		if ( $name_result['valid'] ) {
 			return [ (int) $name_result['term_id'] ];
 		}
@@ -372,9 +478,10 @@ class FE_CSV_Import_Export_Import_Taxonomy_Util {
 	 * @since 0.9.8
 	 * @param string $term_path Hierarchical term path.
 	 * @param string $taxonomy Taxonomy name.
+	 * @param bool   $allow_create Whether missing terms may be created.
 	 * @return array<int, int>
 	 */
-	private function resolve_term_ids_from_path( string $term_path, string $taxonomy ): array {
+	private function resolve_term_ids_from_path( string $term_path, string $taxonomy, bool $allow_create = true ): array {
 		$segments = array_values( array_filter( array_map( 'trim', explode( '>', $term_path ) ), 'strlen' ) );
 
 		if ( empty( $segments ) ) {
@@ -385,7 +492,7 @@ class FE_CSV_Import_Export_Import_Taxonomy_Util {
 		$parent_id    = 0;
 
 		foreach ( $segments as $segment ) {
-			$resolved_term = $this->resolve_term_in_parent( $segment, $taxonomy, $parent_id );
+			$resolved_term = $this->resolve_term_in_parent( $segment, $taxonomy, $parent_id, $allow_create );
 
 			if ( ! $resolved_term['valid'] || empty( $resolved_term['term_id'] ) ) {
 				return [];

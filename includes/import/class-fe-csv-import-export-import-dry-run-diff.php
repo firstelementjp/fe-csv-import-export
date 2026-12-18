@@ -273,6 +273,16 @@ class FE_CSV_Import_Export_Import_Dry_Run_Diff {
 			$term = get_term( (int) $term_id, $taxonomy );
 			if ( $term && ! is_wp_error( $term ) ) {
 				$names[] = (string) $term->name;
+				continue;
+			}
+
+			// Negative IDs are virtual terms allocated during dry run resolution;
+			// they represent terms that a real import would create.
+			$virtual_term = class_exists( 'FE_CSV_Import_Export_Import_Taxonomy_Util' )
+				? FE_CSV_Import_Export_Import_Taxonomy_Util::get_virtual_term_data( (int) $term_id )
+				: null;
+			if ( null !== $virtual_term ) {
+				$names[] = (string) $virtual_term['name'];
 			} else {
 				$names[] = '#' . (int) $term_id;
 			}

@@ -186,3 +186,44 @@ pipe-joined export.
 - Never use callback-less `array_filter()` on string data unless dropping
   `"0"` is intentional. Use `array_filter( $arr, 'strlen' )` for "non-empty
   string" semantics.
+
+## #018 Dry Run Created Missing Terms for Real (2026-12-18)
+
+**Symptom**: Running an import in dry run mode still inserted missing taxonomy
+terms into the database (including whole hierarchical parent chains). The
+terms were never assigned to posts, so they lingered as unused terms even when
+the user decided not to run the real import.
+
+**Cause**: Term resolution (`resolve_term_by_name()` / `resolve_term_in_parent()`
+in the taxonomy util) called `wp_insert_term()` unconditionally. The batched
+apply phase resolves term names for both real and dry run imports — dry runs
+need the resolved IDs for log and diff output — so resolution ran with full
+write side effects. The Pro ACF taxonomy field resolution had the same problem.
+
+**Fix** (v1.1.2 / Pro v1.2.1):
+
+- Threaded an `$allow_create` flag from the batch context (`! $dry_run`)
+  through every resolution layer down to the two `wp_insert_term()` call sites.
+- In no-create mode, missing terms resolve to virtual negative IDs allocated
+  per request (static registry keyed by taxonomy/parent/name). Negative IDs
+  can never collide with real term IDs and never reach `wp_set_post_terms()`
+  because dry runs never write.
+- Display layers (`resolve_term_names()`, dry run log) resolve negative IDs
+  back to their names via the registry; the dry run log marks them as
+  "New term: ... (would be created)".
+- `normalize_term_ids_for_comparison()` had to keep negative IDs (`0 !==` instead
+  of `> 0`) or diff entries for rows assigning only new terms would vanish.
+- Pro ACF taxonomy normalization sets a per-row dry run flag and passes
+  `$allow_create = false` the same way. ACF taxonomy values are not shown in
+  the diff (complex types return null entries), so virtual IDs there are
+  simply discarded.
+
+**Lesson**:
+
+- Any resolution/lookup helper with a create-if-missing side effect must take
+  the import mode into account; "read-only" dry runs share the same resolution
+  code path as real imports.
+- When a placeholder identity is needed for not-yet-existing entities, negative
+  integer IDs are a compact encoding that survives `int`-typed pipelines — but
+  every downstream filter/comparison (`> 0` checks, `array_filter`) must be
+  audited for negative-pass-through behavior.
