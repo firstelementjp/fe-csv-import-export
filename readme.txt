@@ -4,7 +4,7 @@ Tags: csv, import, export, custom post types, custom fields
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -134,6 +134,15 @@ No. The free version works on its own. A Pro version is available separately for
 4. License management and Pro version features
 
 == Changelog ==
+
+= 1.1.2 =
+
+* **Fixed author and custom field data loss on round-trip imports** - Re-importing an exported CSV no longer strips post authors or deletes custom field rows whose value is zero.
+* **Dry Run improvements** - Datetime columns no longer produce false diffs after spreadsheet round-trips, and test runs no longer create missing terms; terms that would be created are marked in the log.
+* **Dry Runs no longer require step-up authentication** - When Pro execution password or re-authentication is enabled, test imports skip the prompt because they never modify data.
+* **Excluded volatile edit lock meta** - `_edit_lock` is no longer exported or imported; the exclusion list is filterable.
+* **UI refinements** - Balanced two-column layout, export column customization notices, and minor header/tab polish.
+* Updated development dependencies for security.
 
 = 1.1.1 =
 

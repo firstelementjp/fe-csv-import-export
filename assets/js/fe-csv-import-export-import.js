@@ -302,6 +302,9 @@ function pollImportLogs() {
 		enable_logs: currentEnableLogs,
 		after_id: String(importLogLastId),
 		limit: '200',
+		// Dry run sessions carry no server-side security grant, so the flag
+		// lets the pre-import authentication filter allow these read-only polls.
+		dry_run: currentDryRun,
 	});
 
 	importLogPollingPromise = fetch(feCsvImportExport.ajaxUrl, {

@@ -1,5 +1,29 @@
 # 📋 Changelog
 
+## [1.1.2] - 2026-12-18
+
+### 🐛 Bug Fixes
+
+- **Fixed author loss when re-importing exported CSVs** - Exports write author display names, but the import update path coerced the raw string into the numeric author field, resetting every updated post to author ID 0. Display names are now resolved back to user IDs on import, and empty cells preserve the existing author.
+- **Fixed zero-valued custom field rows being dropped on export** - Multi-row meta values such as `["1", "0"]` exported only the non-zero rows because a falsy-value filter discarded the legitimate string `"0"`, so re-importing silently deleted those rows.
+- **Fixed false Dry Run diffs on datetime columns** - Spreadsheets strip zero padding when round-tripping CSVs (e.g. `09:13:27` becoming `9:13:27`), which made nearly every row look changed. Datetime columns are now canonicalized before comparison, matching what MySQL would actually store.
+- **Excluded volatile edit lock meta from export and import** - `_edit_lock` is runtime state rewritten every time the editor opens, so round-tripping it only produced meaningless diff noise. The exclusion list can be customized with the new `fe_csv_import_export_volatile_meta_keys` filter, and import drops matching `cf_` columns so older CSVs remain safe to reuse.
+- **Dry Runs no longer create missing terms** - Term resolution created missing taxonomy terms (including whole hierarchical parent chains) even during test imports, leaving unassigned terms behind. Resolution is now write-free during Dry Runs; the log marks such entries as "New term: ... (would be created)" and the diff still shows exactly what a real import would assign.
+- **Dry Runs no longer require step-up authentication** - When the Pro execution password or re-authentication (password/authenticator) is enabled, test imports no longer prompt for credentials because they never modify data. The prompt still appears for the actual import.
+
+### 🎨 UI Improvements
+
+- **Balanced the two-column settings layout** - The settings and log columns now keep equal widths regardless of content.
+- **Filter customization notices** - The export settings screen now shows a warning when code hooked into `fe_csv_import_export_export_headers` alters the exported columns, listing added/removed columns so accidental changes (such as dropping the required `ID` column) are visible.
+- Minor polish: vertically centered header title, reordered settings tabs so extension tabs appear before Advanced Settings, and warning-style highlighting for customization notices.
+
+### 🔧 Maintenance
+
+- Added the `fe_csv_import_export_dry_run_diff_rows` filter so extensions (notably the Pro ACF integration) can contribute their own field comparisons to the Dry Run diff.
+- Updated development dependencies for security (`serialize-javascript` and related Dependabot alerts) and dropped the unused `@wordpress/scripts` dependency.
+
+---
+
 ## [1.1.1] - 2026-11-27
 
 ### 🐛 Bug Fixes

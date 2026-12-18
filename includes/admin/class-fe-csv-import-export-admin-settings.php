@@ -663,4 +663,120 @@ class FE_CSV_Import_Export_Admin_Settings {
 		</dl>
 		<?php
 	}
+	/**
+	 * Render a notice when the export_headers filter customizes export columns.
+	 *
+	 * Hooked to fe_csv_import_export_after_export_settings_fields. Compares the
+	 * default headers with the filter-applied headers and lists which columns
+	 * the customization removes or adds, so administrators can tell at a glance
+	 * that a code-level customization is active and what it changes.
+	 *
+	 * @since 1.1.2
+	 * @return void
+	 */
+	public function render_export_headers_filter_notice() {
+		if ( ! has_filter( 'fe_csv_import_export_export_headers' ) ) {
+			return;
+		}
+
+		$summary = $this->build_export_headers_filter_summary();
+		?>
+		<dl>
+			<dt><?php esc_html_e( 'Column Customization', 'fe-csv-import-export' ); ?></dt>
+			<dd>
+				<p class="description fe-csv-import-export-hook-active-description">
+					<?php esc_html_e( 'Hook-based customization is active. Export columns are modified by code (fe_csv_import_export_export_headers).', 'fe-csv-import-export' ); ?>
+				</p>
+				<?php if ( null !== $summary ) : ?>
+					<?php if ( ! empty( $summary['removed'] ) ) : ?>
+						<p class="description">
+							<strong><?php esc_html_e( 'Removed columns:', 'fe-csv-import-export' ); ?></strong>
+							<?php echo esc_html( $this->format_column_list_for_display( $summary['removed'] ) ); ?>
+						</p>
+					<?php endif; ?>
+					<?php if ( ! empty( $summary['added'] ) ) : ?>
+						<p class="description">
+							<strong><?php esc_html_e( 'Added columns:', 'fe-csv-import-export' ); ?></strong>
+							<?php echo esc_html( $this->format_column_list_for_display( $summary['added'] ) ); ?>
+						</p>
+					<?php endif; ?>
+					<?php if ( empty( $summary['removed'] ) && empty( $summary['added'] ) ) : ?>
+						<p class="description">
+							<?php esc_html_e( 'The filter is registered but does not change the column set for this post type.', 'fe-csv-import-export' ); ?>
+						</p>
+					<?php endif; ?>
+					<p class="description">
+						<?php
+						printf(
+							/* translators: 1: number of exported columns, 2: number of default columns, 3: post type used for the preview */
+							esc_html__( 'Preview for post type "%3$s": %1$d columns exported (default: %2$d).', 'fe-csv-import-export' ),
+							(int) count( $summary['filtered'] ),
+							(int) count( $summary['baseline'] ),
+							esc_html( $summary['post_type'] )
+						);
+						?>
+					</p>
+				<?php endif; ?>
+			</dd>
+		</dl>
+		<?php
+	}
+
+	/**
+	 * Build the export header customization summary for a reference configuration.
+	 *
+	 * Uses the first public post type (the default selection of the export
+	 * form) with taxonomy and custom field output enabled. Returns null when
+	 * the summary cannot be computed, in which case only the generic notice
+	 * is shown.
+	 *
+	 * @since 1.1.2
+	 * @return array{baseline:string[],filtered:string[],removed:string[],added:string[],post_type:string}|null
+	 */
+	private function build_export_headers_filter_summary(): ?array {
+		if ( ! class_exists( 'FE_CSV_Import_Export_Export_WP_Compatible' ) ) {
+			return null;
+		}
+
+		$post_types = get_post_types( [ 'public' => true ], 'names' );
+		$post_type  = is_array( $post_types ) && ! empty( $post_types ) ? (string) reset( $post_types ) : 'post';
+		$config     = [
+			'post_type'             => $post_type,
+			'post_status'           => 'publish',
+			'export_scope'          => 'all',
+			'include_taxonomies'    => true,
+			'include_custom_fields' => true,
+			'include_private_meta'  => true,
+		];
+
+		try {
+			$export  = new FE_CSV_Import_Export_Export_WP_Compatible( $config );
+			$summary = $export->get_headers_filter_customization( $config, 'wp_compatible' );
+		} catch ( Throwable $e ) {
+			return null;
+		}
+
+		$summary['post_type'] = $post_type;
+		return $summary;
+	}
+
+	/**
+	 * Format a list of column names for compact display, capping the count.
+	 *
+	 * @since 1.1.2
+	 * @param string[] $columns Column names.
+	 * @param int      $max Maximum number of names to show before truncating.
+	 * @return string Comma-separated display string.
+	 */
+	private function format_column_list_for_display( array $columns, int $max = 20 ): string {
+		$shown = array_slice( $columns, 0, $max );
+		$text  = implode( ', ', $shown );
+		$rest  = count( $columns ) - count( $shown );
+		if ( $rest > 0 ) {
+			/* translators: %d: number of additional columns not shown */
+			$text .= sprintf( __( ' (+%d more)', 'fe-csv-import-export' ), $rest );
+		}
+		return $text;
+	}
 }
+

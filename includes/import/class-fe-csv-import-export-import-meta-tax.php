@@ -255,6 +255,27 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 		$tax_started_at = microtime( true );
 		$this->apply_prepared_taxonomies_for_batch( $wpdb, $items, $context, $dry_run_log, $profile, $diff_rows );
 		$profile['tax_apply'] = (float) ( $profile['tax_apply'] ?? 0.0 ) + microtime( true ) - $tax_started_at;
+
+		if ( ! empty( $context['dry_run'] ) && null !== $diff_rows ) {
+			/**
+			 * Filters the dry run diff rows after post field, meta and
+			 * taxonomy diffs have been merged.
+			 *
+			 * Extensions that persist fields outside the cf_/tax_ pipeline
+			 * (e.g. the Pro ACF integration) can append their own field
+			 * entries keyed by row number:
+			 * $rows[row_number]['fields'][label] = [ 'old' => ?string, 'new' => ?string ].
+			 *
+			 * @since 1.1.1
+			 * @param array $diff_rows Diff rows keyed by CSV row number.
+			 * @param array $items Prepared batch items (post_id, row_number, meta_fields).
+			 * @param array $context Batch context including dry_run flag.
+			 */
+			$filtered = apply_filters( 'fe_csv_import_export_dry_run_diff_rows', $diff_rows, $items, $context );
+			if ( is_array( $filtered ) ) {
+				$diff_rows = $filtered;
+			}
+		}
 	}
 
 	/**
@@ -318,7 +339,8 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 	public function collect_meta_fields_from_row( array $headers, array $data, array $allowed_post_fields ): array {
 		$meta_fields = [];
 
-		$headers_count = count( $headers );
+		$headers_count      = count( $headers );
+		$volatile_meta_keys = (array) apply_filters( 'fe_csv_import_export_volatile_meta_keys', [ '_edit_lock' ] );
 		for ( $j = 0; $j < $headers_count; $j++ ) {
 			$header_name            = $headers[ $j ] ?? '';
 			$header_name_normalized = $this->normalize_field_name( (string) $header_name );
@@ -340,6 +362,12 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 			// Handle regular custom fields (cf_<field> => <field>) ONLY.
 			if ( 0 !== strpos( $header_name_normalized, 'cf_' ) ) {
 				continue; // Skip non-cf_ fields.
+			}
+
+			// Volatile runtime meta (for example _edit_lock) is stale by
+			// definition; drop it even when present in older CSVs.
+			if ( in_array( substr( $header_name_normalized, 3 ), $volatile_meta_keys, true ) ) {
+				continue;
 			}
 
 			$clean_field_name                 = substr( $header_name_normalized, 3 );
@@ -446,6 +474,17 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 						$term_id,
 						$taxonomy
 					);
+					continue;
+				}
+
+				$virtual_term = FE_CSV_Import_Export_Import_Taxonomy_Util::get_virtual_term_data( (int) $term_id );
+				if ( null !== $virtual_term ) {
+					$dry_run_log[] = sprintf(
+						/* translators: 1: term name, 2: taxonomy name */
+						__( 'New term: %1$s (taxonomy: %2$s, would be created)', 'fe-csv-import-export' ),
+						$virtual_term['name'],
+						$taxonomy
+					);
 				}
 			}
 			return;
@@ -528,7 +567,8 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 					$terms,
 					$taxonomy_format,
 					$taxonomy_format_validation,
-					$term_id_cache
+					$term_id_cache,
+					! $dry_run
 				);
 				$profile['tax_resolve'] = (float) ( $profile['tax_resolve'] ?? 0.0 ) + microtime( true ) - $resolve_started_at;
 
@@ -660,12 +700,15 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 	 * @return array<int, int>
 	 */
 	private function normalize_term_ids_for_comparison( array $term_ids ): array {
+		// Zero means an unresolvable term value and is dropped. Negative IDs are
+		// virtual dry run terms and must be kept so the diff reflects terms that
+		// a real import would create and assign.
 		$term_ids = array_values(
 			array_unique(
 				array_filter(
 					array_map( 'intval', $term_ids ),
 					static function ( int $term_id ): bool {
-						return $term_id > 0;
+						return 0 !== $term_id;
 					}
 				)
 			)
@@ -684,6 +727,7 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 	 * @param string             $taxonomy_format Taxonomy format.
 	 * @param array              $taxonomy_format_validation Taxonomy format validation.
 	 * @param array              $term_id_cache Resolved term ID cache.
+	 * @param bool               $allow_create Whether missing terms may be created.
 	 * @return array<int, int>
 	 */
 	private function resolve_taxonomy_term_ids_with_cache(
@@ -691,7 +735,8 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 		array $terms,
 		string $taxonomy_format,
 		array $taxonomy_format_validation,
-		array &$term_id_cache
+		array &$term_id_cache,
+		bool $allow_create = true
 	): array {
 		$term_ids = [];
 		foreach ( $terms as $term_value ) {
@@ -706,7 +751,8 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 					$taxonomy,
 					$term_value,
 					$taxonomy_format,
-					$taxonomy_format_validation
+					$taxonomy_format_validation,
+					$allow_create
 				);
 			}
 
@@ -726,19 +772,22 @@ class FE_CSV_Import_Export_Import_Meta_Tax {
 	 * @param string $term_value Term value.
 	 * @param string $taxonomy_format Taxonomy format.
 	 * @param array  $taxonomy_format_validation Taxonomy format validation.
+	 * @param bool   $allow_create Whether missing terms may be created.
 	 * @return array<int, int>
 	 */
 	public function resolve_term_ids_for_term_value(
 		string $taxonomy,
 		string $term_value,
 		string $taxonomy_format,
-		array $taxonomy_format_validation
+		array $taxonomy_format_validation,
+		bool $allow_create = true
 	): array {
 		$term_ids = $this->get_taxonomy_util()->resolve_term_ids_from_value(
 			$taxonomy,
 			$term_value,
 			$taxonomy_format,
-			$taxonomy_format_validation
+			$taxonomy_format_validation,
+			$allow_create
 		);
 
 		return $term_ids;

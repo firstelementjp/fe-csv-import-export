@@ -275,6 +275,23 @@ abstract class FE_CSV_Import_Export_Export_Base {
 			}
 		}
 
+		// Volatile runtime meta keys carry no content meaning and only create
+		// diff noise on round-trips: WordPress rewrites _edit_lock every time
+		// the editor opens, so the exported value is stale by definition.
+		/**
+		 * Filter the meta keys treated as volatile runtime state.
+		 *
+		 * Volatile keys are excluded from export headers and dropped on import
+		 * because their values change outside the content editing workflow.
+		 *
+		 * @since 1.2.1
+		 * @param array $volatile_meta_keys Meta keys to exclude. Default [ '_edit_lock' ].
+		 */
+		$volatile_meta_keys = apply_filters( 'fe_csv_import_export_volatile_meta_keys', [ '_edit_lock' ] );
+		if ( ! empty( $volatile_meta_keys ) ) {
+			$all_meta_keys = array_values( array_diff( $all_meta_keys, (array) $volatile_meta_keys ) );
+		}
+
 		// Hook for meta key classification.
 		/**
 		 * Filter and classify discovered meta keys
@@ -376,6 +393,34 @@ abstract class FE_CSV_Import_Export_Export_Base {
 	 * @return string[] Complete CSV headers.
 	 */
 	protected function get_complete_headers( array $config, array $query_spec = [], string $context = 'standard' ) {
+		$headers = $this->build_complete_headers_without_filter( $config, $query_spec );
+
+		/**
+		 * Filter complete CSV headers
+		 *
+		 * Allows developers to modify the complete CSV headers before export.
+		 * This filter is applied after all header types are combined.
+		 *
+		 * @since 0.9.0
+		 * @param array  $headers Complete CSV headers.
+		 * @param array  $config Export configuration.
+		 * @param string $context Export context.
+		 * @return array Modified headers.
+		 */
+		$headers = apply_filters( 'fe_csv_import_export_export_headers', $headers, $config, $context );
+		do_action( 'fe_csv_import_export_export_phase_headers', $headers, $config, $context );
+		return $headers;
+	}
+
+	/**
+	 * Build complete CSV headers without applying the export_headers filter.
+	 *
+	 * @since 1.1.2
+	 * @param array $config Export configuration.
+	 * @param array $query_spec Query specification for filtering.
+	 * @return string[] Complete CSV headers before filter customization.
+	 */
+	protected function build_complete_headers_without_filter( array $config, array $query_spec = [] ): array {
 		// Start with post headers.
 		$headers = self::get_post_headers();
 
@@ -395,21 +440,34 @@ abstract class FE_CSV_Import_Export_Export_Base {
 			}
 		}
 
-		/**
-		 * Filter complete CSV headers
-		 *
-		 * Allows developers to modify the complete CSV headers before export.
-		 * This filter is applied after all header types are combined.
-		 *
-		 * @since 0.9.0
-		 * @param array  $headers Complete CSV headers.
-		 * @param array  $config Export configuration.
-		 * @param string $context Export context.
-		 * @return array Modified headers.
-		 */
-		$headers = apply_filters( 'fe_csv_import_export_export_headers', $headers, $config, $context );
-		do_action( 'fe_csv_import_export_export_phase_headers', $headers, $config, $context );
 		return $headers;
+	}
+
+	/**
+	 * Summarize how the export_headers filter changes the exported columns.
+	 *
+	 * Builds the headers for the given configuration with and without the
+	 * filter applied, so the admin UI can show exactly which columns the
+	 * customization removes or adds.
+	 *
+	 * @since 1.1.2
+	 * @param array  $config Export configuration.
+	 * @param string $context Export context.
+	 * @return array{baseline:string[],filtered:string[],removed:string[],added:string[]} Header customization summary.
+	 */
+	public function get_headers_filter_customization( array $config, string $context = 'standard' ): array {
+		$baseline = $this->build_complete_headers_without_filter( $config );
+
+		/** This filter is documented in get_complete_headers(). */
+		$filtered = apply_filters( 'fe_csv_import_export_export_headers', $baseline, $config, $context );
+		$filtered = is_array( $filtered ) ? array_values( array_filter( $filtered, 'is_string' ) ) : [];
+
+		return [
+			'baseline' => $baseline,
+			'filtered' => $filtered,
+			'removed'  => array_values( array_diff( $baseline, $filtered ) ),
+			'added'    => array_values( array_diff( $filtered, $baseline ) ),
+		];
 	}
 
 	/**

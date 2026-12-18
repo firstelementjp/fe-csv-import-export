@@ -21,6 +21,7 @@ The Free and Pro plugins work together: install and activate both plugins, then 
 | Scheduled jobs | — | ✓ |
 | UpdraftPlus database backup | — | ✓ |
 | Execution password / re-authentication | — | ✓ |
+| Authenticator app (TOTP) step-up authentication | — | ✓ |
 
 ## License Activation
 
@@ -37,7 +38,10 @@ Imports and exports Advanced Custom Fields data while preserving field formattin
 
 - Use `acf_{field_name}` CSV columns to map values to ACF fields (e.g. `acf_price`)
 - Taxonomy field values are exported as readable names; multi-value fields use the standard `|` separator
-- Supported field types include Text, Number, Select, Checkbox, Taxonomy, User, File, Relationship, Repeater, and Flexible Content
+- Scalar field types (Text, Number, Select, Checkbox, Taxonomy, User, Relationship, etc.) round-trip as plain values
+- **Repeater and Group fields round-trip as compact JSON** keyed by sub-field names, so an export can be edited and re-imported to restore nested data. Values in this JSON format are recognized on import; anything else is left untouched
+- Flexible Content, Clone, and media fields (Image, File, Gallery) are skipped during import because the exported values cannot be re-imported safely — re-importing them would erase existing data. The list is customizable via the `fe_csv_import_export_pro_import_unsupported_acf_field_types` filter
+- Changes to ACF fields appear in the Dry Run diff (Free 1.1.2 or later)
 - Requires the ACF plugin to be installed and active; no additional configuration is needed
 
 ## Scheduled Jobs
@@ -86,9 +90,9 @@ An **Export (Direct SQL)** button is added next to the standard export button on
 
 When the [UpdraftPlus](https://updraftplus.com/) backup plugin is installed and active, an option appears in the **Advanced Settings** tab: **Run UpdraftPlus database backup before executing import**. Enabling it takes a database backup automatically before each import, so you can restore immediately if something goes wrong.
 
-## Execution Password and Re-authentication
+## Security Settings
 
-Adds execution-time access control, configured on the dedicated **Execution Password** tab (administrators only). Import and export are configured independently:
+Adds execution-time access control, configured on the dedicated **Security** tab (administrators only). Import and export are configured independently:
 
 - **Require login password**: the operator must re-enter their own account password before each execution
 - **Require execution password**: a shared password set on this tab is required
@@ -96,3 +100,17 @@ Adds execution-time access control, configured on the dedicated **Execution Pass
   - **Allow time window**: re-ask after the configured number of minutes (1–1440)
 
 Changing the execution password requires the administrator's login password.
+
+### Authenticator app (TOTP) authentication
+
+As an alternative to the account password, step-up authentication can use a **time-based one-time code (TOTP)** from an authenticator app:
+
+- Each user registers their own authenticator app by scanning a QR code (or entering the setup key manually) on the Security tab or their WordPress profile
+- Secrets are stored encrypted, replayed codes are rejected, and repeated failures are rate limited
+- Administrators can reset a user's authenticator registration from the Security tab when a device is lost
+
+### Tools access scope
+
+The Security tab also controls which users can access the import/export tools at all — administrators only, or all users who can edit posts.
+
+Dry run imports are exempt from these checks. Because a dry run never modifies data, no additional authentication is required; the prompt appears only when running the actual import.

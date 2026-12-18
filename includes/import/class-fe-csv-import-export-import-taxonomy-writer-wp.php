@@ -64,7 +64,7 @@ class FE_CSV_Import_Export_Import_Taxonomy_Writer_WP implements FE_CSV_Import_Ex
 				continue;
 			}
 
-			$term_ids = $this->resolve_taxonomy_term_ids( $taxonomy, $terms, $taxonomy_format, $taxonomy_format_validation );
+			$term_ids = $this->resolve_taxonomy_term_ids( $taxonomy, $terms, $taxonomy_format, $taxonomy_format_validation, ! $dry_run );
 			$this->apply_taxonomy_terms_to_post( $post_id, $taxonomy, $term_ids, $dry_run, $dry_run_log );
 		}
 	}
@@ -77,13 +77,15 @@ class FE_CSV_Import_Export_Import_Taxonomy_Writer_WP implements FE_CSV_Import_Ex
 	 * @param array<int, string> $terms Term values.
 	 * @param string             $taxonomy_format Taxonomy format.
 	 * @param array              $taxonomy_format_validation Taxonomy format validation.
+	 * @param bool               $allow_create Whether missing terms may be created.
 	 * @return array<int, int>
 	 */
 	private function resolve_taxonomy_term_ids(
 		string $taxonomy,
 		array $terms,
 		string $taxonomy_format,
-		array $taxonomy_format_validation
+		array $taxonomy_format_validation,
+		bool $allow_create = true
 	): array {
 		$term_ids = [];
 		foreach ( $terms as $term_value ) {
@@ -96,7 +98,8 @@ class FE_CSV_Import_Export_Import_Taxonomy_Writer_WP implements FE_CSV_Import_Ex
 				$taxonomy,
 				$term_value,
 				$taxonomy_format,
-				$taxonomy_format_validation
+				$taxonomy_format_validation,
+				$allow_create
 			);
 			foreach ( $resolved_term_ids as $resolved_term_id ) {
 				$term_ids[] = $resolved_term_id;
@@ -113,19 +116,22 @@ class FE_CSV_Import_Export_Import_Taxonomy_Writer_WP implements FE_CSV_Import_Ex
 	 * @param string $term_value Term value.
 	 * @param string $taxonomy_format Taxonomy format.
 	 * @param array  $taxonomy_format_validation Taxonomy format validation.
+	 * @param bool   $allow_create Whether missing terms may be created.
 	 * @return array<int, int>
 	 */
 	private function resolve_term_ids_for_term_value(
 		string $taxonomy,
 		string $term_value,
 		string $taxonomy_format,
-		array $taxonomy_format_validation
+		array $taxonomy_format_validation,
+		bool $allow_create = true
 	): array {
 		return $this->get_taxonomy_util()->resolve_term_ids_from_value(
 			$taxonomy,
 			$term_value,
 			$taxonomy_format,
-			$taxonomy_format_validation
+			$taxonomy_format_validation,
+			$allow_create
 		);
 	}
 
@@ -176,9 +182,19 @@ class FE_CSV_Import_Export_Import_Taxonomy_Writer_WP implements FE_CSV_Import_Ex
 						$term_id,
 						$taxonomy
 					);
-					if ( count( $dry_run_log ) > $dry_run_log_limit ) {
-						$dry_run_log = array_slice( $dry_run_log, -1 * $dry_run_log_limit );
+				} else {
+					$virtual_term = FE_CSV_Import_Export_Import_Taxonomy_Util::get_virtual_term_data( (int) $term_id );
+					if ( null !== $virtual_term ) {
+						$dry_run_log[] = sprintf(
+							/* translators: 1: term name, 2: taxonomy name */
+							__( 'New term: %1$s (taxonomy: %2$s, would be created)', 'fe-csv-import-export' ),
+							$virtual_term['name'],
+							$taxonomy
+						);
 					}
+				}
+				if ( count( $dry_run_log ) > $dry_run_log_limit ) {
+					$dry_run_log = array_slice( $dry_run_log, -1 * $dry_run_log_limit );
 				}
 			}
 			return;
