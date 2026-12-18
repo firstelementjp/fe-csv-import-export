@@ -204,6 +204,7 @@ Use local time, not UTC.
 ## GitHub Actions Workflows
 
 - **release-zip.yml**: Release ZIP creation and GitHub Release (tags), plus optional announcement posts and WordPress.org SVN deploy
+- **update-announcement-post.yml**: Manual correction workflow for updating one existing JA/EN announcement draft on the company WordPress site without creating a duplicate
 
 Required GitHub Secrets for WordPress.org SVN deploy (`deploy-to-svn` job; also requires the `WORDPRESS_ORG_SVN_ENABLED` variable set to `true`):
 
@@ -216,8 +217,10 @@ Optional announcement integrations (`announce` job in release-zip.yml, all opt-i
 - Variables: `WP_BASE_URL` (company site URL), `WP_CATEGORY_ID` (fallback post category), `WP_JA_CATEGORY_ID` / `WP_EN_CATEGORY_ID` (per-language categories), `ENABLE_X_POST` (`true` to post to X; otherwise draft texts go to the job summary)
 - Secrets: `WP_USERNAME` + `WP_APP_PASSWORD` (WordPress Application Password; creates JA/EN draft posts, linked via Polylang Pro REST `translations` field), `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` (X API OAuth 1.0a user context)
 - Scripts: `.github/scripts/announce-release.sh`, `.github/scripts/post-x.mjs`
+- Article bodies: `.github/announce/<tag>.ja.md` and `.github/announce/<tag>.en.md` (concise user-facing Markdown created during release prep; required for draft creation). Use plain headings without emoji; keep articles short and non-technical
 - Post title highlight: `.github/announce/<tag>.ja.txt` and `.github/announce/<tag>.en.txt` (single-line text created during release prep; appended after a pipe, omitted when absent)
 - The self-hosted runner needs `bash`, `jq`, `curl`, `node`/`npx` (for `marked` and `twitter-api-v2`) installed
+- To correct an already-created draft, merge the corrected `.github/announce/<tag>.<lang>.md` file into `main`, then run `update-announcement-post.yml` manually with the tag, language, and existing post ID
 
 ## Import Optimization
 

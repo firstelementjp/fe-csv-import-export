@@ -1,0 +1,73 @@
+name: Update Announcement Post
+
+on:
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: 'Release tag including the v prefix (for example: v1.1.2)'
+                required: true
+                type: string
+            lang:
+                description: 'Announcement language'
+                required: true
+                type: choice
+                options:
+                    - en
+                    - ja
+            post_id:
+                description: 'Existing WordPress post ID to update'
+                required: true
+                type: string
+
+permissions:
+    contents: read
+
+jobs:
+    update-announcement-post:
+        name: Update announcement post
+        # Self-hosted runner: the company site blocks overseas IPs, and
+        # GitHub-hosted runners run in Azure US regions.
+        runs-on: [self-hosted, macOS]
+        if: github.repository == 'firstelementjp/fe-csv-import-export'
+        env:
+            PLUGIN_NAME: FE CSV Import & Export
+            WP_BASE_URL: ${{ vars.WP_BASE_URL }}
+            WP_CATEGORY_ID: ${{ vars.WP_CATEGORY_ID }}
+            WP_JA_CATEGORY_ID: ${{ vars.WP_JA_CATEGORY_ID }}
+            WP_EN_CATEGORY_ID: ${{ vars.WP_EN_CATEGORY_ID }}
+            WP_USERNAME: ${{ secrets.WP_USERNAME }}
+            WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            - name: Update WordPress draft post
+              env:
+                  INPUT_TAG: ${{ inputs.tag }}
+                  INPUT_LANG: ${{ inputs.lang }}
+                  INPUT_POST_ID: ${{ inputs.post_id }}
+              run: |
+                  if [[ ! "${INPUT_TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
+                      echo "Invalid tag: ${INPUT_TAG}"
+                      exit 1
+                  fi
+                  if [[ ! "${INPUT_POST_ID}" =~ ^[0-9]+$ ]]; then
+                      echo "Invalid post ID: ${INPUT_POST_ID}"
+                      exit 1
+                  fi
+                  if [ -z "${WP_BASE_URL}" ] || [ -z "${WP_USERNAME}" ] || [ -z "${WP_APP_PASSWORD}" ]; then
+                      echo "WordPress URL or credentials are not configured."
+                      exit 1
+                  fi
+
+                  export ANNOUNCE_TARGET_LANG="${INPUT_LANG}"
+                  if [ "${INPUT_LANG}" = "ja" ]; then
+                      export WP_UPDATE_JA_POST_ID="${INPUT_POST_ID}"
+                  else
+                      export WP_UPDATE_EN_POST_ID="${INPUT_POST_ID}"
+                  fi
+
+                  GITHUB_REF_NAME="${INPUT_TAG}" bash .github/scripts/announce-release.sh
