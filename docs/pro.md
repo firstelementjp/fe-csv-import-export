@@ -96,3 +96,5 @@ Adds execution-time access control, configured on the dedicated **Execution Pass
   - **Allow time window**: re-ask after the configured number of minutes (1–1440)
 
 Changing the execution password requires the administrator's login password.
+
+Dry run imports are exempt from these checks. Because a dry run never modifies data, no additional authentication is required; the prompt appears only when running the actual import.
