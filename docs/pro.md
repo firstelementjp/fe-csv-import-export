@@ -40,7 +40,10 @@ Imports and exports Advanced Custom Fields data while preserving field formattin
 - Taxonomy field values are exported as readable names; multi-value fields use the standard `|` separator
 - Scalar field types (Text, Number, Select, Checkbox, Taxonomy, User, Relationship, etc.) round-trip as plain values
 - **Repeater and Group fields round-trip as compact JSON** keyed by sub-field names, so an export can be edited and re-imported to restore nested data. Values in this JSON format are recognized on import; anything else is left untouched
-- Flexible Content, Clone, and media fields (Image, File, Gallery) are skipped during import because the exported values cannot be re-imported safely — re-importing them would erase existing data. The list is customizable via the `fe_csv_import_export_pro_import_unsupported_acf_field_types` filter
+- **Media fields (Image, File, Gallery) round-trip as attachment IDs**: exports write the raw attachment ID regardless of the field's return format (pipe-separated IDs for Gallery), and imports accept only numeric IDs. Cells without a valid numeric ID — including titles or URLs exported by older versions — are left untouched so existing data is never erased
+- **Flexible Content fields round-trip as compact JSON** with one object per layout row. Each row carries its `acf_fc_layout` marker and is validated against the layout definitions on import; rows with unknown layouts invalidate the whole value so partial data is never written
+- **Clone fields round-trip like Group fields** as compact JSON keyed by sub-field names
+- Specific field types can still be excluded from import via the `fe_csv_import_export_pro_import_unsupported_acf_field_types` filter (the default list is empty because every core type round-trips)
 - Changes to ACF fields appear in the Dry Run diff (Free 1.1.2 or later)
 - Requires the ACF plugin to be installed and active; no additional configuration is needed
 
