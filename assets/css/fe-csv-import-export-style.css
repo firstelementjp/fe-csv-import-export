@@ -204,7 +204,7 @@ a.nav-tab:last-of-type {
 }
 
 .fe-csv-import-export select {
-	min-width: 200px;
+	/* min-width: 200px; */
 }
 
 .fe-csv-import-export .notice {
@@ -249,7 +249,7 @@ a.nav-tab:last-of-type {
 	grid-template-columns: 1fr;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 960px) {
 	.fe-csv-import-export-layout {
 		grid-template-columns: 1fr;
 		gap: 15px;
@@ -1150,4 +1150,23 @@ a.nav-tab:last-of-type {
 	.progress-text {
 		text-align: center;
 	}
+}
+
+/* Hook customization warning box (rendered by filter notices). */
+.fe-csv-import-export-notice-warning {
+	background: #fcf9e8;
+	border: 1px solid #dba617;
+	border-left: 4px solid #dba617;
+	border-radius: 2px;
+	padding: 10px 12px;
+	margin: 12px 0;
+	max-width: 640px;
+}
+
+.fe-csv-import-export-notice-warning p {
+	margin: 0 0 6px;
+}
+
+.fe-csv-import-export-notice-warning p:last-child {
+	margin-bottom: 0;
 }
