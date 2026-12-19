@@ -682,40 +682,38 @@ class FE_CSV_Import_Export_Admin_Settings {
 
 		$summary = $this->build_export_headers_filter_summary();
 		?>
-		<dl>
-			<dt><?php esc_html_e( 'Column Customization', 'fe-csv-import-export' ); ?></dt>
-			<dd>
-				<p class="description fe-csv-import-export-hook-active-description">
-					<?php esc_html_e( 'Hook-based customization is active. Export columns are modified by code (fe_csv_import_export_export_headers).', 'fe-csv-import-export' ); ?>
-				</p>
-				<?php if ( null !== $summary ) : ?>
-					<?php if ( ! empty( $summary['filtered'] ) ) : ?>
-						<p class="description">
-							<strong>
-							<?php
-							printf(
-								/* translators: %s: post type used for the preview */
-								esc_html__( 'Exported columns (post type "%s"):', 'fe-csv-import-export' ),
-								esc_html( $summary['post_type'] )
-							);
-							?>
-							</strong>
-							<?php echo esc_html( $this->format_column_list_for_display( $summary['filtered'] ) ); ?>
-						</p>
-					<?php else : ?>
-						<p class="description">
-							<?php esc_html_e( 'No columns will be exported. The filter removes every column.', 'fe-csv-import-export' ); ?>
-						</p>
-					<?php endif; ?>
-					<?php if ( ! empty( $summary['added'] ) ) : ?>
-						<p class="description">
-							<strong><?php esc_html_e( 'Added columns:', 'fe-csv-import-export' ); ?></strong>
-							<?php echo esc_html( $this->format_column_list_for_display( $summary['added'] ) ); ?>
-						</p>
-					<?php endif; ?>
+		<div class="fe-csv-import-export-notice-warning">
+			<p class="description fe-csv-import-export-hook-active-description">
+				<strong><?php esc_html_e( 'Column Customization', 'fe-csv-import-export' ); ?></strong><br>
+				<?php esc_html_e( 'Hook-based customization is active. Export columns are modified by code (fe_csv_import_export_export_headers).', 'fe-csv-import-export' ); ?>
+			</p>
+			<?php if ( null !== $summary ) : ?>
+				<?php if ( ! empty( $summary['filtered'] ) ) : ?>
+					<p class="description">
+						<strong>
+						<?php
+						printf(
+							/* translators: %s: post type used for the preview */
+							esc_html__( 'Exported columns (post type "%s"):', 'fe-csv-import-export' ),
+							esc_html( $summary['post_type'] )
+						);
+						?>
+						</strong>
+						<?php echo esc_html( $this->format_column_list_for_display( $summary['filtered'] ) ); ?>
+					</p>
+				<?php else : ?>
+					<p class="description">
+						<?php esc_html_e( 'No columns will be exported. The filter removes every column.', 'fe-csv-import-export' ); ?>
+					</p>
 				<?php endif; ?>
-			</dd>
-		</dl>
+				<?php if ( ! empty( $summary['added'] ) ) : ?>
+					<p class="description">
+						<strong><?php esc_html_e( 'Added columns:', 'fe-csv-import-export' ); ?></strong>
+						<?php echo esc_html( $this->format_column_list_for_display( $summary['added'] ) ); ?>
+					</p>
+				<?php endif; ?>
+			<?php endif; ?>
+		</div>
 		<?php
 	}
 

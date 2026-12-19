@@ -1151,3 +1151,22 @@ a.nav-tab:last-of-type {
 		text-align: center;
 	}
 }
+
+/* Hook customization warning box (rendered by filter notices). */
+.fe-csv-import-export-notice-warning {
+	background: #fcf9e8;
+	border: 1px solid #dba617;
+	border-left: 4px solid #dba617;
+	border-radius: 2px;
+	padding: 10px 12px;
+	margin: 12px 0;
+	max-width: 640px;
+}
+
+.fe-csv-import-export-notice-warning p {
+	margin: 0 0 6px;
+}
+
+.fe-csv-import-export-notice-warning p:last-child {
+	margin-bottom: 0;
+}
