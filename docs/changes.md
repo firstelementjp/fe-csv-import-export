@@ -1,5 +1,22 @@
 # 📋 Changelog
 
+## [1.1.3] - 2026-12-19
+
+### 🐛 Bug Fixes
+
+- **The ID column can no longer be dropped from exports** - A whitelist-style `fe_csv_import_export_export_headers` filter could remove the `ID` column entirely, producing CSVs that cannot update existing posts on re-import. The column is now mandatory and is automatically re-added at the beginning of the header list even when the filter removes it.
+
+### 🎨 UI Improvements
+
+- **Clearer filter customization notice** - The export settings warning now lists the columns that will actually be exported (after filter customization) instead of the removed ones, so you can see the effective CSV layout at a glance. The notice is displayed in a highlighted warning box directly above the Export button rather than before the execution timing settings.
+- **Relaxed layout width constraints** - Removed the fixed minimum width on select elements and narrowed the single-column breakpoint so the two-column layout is preserved on medium-width screens.
+
+### 🔧 Maintenance
+
+- Improved the release announcement draft generation workflow.
+
+---
+
 ## [1.1.2] - 2026-12-18
 
 ### 🐛 Bug Fixes

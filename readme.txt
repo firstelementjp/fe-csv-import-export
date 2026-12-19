@@ -2,9 +2,9 @@
 Contributors: firstelement, dxd5001
 Tags: csv, import, export, custom post types, custom fields
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -134,6 +134,12 @@ No. The free version works on its own. A Pro version is available separately for
 4. License management and Pro version features
 
 == Changelog ==
+
+= 1.1.3 =
+
+* **The ID column can no longer be dropped from exports** - Even when the `fe_csv_import_export_export_headers` filter removes it, the ID column is automatically re-added so exported CSVs can always update existing posts on re-import.
+* **Clearer filter customization notice** - The export settings warning now lists the columns that will actually be exported and appears in a highlighted box directly above the Export button.
+* **UI refinements** - Relaxed layout width constraints so the two-column layout is preserved on medium-width screens.
 
 = 1.1.2 =
 
