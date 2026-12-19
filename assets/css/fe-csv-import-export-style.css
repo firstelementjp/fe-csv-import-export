@@ -204,7 +204,7 @@ a.nav-tab:last-of-type {
 }
 
 .fe-csv-import-export select {
-	min-width: 200px;
+	/* min-width: 200px; */
 }
 
 .fe-csv-import-export .notice {
@@ -249,7 +249,7 @@ a.nav-tab:last-of-type {
 	grid-template-columns: 1fr;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 960px) {
 	.fe-csv-import-export-layout {
 		grid-template-columns: 1fr;
 		gap: 15px;
