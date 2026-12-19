@@ -1170,3 +1170,177 @@ a.nav-tab:last-of-type {
 .fe-csv-import-export-notice-warning p:last-child {
 	margin-bottom: 0;
 }
+
+/* ==========================================================================
+	Info tab (recommended products)
+	========================================================================== */
+.fe-csv-import-export-info {
+	padding: 24px 28px 32px;
+}
+
+.fe-csv-import-export-info-heading {
+	text-align: center;
+	margin-bottom: 24px;
+}
+
+.fe-csv-import-export-info-heading h3 {
+	font-size: 1.3em;
+	margin: 0 0 8px;
+}
+
+.fe-csv-import-export-info-heading p {
+	margin: 0;
+	color: #646970;
+}
+
+.fe-csv-import-export-product-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 24px;
+	margin-bottom: 32px;
+}
+
+.fe-csv-import-export-product-card {
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+	display: flex;
+	flex-direction: column;
+}
+
+.fe-csv-import-export-product-media {
+	aspect-ratio: 1200 / 630;
+	background: #f0f0f1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.fe-csv-import-export-product-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.fe-csv-import-export-product-media.fit-contain {
+	background: #fff;
+}
+
+.fe-csv-import-export-product-media.fit-contain img {
+	object-fit: contain;
+	width: auto;
+	height: 78%;
+}
+
+.fe-csv-import-export-product-body {
+	padding: 20px 20px 24px;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+.fe-csv-import-export-product-badge {
+	display: inline-block;
+	align-self: flex-start;
+	background: #eef2ff;
+	color: #3b4fd8;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 3px 10px;
+	border-radius: 999px;
+	margin-bottom: 8px;
+}
+
+.fe-csv-import-export-product-body h3 {
+	background: none;
+	padding: 0;
+	margin: 0 0 8px;
+	font-size: 1.2em;
+	color: #1d2327;
+}
+
+.fe-csv-import-export-product-tagline {
+	margin: 0 0 16px;
+	color: #3c434a;
+}
+
+.fe-csv-import-export-product-body h4 {
+	margin: 0 0 6px;
+	font-size: 0.95em;
+	color: #1d2327;
+}
+
+.fe-csv-import-export-product-use-cases,
+.fe-csv-import-export-product-plans {
+	margin: 0 0 16px;
+	padding-left: 1.2em;
+}
+
+.fe-csv-import-export-product-use-cases li,
+.fe-csv-import-export-product-plans li {
+	margin-bottom: 4px;
+	list-style: disc;
+}
+
+.fe-csv-import-export-product-note {
+	font-size: 12px;
+	color: #646970;
+	margin: auto 0 12px;
+	padding-top: 8px;
+}
+
+.fe-csv-import-export-product-action {
+	margin: 0;
+}
+
+.fe-csv-import-export-product-flow {
+	border-top: 1px solid #dcdcde;
+	padding-top: 24px;
+}
+
+.fe-csv-import-export-product-flow-steps {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: fe-csv-flow;
+}
+
+.fe-csv-import-export-product-flow-steps li {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 16px;
+	position: relative;
+}
+
+.fe-csv-import-export-flow-number {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: #2271b1;
+	color: #fff;
+	font-weight: 600;
+	font-size: 14px;
+	margin-bottom: 8px;
+}
+
+.fe-csv-import-export-product-flow-steps strong {
+	display: block;
+	margin-bottom: 6px;
+}
+
+.fe-csv-import-export-product-flow-steps p {
+	margin: 0;
+	color: #3c434a;
+	font-size: 13px;
+}
