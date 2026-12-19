@@ -666,10 +666,11 @@ class FE_CSV_Import_Export_Admin_Settings {
 	/**
 	 * Render a notice when the export_headers filter customizes export columns.
 	 *
-	 * Hooked to fe_csv_import_export_after_export_settings_fields. Compares the
-	 * default headers with the filter-applied headers and lists which columns
-	 * the customization removes or adds, so administrators can tell at a glance
-	 * that a code-level customization is active and what it changes.
+	 * Hooked to fe_csv_import_export_after_export_settings_fields. Shows the
+	 * effective exported columns after the filter is applied, so administrators
+	 * can tell at a glance what will actually be written to the CSV. Warns when
+	 * the ID column is missing, since re-importing then cannot match existing
+	 * posts.
 	 *
 	 * @since 1.1.2
 	 * @return void
@@ -688,10 +689,22 @@ class FE_CSV_Import_Export_Admin_Settings {
 					<?php esc_html_e( 'Hook-based customization is active. Export columns are modified by code (fe_csv_import_export_export_headers).', 'fe-csv-import-export' ); ?>
 				</p>
 				<?php if ( null !== $summary ) : ?>
-					<?php if ( ! empty( $summary['removed'] ) ) : ?>
+					<?php if ( ! empty( $summary['filtered'] ) ) : ?>
 						<p class="description">
-							<strong><?php esc_html_e( 'Removed columns:', 'fe-csv-import-export' ); ?></strong>
-							<?php echo esc_html( $this->format_column_list_for_display( $summary['removed'] ) ); ?>
+							<strong>
+							<?php
+							printf(
+								/* translators: %s: post type used for the preview */
+								esc_html__( 'Exported columns (post type "%s"):', 'fe-csv-import-export' ),
+								esc_html( $summary['post_type'] )
+							);
+							?>
+							</strong>
+							<?php echo esc_html( $this->format_column_list_for_display( $summary['filtered'] ) ); ?>
+						</p>
+					<?php else : ?>
+						<p class="description">
+							<?php esc_html_e( 'No columns will be exported. The filter removes every column.', 'fe-csv-import-export' ); ?>
 						</p>
 					<?php endif; ?>
 					<?php if ( ! empty( $summary['added'] ) ) : ?>
@@ -700,22 +713,6 @@ class FE_CSV_Import_Export_Admin_Settings {
 							<?php echo esc_html( $this->format_column_list_for_display( $summary['added'] ) ); ?>
 						</p>
 					<?php endif; ?>
-					<?php if ( empty( $summary['removed'] ) && empty( $summary['added'] ) ) : ?>
-						<p class="description">
-							<?php esc_html_e( 'The filter is registered but does not change the column set for this post type.', 'fe-csv-import-export' ); ?>
-						</p>
-					<?php endif; ?>
-					<p class="description">
-						<?php
-						printf(
-							/* translators: 1: number of exported columns, 2: number of default columns, 3: post type used for the preview */
-							esc_html__( 'Preview for post type "%3$s": %1$d columns exported (default: %2$d).', 'fe-csv-import-export' ),
-							(int) count( $summary['filtered'] ),
-							(int) count( $summary['baseline'] ),
-							esc_html( $summary['post_type'] )
-						);
-						?>
-					</p>
 				<?php endif; ?>
 			</dd>
 		</dl>

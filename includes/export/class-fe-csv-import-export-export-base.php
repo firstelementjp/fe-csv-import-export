@@ -408,7 +408,28 @@ abstract class FE_CSV_Import_Export_Export_Base {
 		 * @return array Modified headers.
 		 */
 		$headers = apply_filters( 'fe_csv_import_export_export_headers', $headers, $config, $context );
+		if ( is_array( $headers ) ) {
+			$headers = self::enforce_required_headers( $headers );
+		}
 		do_action( 'fe_csv_import_export_export_phase_headers', $headers, $config, $context );
+		return $headers;
+	}
+
+	/**
+	 * Ensure required columns are present in the header list.
+	 *
+	 * The ID column is mandatory because re-importing an exported CSV relies
+	 * on it to match and update existing posts. It is prepended when missing,
+	 * even if the export_headers filter removed it.
+	 *
+	 * @since 1.1.2
+	 * @param array $headers Header list after filter customization.
+	 * @return array Header list with required columns guaranteed.
+	 */
+	protected static function enforce_required_headers( array $headers ): array {
+		if ( ! in_array( 'ID', $headers, true ) ) {
+			array_unshift( $headers, 'ID' );
+		}
 		return $headers;
 	}
 
@@ -461,6 +482,7 @@ abstract class FE_CSV_Import_Export_Export_Base {
 		/** This filter is documented in get_complete_headers(). */
 		$filtered = apply_filters( 'fe_csv_import_export_export_headers', $baseline, $config, $context );
 		$filtered = is_array( $filtered ) ? array_values( array_filter( $filtered, 'is_string' ) ) : [];
+		$filtered = self::enforce_required_headers( $filtered );
 
 		return [
 			'baseline' => $baseline,

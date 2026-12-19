@@ -100,7 +100,7 @@ class ExportHeadersFilterCustomizationTest extends TestCase {
 	}
 
 	/**
-	 * A filter returning a non-array falls back to an empty filtered list.
+	 * A filter returning a non-array falls back to the required columns only.
 	 *
 	 * @return void
 	 */
@@ -117,7 +117,29 @@ class ExportHeadersFilterCustomizationTest extends TestCase {
 			remove_filter( 'fe_csv_import_export_export_headers', $filter );
 		}
 
-		$this->assertSame( [], $summary['filtered'] );
+		$this->assertSame( [ 'ID' ], $summary['filtered'] );
 		$this->assertNotEmpty( $summary['removed'] );
+	}
+
+	/**
+	 * The ID column is always enforced even when the filter removes it.
+	 *
+	 * @return void
+	 */
+	public function test_summary_enforces_id_column() {
+		$filter = static function ( array $headers ): array {
+			return array_values( array_intersect( $headers, [ 'post_title' ] ) );
+		};
+		add_filter( 'fe_csv_import_export_export_headers', $filter );
+
+		try {
+			$export  = new FE_CSV_Import_Export_Export_WP_Compatible( $this->build_test_config() );
+			$summary = $export->get_headers_filter_customization( $this->build_test_config(), 'wp_compatible' );
+		} finally {
+			remove_filter( 'fe_csv_import_export_export_headers', $filter );
+		}
+
+		$this->assertSame( [ 'ID', 'post_title' ], $summary['filtered'] );
+		$this->assertContains( 'ID', $summary['filtered'] );
 	}
 }

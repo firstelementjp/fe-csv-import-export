@@ -235,6 +235,8 @@ apply_filters('fe_csv_import_export_export_headers', array $headers, array $conf
 - `$config` (`array`) エクスポート設定
 - `$context` (`string`) 現在 `standard` (WP 互換) または `direct_sql`
 
+**注意:** `ID` 列は必須です。フィルターで除外した場合でもヘッダーリストの先頭に自動的に再追加されます。エクスポートしたCSVの再インポートは、既存投稿の照合・更新を `ID` に依存しているためです。
+
 **例:** (カスタム計算カラムを追加)
 
 ```php

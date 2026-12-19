@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: FE CSV Import & Export 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fe-csv-import-"
 "export\n"
-"POT-Creation-Date: 2026-01-29T10:46:18+00:00\n"
+"POT-Creation-Date: 2026-12-19T01:48:00+00:00\n"
 "PO-Revision-Date: 2026-10-14 00:00+0000\n"
 "Last-Translator: FirstElement K.K. <info@firstelement.co.jp>\n"
 "Language-Team: 日本語\n"
@@ -17,484 +17,667 @@ msgstr ""
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: fe-csv-import-export\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Loco-Version: 2.8.3; wp-7.0; php-8.3.8"
+"X-Loco-Version: 2.8.3; wp-7.0; php-8.3.8\n"
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:432
-msgid "Access control for the tools page and execution permissions"
-msgstr "設定ページへのアクセス制御と実行権限"
+#. Plugin Name of the plugin
+#: fe-csv-import-export.php
+msgid "FE CSV Import & Export"
+msgstr "FE CSV Import & Export"
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:419
-msgid "ACF Integration"
-msgstr "ACF 連携"
+#. Plugin URI of the plugin
+#: fe-csv-import-export.php
+msgid "https://github.com/firstelementjp/fe-csv-import-export"
+msgstr "https://github.com/firstelementjp/fe-csv-import-export"
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:588
-msgid "Activate"
-msgstr "有効化"
+#. Description of the plugin
+#: fe-csv-import-export.php
+msgid ""
+"Simple yet powerful CSV import/export plugin for WordPress. Supports custom "
+"post types, custom taxonomies, and custom fields."
+msgstr ""
+"WordPress 用のシンプルかつ強力な CSV インポート・エクスポートプラグイン。カス"
+"タム投稿タイプ、カスタムタクソノミー、カスタムフィールドに対応。"
 
-#. 1: times activated, 2: max activations
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:640
+#. Author of the plugin
+#: fe-csv-import-export.php
+msgid "FirstElement K.K., Daijiro Miyazawa"
+msgstr "FirstElement K.K., Daijiro Miyazawa"
+
+#. Author URI of the plugin
+#: fe-csv-import-export.php
+msgid "https://www.firstelement.co.jp/"
+msgstr "https://www.firstelement.co.jp/"
+
+#: includes/admin/class-fe-csv-import-export-admin-ajax.php:61
+msgid "Failed to save advanced settings."
+msgstr "詳細設定の保存に失敗しました。"
+
+#: includes/admin/class-fe-csv-import-export-admin-ajax.php:64
+msgid "Advanced settings saved successfully!"
+msgstr "詳細設定を保存しました !"
+
+#: includes/admin/class-fe-csv-import-export-admin-ajax.php:140
+msgid "License activation failed. Please check that your license key is valid."
+msgstr ""
+"ライセンスの有効化に失敗しました。ライセンスキーが有効かどうかを確認してくだ"
+"さい。"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:341
+msgid "Export Complete"
+msgstr "エクスポート完了"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:342
+msgid "Export failed: "
+msgstr "エクスポートに失敗しました: "
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:343
+msgid "CSV content not found in response"
+msgstr "レスポンスに CSV コンテンツが見つかりません"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:344
+msgid "Unknown error"
+msgstr "不明なエラー"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:345
+msgid "High-Speed Import"
+msgstr "高速インポート"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:346
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:392
+#: includes/admin/class-fe-csv-import-export-admin-page.php:120
+#: includes/admin/class-fe-csv-import-export-admin-page.php:336
+msgid "Import"
+msgstr "インポート"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:347
+msgid "Import Complete"
+msgstr "インポート完了"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:348
+msgid "Import Failed"
+msgstr "インポートに失敗しました"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:350
+msgid "Export CSV"
+msgstr "CSV をエクスポート"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:351
+msgid "Start Export"
+msgstr "エクスポート開始"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:352
+msgid "Import CSV"
+msgstr "CSV をインポート"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:353
+msgid "Start Import"
+msgstr "インポート開始"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:354
+msgid "Exporting..."
+msgstr "エクスポート中..."
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:355
+msgid "Importing..."
+msgstr "インポート中..."
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:356
+#: includes/admin/class-fe-csv-import-export-admin-page.php:253
+msgid "Ready to start export..."
+msgstr "エクスポート開始準備完了..."
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:357
+#: includes/admin/class-fe-csv-import-export-admin-page.php:362
+#: includes/admin/class-fe-csv-import-export-admin-page.php:367
+#: includes/admin/class-fe-csv-import-export-admin-page.php:372
+msgid "Ready to start import..."
+msgstr "インポート開始準備完了..."
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:358
+msgid "Import Complete!"
+msgstr "インポート完了 !"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:359
+msgid "Import completed successfully!"
+msgstr "インポートが正常に完了しました !"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:360
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:419
+msgid "An error occurred. Please try again."
+msgstr "エラーが発生しました。もう一度お試しください。"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:361
+msgid "Operation completed successfully!"
+msgstr "操作が正常に完了しました !"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:362
+msgid "Export cancelled"
+msgstr "エクスポートがキャンセルされました"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:363
+msgid "Export failed"
+msgstr "エクスポートに失敗しました"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:364
+#: includes/admin/class-fe-csv-import-export-admin-page.php:298
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:108
+msgid "Import Settings"
+msgstr "インポート設定"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:365
+#: includes/admin/class-fe-csv-import-export-admin-page.php:309
+msgid "Drop CSV file here or click to browse"
+msgstr "CSV ファイルをここにドロップまたはクリックして参照"
+
+#. translators: %s: Maximum file size (e.g., 10MB).
+#. translators: %s: File size (e.g., 10MB)
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:367
+#: includes/admin/class-fe-csv-import-export-admin-page.php:315
 #, php-format
-msgid "Activation count: %1$s / %2$s"
-msgstr "有効化されたサイト数: %1$s / %2$s"
+msgid "Maximum file size: %s"
+msgstr "最大ファイルサイズ: %s"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:368
+msgid "Custom"
+msgstr "カスタム"
+
+#. translators: %1$s: Hook name, %2$s: Documentation link text.
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:370
+#, php-format
+msgid ""
+"Use the %1$s hook to specify custom export items and order. See %2$s for "
+"details."
+msgstr ""
+"%1$s フックを使用してカスタムエクスポート項目と順序を指定します。詳細について"
+"は %2$s を参照してください。"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:371
+msgid "documentation"
+msgstr "ドキュメント"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:372
+msgid "Starting import process..."
+msgstr "インポートプロセスを開始中..."
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:373
+msgid "File:"
+msgstr "ファイル:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:374
+msgid "File Size:"
+msgstr "ファイルサイズ:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:375
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:401
+msgid "Post Type:"
+msgstr "投稿タイプ:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:376
+msgid "Update Existing:"
+msgstr "既存投稿を更新:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:377
+msgid "Chunk processing start position (row):"
+msgstr "チャンク処理開始位置 (行):"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:378
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:406
+msgid "Processed"
+msgstr "処理済み"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:379
+msgid "rows"
+msgstr "行"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:380
+#: includes/admin/class-fe-csv-import-export-admin-page.php:354
+msgid "Created:"
+msgstr "作成:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:381
+#: includes/admin/class-fe-csv-import-export-admin-page.php:355
+msgid "Updated:"
+msgstr "更新:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:382
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:390
+#: includes/admin/class-fe-csv-import-export-admin-page.php:356
+msgid "Errors:"
+msgstr "エラー:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:383
+msgid "Sync Progress"
+msgstr "同期進捗"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:384
+msgid "Import cancelled by user"
+msgstr "ユーザーがインポートをキャンセルしました"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:385
+msgid "Import error:"
+msgstr "インポートエラー:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:386
+msgid "Test import without creating posts or modifying data."
+msgstr "投稿を作成せず、データを変更せずにインポートをテストします。"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:387
+msgid "Test completed!"
+msgstr "テスト完了 !"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:388
+msgid "Created posts:"
+msgstr "作成した投稿:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:389
+msgid "Updated posts:"
+msgstr "更新した投稿:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:391
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:526
+msgid "Dry Run"
+msgstr "テスト"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:393
+msgid "New"
+msgstr "新規"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:394
+msgid "Update"
+msgstr "更新"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:395
+msgid "Error"
+msgstr "エラー"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:396
+msgid "No file selected"
+msgstr "ファイルが選択されていません"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:397
+#: includes/admin/class-fe-csv-import-export-admin-page.php:326
+msgid "Remove"
+msgstr "削除"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:398
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:273
+msgid "Basic Fields"
+msgstr "基本項目"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:399
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:277
+msgid "All Fields"
+msgstr "全項目"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:400
+msgid "Starting export process..."
+msgstr "エクスポートプロセスを開始中..."
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:402
+msgid "Export Content:"
+msgstr "エクスポート内容:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:403
+msgid "Include Private Meta:"
+msgstr "プライベートメタを含める:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:404
+msgid "Export Limit:"
+msgstr "エクスポート制限:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:405
+msgid "Export cancelled by user"
+msgstr "ユーザーがエクスポートをキャンセルしました"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:407
+msgid "Export error:"
+msgstr "エクスポートエラー:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:408
+msgid "Export completed successfully!"
+msgstr "エクスポートが正常に完了しました !"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:409
+msgid "Download ready:"
+msgstr "ダウンロード準備完了:"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:410
+msgid "Batch export started"
+msgstr "バッチエクスポートを開始しました"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:411
+msgid "Exported"
+msgstr "エクスポート済み"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:412
+#: includes/admin/class-fe-csv-import-export-admin-page.php:117
+#: includes/admin/class-fe-csv-import-export-admin-page.php:233
+msgid "Export"
+msgstr "エクスポート"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:413
+msgid "Starting export process (SQL)..."
+msgstr "エクスポートプロセスを開始中 (SQL)..."
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:414
+msgid "s"
+msgstr "秒"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:415
+msgid "Row"
+msgstr "行"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:416
+msgid "Yes"
+msgstr "はい"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:417
+msgid "No"
+msgstr "いいえ"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:418
+msgid "No limit"
+msgstr "制限なし"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:420
+msgid "Imported"
+msgstr "インポート済み"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:421
+msgid "Errors"
+msgstr "エラー"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:422
+#: includes/admin/class-fe-csv-import-export-admin-page.php:377
+msgid "Run a Dry Run to preview field changes."
+msgstr "テストを実行するとフィールドの変更をプレビューできます。"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:423
+msgid "Diff summary"
+msgstr "差分サマリー"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:424
+msgid "Rows with changes"
+msgstr "変更のある行"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:425
+msgid "Rows without changes"
+msgstr "変更のない行"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:426
+msgid "New rows"
+msgstr "新規行"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:427
+msgid "Field changes"
+msgstr "フィールドごとの変更"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:428
+msgid "No changes"
+msgstr "変更なし"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:429
+msgid "(new)"
+msgstr "(新規)"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:430
+msgid "(cleared)"
+msgstr "(クリア)"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:431
+msgid "more rows"
+msgstr "行"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:432
+msgid "No diff data."
+msgstr "差分データがありません。"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:433
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:583
+msgid "Show"
+msgstr "表示"
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:434
+msgid "Hide"
+msgstr "非表示"
 
 #: includes/admin/class-fe-csv-import-export-admin-page.php:51
-#: includes/admin/class-fe-csv-import-export-admin-page.php:124
+#: includes/admin/class-fe-csv-import-export-admin-page.php:135
 #: includes/admin/class-fe-csv-import-export-admin-settings.php:148
 msgid "Advanced Settings"
 msgstr "詳細設定"
 
-#: includes/admin/class-fe-csv-import-export-admin-ajax.php:60
-msgid "Advanced settings saved successfully!"
-msgstr "詳細設定を保存しました !"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:59
+msgid "Save All Settings"
+msgstr "すべての設定を保存"
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:446
-msgid "AI (LLM)-powered data checks"
-msgstr "AI (LLM) によるデータチェック"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:277
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:283
-msgid "All Fields"
-msgstr "全項目"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:250
-msgid "All statuses"
-msgstr "すべてのステータス"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:244
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:303
-msgid "An error occurred. Please try again."
-msgstr "エラーが発生しました。もう一度お試しください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:439
-msgid "Automatic updates from our update server"
-msgstr "アップデートサーバーからの自動アップデート"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:273
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:282
-msgid "Basic Fields"
-msgstr "基本項目"
-
-#. 1: Batch number, 2: Number of posts processed
-#: includes/export/class-fe-csv-import-export-ajax-export-handler-wp-compatible.php:146
-#, php-format
-msgid "Batch %1$d: Bulk export %2$d posts"
-msgstr "バッチ %1$d: %2$d件の投稿を一括エクスポート"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:294
-msgid "Batch export started"
-msgstr "バッチエクスポートを開始しました"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:236
-#: includes/admin/class-fe-csv-import-export-admin-page.php:339
-msgid "Cancel"
-msgstr "キャンセル"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:320
-msgid ""
-"Choose how taxonomy terms are exported: names for readability or term IDs "
-"for data integrity."
-msgstr "タクソノミータームのエクスポート形式を選択: 読みやすさのための名前、またはデータ整合性のためのターム ID。"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:261
-msgid "Chunk processing start position (row):"
-msgstr "チャンク処理開始位置 (行):"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:202
-msgid "Configure advanced settings below."
-msgstr "詳細設定は以下で行ってください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:193
-msgid "Configure your CSV export settings below."
-msgstr "CSV エクスポート設定は以下で行ってください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:385
-msgid "Configure your CSV import settings below."
-msgstr "CSV インポート設定は以下で行ってください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:546
-msgid "Configure your license settings below."
-msgstr "ライセンス設定は以下で行ってください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:272
-msgid "Created posts:"
-msgstr "作成した投稿:"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:354
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:264
-msgid "Created:"
-msgstr "作成:"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:227
-msgid "CSV content not found in response"
-msgstr "レスポンスに CSV コンテンツが見つかりません"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:252
-msgid "Custom"
-msgstr "カスタム"
-
-#. 1: field name, 2: field value
-#: includes/import/class-fe-csv-import-export-import-meta-tax.php:478
-#, php-format
-msgid "Custom field (multi-value): %1$s = %2$s"
-msgstr "カスタムフィールド (複数値): %1$s = %2$s"
-
-#. 1: field name, 2: field value
-#: includes/import/class-fe-csv-import-export-import-meta-tax.php:491
-#, php-format
-msgid "Custom field: %1$s = %2$s"
-msgstr "カスタムフィールド: %1$s = %2$s"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:338
-msgid "Custom Fields"
-msgstr "カスタムフィールド"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:503
-msgid "Data Removal on Uninstall"
-msgstr "アンインストール時のデータ削除"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:586
-msgid "Deactivate"
-msgstr "無効化"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:438
-msgid "Dedicated customer support"
-msgstr "個別カスタマーサポート"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:521
-msgid "DeepWiki"
-msgstr "DeepWiki"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:318
-msgid "Display hierarchy"
-msgstr "階層を含める"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:516
-msgid "Documentation"
-msgstr "ドキュメント"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:255
-msgid "documentation"
-msgstr "ドキュメント"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:270
-msgid "Download CSV"
-msgstr "CSV をダウンロード"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:293
-msgid "Download ready:"
-msgstr "ダウンロード準備完了:"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:445
-msgid "Downloadable detailed export/import operation logs"
-msgstr "ダウンロード可能な詳細なエクスポート・インポート操作ログ"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:309
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:249
-msgid "Drop CSV file here or click to browse"
-msgstr "CSV ファイルをここにドロップまたはクリックして参照"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:526
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:275
-msgid "Dry Run"
-msgstr "テスト"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:648
-msgid ""
-"Enter the license key you received at the time of purchase and press the "
-"\"Activate\" button."
-msgstr "購入時に受け取ったライセンスキーを入力し、「有効化」ボタンを押してください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:279
-msgid "Error"
-msgstr "エラー"
-
-#. %s: Error message from exception.
-#: includes/import/class-fe-csv-import-export-import-row-processor.php:224
-#, php-format
-msgid "Error: %1$s"
-msgstr "エラー: %1$s"
-
-#: includes/import/class-fe-csv-import-export-import-row-processor.php:239
-msgid "Error: Failed to save the post."
-msgstr "エラー: 投稿の保存に失敗しました。"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:305
-msgid "Errors"
-msgstr "エラー"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:356
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:266
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:274
-msgid "Errors:"
-msgstr "エラー:"
-
-#. 1: term name, 2: term ID, 3: taxonomy name
-#: includes/import/class-fe-csv-import-export-import-meta-tax.php:379
-#: includes/import/class-fe-csv-import-export-import-taxonomy-writer-wp.php:174
-#, php-format
-msgid "Existing term: %1$s (ID: %2$s, taxonomy: %3$s)"
-msgstr "既存ターム: %1$s (ID: %2$s、タクソノミー: %3$s)"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:117
-#: includes/admin/class-fe-csv-import-export-admin-page.php:233
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:296
-msgid "Export"
-msgstr "エクスポート"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:246
-msgid "Export cancelled"
-msgstr "エクスポートがキャンセルされました"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:289
-msgid "Export cancelled by user"
-msgstr "ユーザーがエクスポートをキャンセルしました"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:225
-msgid "Export Complete"
-msgstr "エクスポート完了"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:292
-msgid "Export completed successfully!"
-msgstr "エクスポートが正常に完了しました !"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:268
-msgid "Export Content"
-msgstr "エクスポート内容"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:286
-msgid "Export Content:"
-msgstr "エクスポート内容:"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:234
-msgid "Export CSV"
-msgstr "CSV をエクスポート"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:291
-msgid "Export error:"
-msgstr "エクスポートエラー:"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:247
-msgid "Export failed"
-msgstr "エクスポートに失敗しました"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:226
-msgid "Export failed: "
-msgstr "エクスポートに失敗しました: "
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:368
-msgid "Export Limit"
-msgstr "エクスポート制限"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:288
-msgid "Export Limit:"
-msgstr "エクスポート制限:"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:246
-msgid "Export Log"
-msgstr "エクスポートログ"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:155
+msgid "License"
+msgstr "ライセンス"
 
 #: includes/admin/class-fe-csv-import-export-admin-page.php:213
 #: includes/admin/class-fe-csv-import-export-admin-settings.php:52
 msgid "Export Settings"
 msgstr "エクスポート設定"
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:422
-msgid ""
-"Export taxonomy values as readable names and handle multi-value fields with "
-"pipe-separated values"
-msgstr "タクソノミー値を読み取り可能な名前で出力し、複数値フィールドはパイプ区切りで処理"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:236
+#: includes/admin/class-fe-csv-import-export-admin-page.php:339
+msgid "Cancel"
+msgstr "キャンセル"
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:295
-msgid "Exported"
-msgstr "エクスポート済み"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:246
+msgid "Export Log"
+msgstr "エクスポートログ"
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:238
-msgid "Exporting..."
-msgstr "エクスポート中..."
+#: includes/admin/class-fe-csv-import-export-admin-page.php:265
+#: includes/admin/class-fe-csv-import-export-admin-page.php:390
+msgid "rows processed"
+msgstr "行処理済み"
 
-#: includes/admin/class-fe-csv-import-export-admin-ajax.php:57
-msgid "Failed to save advanced settings."
-msgstr "詳細設定の保存に失敗しました。"
-
-#. Name of the plugin
-msgid "FE CSV Import & Export"
-msgstr "FE CSV Import & Export"
-
-#: includes/admin/class-fe-csv-import-export-license-handler.php:150
-msgid ""
-"FE CSV Import & Export Pro is installed but not activated. Please activate "
-"FE CSV Import & Export Pro to use license features."
-msgstr ""
-"FE CSV Import & Export Pro がインストールされていますが有効化されていません。ライセンス機能を使用するには FE CSV "
-"Import & Export Pro を有効化してください。"
-
-#: includes/admin/class-fe-csv-import-export-license-handler.php:147
-msgid ""
-"FE CSV Import & Export Pro is not installed. Please install FE CSV Import & "
-"Export Pro to use license features."
-msgstr ""
-"FE CSV Import & Export Pro がインストールされていません。ライセンス機能を使用するには FE CSV Import & "
-"Export Pro をインストールしてください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:258
-msgid "File Size:"
-msgstr "ファイルサイズ:"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:257
-msgid "File:"
-msgstr "ファイル:"
-
-#. Author of the plugin
-msgid "FirstElement K.K., Daijiro Miyazawa"
-msgstr "FirstElement K.K., Daijiro Miyazawa"
-
-#. 1: taxonomy name, 2: UI format, 3: sample values
-#: includes/import/class-fe-csv-import-export-import-taxonomy-util.php:73
-#, php-format
-msgid ""
-"Format mismatch detected for taxonomy \"%1$s\". UI is set to \"Names\" but "
-"CSV contains only numeric values: %2$s. Please check your data format."
-msgstr ""
-"タクソノミー \"%1$s\" の形式不一致が検出されました。UI は \"名前\" に設定されていますが、CSV には数値のみが含まれています: "
-"%2$s。データ形式を確認してください。"
-
-#. 1: taxonomy name, 2: UI format, 3: sample values
-#: includes/import/class-fe-csv-import-export-import-taxonomy-util.php:91
-#, php-format
-msgid ""
-"Format mismatch detected for taxonomy \"%1$s\". UI is set to \"Term IDs\" "
-"but CSV contains only text values: %2$s. Please check your data format."
-msgstr ""
-"タクソノミー \"%1$s\" の形式不一致が検出されました。UI は \"ターム ID\" に設定されていますが、CSV にはテキストのみが含まれています: "
-"%2$s。データ形式を確認してください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:563
-msgid "Go to contact form"
-msgstr "お問い合わせフォームへ"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:520
-msgid "Go to DeepWiki documentation"
-msgstr "DeepWiki ドキュメントへ"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:558
-msgid "Go to Facebook page"
-msgstr "Facebook ページへ"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:525
-msgid "Go to GitHub repository"
-msgstr "GitHub リポジトリへ"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:515
-msgid "Go to the instruction manual"
-msgstr "取扱説明書へ"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:542
-msgid "Go to X"
-msgstr "X へ"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:307
-msgid "Hide"
-msgstr "非表示"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:229
-msgid "High-Speed Import"
-msgstr "高速インポート"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:281
-msgid ""
-"Hook-based customization is active. Export fields may be modified by code."
-msgstr "フックによるカスタマイズが適用されています。エクスポート項目はコードによって変更されている可能性があります。"
-
-#. URI of the plugin
-msgid "https://github.com/firstelementjp/fe-csv-import-export"
-msgstr "https://github.com/firstelementjp/fe-csv-import-export"
-
-#. Author URI of the plugin
-msgid "https://www.firstelement.co.jp/"
-msgstr "https://www.firstelement.co.jp/"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:510
-msgid ""
-"If checked, all plugin settings, transients, and custom database tables will "
-"be removed when the plugin is uninstalled. Uncheck to preserve data for "
-"future reinstallation."
-msgstr ""
-"プラグインのアンインストール時にすべてのプラグイン設定、トランジェント、カスタムデータベーステーブルが削除されます。データを保持して将来の再インストールに備える場合はチェックを外してください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:484
-msgid ""
-"If checked, detailed per-row logs will be generated and displayed during "
-"import and export. Disable for maximum speed."
-msgstr "インポート・エクスポート時に行ごとの詳細ログを生成して表示します。最高速度を優先する場合は無効にしてください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:431
-msgid ""
-"If checked, existing posts will be updated. If unchecked, only new posts "
-"will be created."
-msgstr "チェックすると既存投稿が更新されます。チェックしない場合、新しい投稿のみが作成されます。"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:120
-#: includes/admin/class-fe-csv-import-export-admin-page.php:336
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:230
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:276
-msgid "Import"
-msgstr "インポート"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:421
-msgid "Import and export ACF data while preserving field formatting"
-msgstr "ACF データをフィールド書式を維持したままエクスポート・インポート"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:268
-msgid "Import cancelled by user"
-msgstr "ユーザーがインポートをキャンセルしました"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:231
-msgid "Import Complete"
-msgstr "インポート完了"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:242
-msgid "Import Complete!"
-msgstr "インポート完了 !"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:243
-msgid "Import completed successfully!"
-msgstr "インポートが正常に完了しました !"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:236
-msgid "Import CSV"
-msgstr "CSV をインポート"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:269
-msgid "Import error:"
-msgstr "インポートエラー:"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:232
-msgid "Import Failed"
-msgstr "インポートに失敗しました"
-
-#. 1: imported count, 2: updated count, 3: error count
-#: includes/admin/class-fe-csv-import-export-admin-page.php:619
-#, php-format
-msgid "Import finished. Created: %1$s, Updated: %2$s, Errors: %3$s"
-msgstr "インポート完了。作成: %1$s、更新: %2$s、エラー: %3$s"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:270
+msgid "Download CSV"
+msgstr "CSV をダウンロード"
 
 #: includes/admin/class-fe-csv-import-export-admin-page.php:349
 msgid "Import Log"
 msgstr "インポートログ"
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:298
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:108
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:248
-msgid "Import Settings"
-msgstr "インポート設定"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:357
+msgid "Diff:"
+msgstr "差分:"
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:304
-msgid "Imported"
-msgstr "インポート済み"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:422
+msgid "Unlock more with FE CSV Import & Export Pro"
+msgstr "FE CSV Import & Export Pro でさらに多くの機能を解放"
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:239
-msgid "Importing..."
-msgstr "インポート中..."
+#: includes/admin/class-fe-csv-import-export-admin-page.php:423
+msgid "With a Pro license, you can:"
+msgstr "Pro ライセンスで以下の機能が利用できます:"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:426
+msgid "ACF Integration"
+msgstr "ACF 連携"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:428
+msgid "Import and export ACF data while preserving field formatting"
+msgstr "ACF データをフィールド書式を維持したままエクスポート・インポート"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:429
+msgid ""
+"Export taxonomy values as readable names and handle multi-value fields with "
+"pipe-separated values"
+msgstr ""
+"タクソノミー値を読み取り可能な名前で出力し、複数値フィールドはパイプ区切りで"
+"処理"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:430
+msgid ""
+"Support major ACF field types including Taxonomy, User, File, Relationship, "
+"Repeater, and Flexible Content fields"
+msgstr ""
+"タクソノミー、ユーザー、ファイル、関連、リピーター、フレキシブルコンテンツ"
+"フィールドなど主要な ACF フィールドタイプをサポート"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:434
+msgid "Security"
+msgstr "セキュリティ"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:436
+msgid ""
+"When used with the backup plugin 'Updraft Plus', automatic SQL backup is "
+"executed during import and import begins after completion. If problems are "
+"discovered after import, you can immediately restore from backup."
+msgstr ""
+"バックアッププラグイン 'Updraft Plus' と併用すると、インポート時に自動で SQL "
+"バックアップを実行し、バックアップ完了後に自動でインポートを開始します。イン"
+"ポート後に問題が発見された場合、バックアップから直ちに復元できます。"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:437
+msgid ""
+"Shared execution-only password protection for import and export operations"
+msgstr "インポート・エクスポート操作用の共有実行専用パスワード保護"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:438
+msgid "Require the logged-in user password at execution time"
+msgstr "実行時にログインユーザーのパスワードを要求"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:439
+msgid "Access control for the tools page and execution permissions"
+msgstr "設定ページへのアクセス制御と実行権限"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:443
+msgid "Support & Updates"
+msgstr "サポートとアップデート"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:445
+msgid "Dedicated customer support"
+msgstr "個別カスタマーサポート"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:446
+msgid "Automatic updates from our update server"
+msgstr "アップデートサーバーからの自動アップデート"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:450
+msgid "Upcoming Features"
+msgstr "今後の実装予定"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:452
+msgid "Downloadable detailed export/import operation logs"
+msgstr "ダウンロード可能な詳細なエクスポート・インポート操作ログ"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:453
+msgid "AI (LLM)-powered data checks"
+msgstr "AI (LLM) によるデータチェック"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:465
+msgid "View FE CSV Import & Export Pro Details"
+msgstr "FE CSV Import & Export Pro の詳細を表示"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:529
+msgid "Go to the instruction manual"
+msgstr "取扱説明書へ"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:530
+msgid "Documentation"
+msgstr "ドキュメント"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:534
+msgid "Go to DeepWiki documentation"
+msgstr "DeepWiki ドキュメントへ"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:535
+msgid "DeepWiki"
+msgstr "DeepWiki"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:539
+msgid "Go to GitHub repository"
+msgstr "GitHub リポジトリへ"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:556
+msgid "Go to X"
+msgstr "X へ"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:572
+msgid "Go to Facebook page"
+msgstr "Facebook ページへ"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:577
+msgid "Go to contact form"
+msgstr "お問い合わせフォームへ"
+
+#. translators: 1: imported count, 2: updated count, 3: error count
+#: includes/admin/class-fe-csv-import-export-admin-page.php:633
+#, php-format
+msgid "Import finished. Created: %1$s, Updated: %2$s, Errors: %3$s"
+msgstr "インポート完了。作成: %1$s、更新: %2$s、エラー: %3$s"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:193
+msgid "Configure your CSV export settings below."
+msgstr "CSV エクスポート設定は以下で行ってください。"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:202
+msgid "Configure advanced settings below."
+msgstr "詳細設定は以下で行ってください。"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:216
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:399
+msgid "Post Type"
+msgstr "投稿タイプ"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:241
+msgid "Post Status"
+msgstr "投稿ステータス"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:246
+msgid "Published posts only"
+msgstr "公開済みの投稿のみ"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:250
+msgid "All statuses"
+msgstr "すべてのステータス"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:268
+msgid "Export Content"
+msgstr "エクスポート内容"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:281
+msgid ""
+"Hook-based customization is active. Export fields may be modified by code."
+msgstr ""
+"フックによるカスタマイズが適用されています。エクスポート項目はコードによって"
+"変更されている可能性があります。"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:299
+msgid "Taxonomies"
+msgstr "タクソノミー"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:304
+msgid "Include taxonomy columns"
+msgstr "タクソノミーを含める"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:310
+msgid "Names (name)"
+msgstr "名前 (name)"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:314
+msgid "Term IDs (term_id)"
+msgstr "ターム ID (term_id)"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:318
+msgid "Display hierarchy"
+msgstr "階層を含める"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:320
+msgid ""
+"Choose how taxonomy terms are exported: names for readability or term IDs "
+"for data integrity."
+msgstr ""
+"タクソノミータームのエクスポート形式を選択: 読みやすさのための名前、または"
+"データ整合性のためのターム ID。"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:338
+msgid "Custom Fields"
+msgstr "カスタムフィールド"
 
 #: includes/admin/class-fe-csv-import-export-admin-settings.php:343
 msgid "Include custom field columns"
@@ -504,288 +687,21 @@ msgstr "カスタムフィールドを含める"
 msgid "Include private meta fields"
 msgstr "プライベートメタを含める"
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:287
-msgid "Include Private Meta:"
-msgstr "プライベートメタを含める:"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:304
-msgid "Include taxonomy columns"
-msgstr "タクソノミーを含める"
-
-#: includes/admin/class-fe-csv-import-export-license-handler.php:197
-msgid "Invalid response from license server."
-msgstr "ライセンスサーバーからの無効な応答です。"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:155
-msgid "License"
-msgstr "ライセンス"
-
-#: includes/admin/class-fe-csv-import-export-admin-ajax.php:134
-msgid "License activation failed. Please check that your license key is valid."
-msgstr "ライセンスの有効化に失敗しました。ライセンスキーが有効かどうかを確認してください。"
-
-#: includes/admin/class-fe-csv-import-export-license-handler.php:113
-msgid "License deactivated locally. Server-side activation remains active."
-msgstr "ライセンスがローカルで無効化されました。サーバーサイドの有効化は継続しています。"
-
-#. 1: expiration date, 2: remaining days
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:624
-#, php-format
-msgid "License expiration date: %1$s (remaining %2$s days)"
-msgstr "ライセンス有効期限: %1$s (残り%2$s日)"
-
-#: includes/admin/class-fe-csv-import-export-license-handler.php:153
-msgid "License server is not configured. Please contact support."
-msgstr "ライセンスサーバーが設定されていません。サポートにお問い合わせください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:477
-msgid "Log Output"
-msgstr "ログ出力"
-
-#. %s: File size (e.g., 10MB)
-#. %s: Maximum file size (e.g., 10MB).
-#: includes/admin/class-fe-csv-import-export-admin-page.php:315
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:251
-#, php-format
-msgid "Maximum file size: %s"
-msgstr "最大ファイルサイズ: %s"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:372
-msgid "Maximum number of posts to export. Enter 0 for no limit."
-msgstr "エクスポートする最大投稿数。0を指定すると制限なし。"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:452
-msgid "Names"
-msgstr "名前"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:310
-msgid "Names (name)"
-msgstr "名前 (name)"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:277
-msgid "New"
-msgstr "新規"
-
-#. 1: post title
-#: includes/import/class-fe-csv-import-export-import-persister.php:283
-#, php-format
-msgid "New post: title=%1$s"
-msgstr "新規投稿: タイトル = %1$s"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:301
-msgid "No"
-msgstr "いいえ"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:280
-msgid "No file selected"
-msgstr "ファイルが選択されていません"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:302
-msgid "No limit"
-msgstr "制限なし"
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:368
+msgid "Export Limit"
+msgstr "エクスポート制限"
 
 #: includes/admin/class-fe-csv-import-export-admin-settings.php:371
 msgid "No limit (0 = all)"
 msgstr "制限なし (0 = 全件)"
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:245
-msgid "Operation completed successfully!"
-msgstr "操作が正常に完了しました !"
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:372
+msgid "Maximum number of posts to export. Enter 0 for no limit."
+msgstr "エクスポートする最大投稿数。0を指定すると制限なし。"
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:482
-msgid "Output logs during import and export"
-msgstr "インポート・エクスポート時にログを出力"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:241
-msgid "Post Status"
-msgstr "投稿ステータス"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:216
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:399
-msgid "Post Type"
-msgstr "投稿タイプ"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:259
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:285
-msgid "Post Type:"
-msgstr "投稿タイプ:"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:566
-msgid "Pro License Key"
-msgstr "Pro ライセンスキー"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:262
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:290
-msgid "Processed"
-msgstr "処理済み"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:246
-msgid "Published posts only"
-msgstr "公開済みの投稿のみ"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:253
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:240
-msgid "Ready to start export..."
-msgstr "エクスポート開始準備完了..."
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:361
-#: includes/admin/class-fe-csv-import-export-admin-page.php:366
-#: includes/admin/class-fe-csv-import-export-admin-page.php:371
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:241
-msgid "Ready to start import..."
-msgstr "インポート開始準備完了..."
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:326
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:281
-msgid "Remove"
-msgstr "削除"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:508
-msgid "Remove all plugin data when uninstalling"
-msgstr "アンインストール時にすべてのプラグインデータを削除"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:431
-msgid "Require the logged-in user password at execution time"
-msgstr "実行時にログインユーザーのパスワードを要求"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:299
-msgid "Row"
-msgstr "行"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:263
-msgid "rows"
-msgstr "行"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:265
-#: includes/admin/class-fe-csv-import-export-admin-page.php:383
-msgid "rows processed"
-msgstr "行処理済み"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:533
-msgid ""
-"Run a test import to preview changes without modifying your data. (Dry Run)"
-msgstr "データを変更せずに変更内容をプレビューするテストインポートを実行します。 (Dry Run)"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:298
-msgid "s"
-msgstr "秒"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:59
-msgid "Save All Settings"
-msgstr "すべての設定を保存"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:427
-msgid "Security"
-msgstr "セキュリティ"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:458
-msgid ""
-"Select whether the term values in the CSV are names (text) or term IDs "
-"(numeric)."
-msgstr "CSV 上のタームの値が名前 (テキスト) かターム ID (数値) かを選択してください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:430
-msgid ""
-"Shared execution-only password protection for import and export operations"
-msgstr "インポート・エクスポート操作用の共有実行専用パスワード保護"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:583
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:306
-msgid "Show"
-msgstr "表示"
-
-#. Description of the plugin
-msgid ""
-"Simple yet powerful CSV import/export plugin for WordPress. Supports custom "
-"post types, custom taxonomies, and custom fields."
-msgstr ""
-"WordPress 用のシンプルかつ強力な CSV インポート・エクスポートプラグイン。カスタム投稿タイプ、カスタムタクソノミー、カスタムフィールドに対応。"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:235
-msgid "Start Export"
-msgstr "エクスポート開始"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:237
-msgid "Start Import"
-msgstr "インポート開始"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:297
-msgid "Starting export process (SQL)..."
-msgstr "エクスポートプロセスを開始中 (SQL)..."
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:284
-msgid "Starting export process..."
-msgstr "エクスポートプロセスを開始中..."
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:256
-msgid "Starting import process..."
-msgstr "インポートプロセスを開始中..."
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:436
-msgid "Support & Updates"
-msgstr "サポートとアップデート"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:423
-msgid ""
-"Support major ACF field types including Taxonomy, User, File, Relationship, "
-"Repeater, and Flexible Content fields"
-msgstr "タクソノミー、ユーザー、ファイル、関連、リピーター、フレキシブルコンテンツフィールドなど主要な ACF フィールドタイプをサポート"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:267
-msgid "Sync Progress"
-msgstr "同期進捗"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:299
-msgid "Taxonomies"
-msgstr "タクソノミー"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:447
-msgid "Taxonomy Format"
-msgstr "タクソノミー形式"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:456
-msgid "Term IDs"
-msgstr "ターム ID"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:314
-msgid "Term IDs (term_id)"
-msgstr "ターム ID (term_id)"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:271
-msgid "Test completed!"
-msgstr "テスト完了 !"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:531
-msgid "Test import without creating posts"
-msgstr "投稿を作成せずにインポートをテスト"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:270
-msgid "Test import without creating posts or modifying data."
-msgstr "投稿を作成せず、データを変更せずにインポートをテストします。"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:595
-msgid "The license is valid."
-msgstr "ライセンスは有効です。"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:228
-msgid "Unknown error"
-msgstr "不明なエラー"
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:637
-msgid "Unlimited"
-msgstr "無制限"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:415
-msgid "Unlock more with FE CSV Import & Export Pro"
-msgstr "FE CSV Import & Export Pro でさらに多くの機能を解放"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:443
-msgid "Upcoming Features"
-msgstr "今後の実装予定"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:278
-msgid "Update"
-msgstr "更新"
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:385
+msgid "Configure your CSV import settings below."
+msgstr "CSV インポート設定は以下で行ってください。"
 
 #: includes/admin/class-fe-csv-import-export-admin-settings.php:424
 msgid "Update Existing"
@@ -795,99 +711,288 @@ msgstr "既存投稿を更新"
 msgid "Update existing posts if they match by ID"
 msgstr "ID が一致する場合に既存投稿を更新"
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:260
-msgid "Update Existing:"
-msgstr "既存投稿を更新:"
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:431
+msgid ""
+"If checked, existing posts will be updated. If unchecked, only new posts "
+"will be created."
+msgstr ""
+"チェックすると既存投稿が更新されます。チェックしない場合、新しい投稿のみが作"
+"成されます。"
 
-#. 1: post ID, 2: post title
-#: includes/import/class-fe-csv-import-export-import-persister.php:242
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:447
+msgid "Taxonomy Format"
+msgstr "タクソノミー形式"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:452
+msgid "Names"
+msgstr "名前"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:456
+msgid "Term IDs"
+msgstr "ターム ID"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:458
+msgid ""
+"Select whether the term values in the CSV are names (text) or term IDs "
+"(numeric)."
+msgstr ""
+"CSV 上のタームの値が名前 (テキスト) かターム ID (数値) かを選択してください。"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:477
+msgid "Log Output"
+msgstr "ログ出力"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:482
+msgid "Output logs during import and export"
+msgstr "インポート・エクスポート時にログを出力"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:484
+msgid ""
+"If checked, detailed per-row logs will be generated and displayed during "
+"import and export. Disable for maximum speed."
+msgstr ""
+"インポート・エクスポート時に行ごとの詳細ログを生成して表示します。最高速度を"
+"優先する場合は無効にしてください。"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:503
+msgid "Data Removal on Uninstall"
+msgstr "アンインストール時のデータ削除"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:508
+msgid "Remove all plugin data when uninstalling"
+msgstr "アンインストール時にすべてのプラグインデータを削除"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:510
+msgid ""
+"If checked, all plugin settings, transients, and custom database tables will "
+"be removed when the plugin is uninstalled. Uncheck to preserve data for "
+"future reinstallation."
+msgstr ""
+"プラグインのアンインストール時にすべてのプラグイン設定、トランジェント、カス"
+"タムデータベーステーブルが削除されます。データを保持して将来の再インストール"
+"に備える場合はチェックを外してください。"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:531
+msgid "Test import without creating posts"
+msgstr "投稿を作成せずにインポートをテスト"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:533
+msgid ""
+"Run a test import to preview changes without modifying your data. (Dry Run)"
+msgstr ""
+"データを変更せずに変更内容をプレビューするテストインポートを実行します。 "
+"(Dry Run)"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:546
+msgid "Configure your license settings below."
+msgstr "ライセンス設定は以下で行ってください。"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:566
+msgid "Pro License Key"
+msgstr "Pro ライセンスキー"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:586
+msgid "Deactivate"
+msgstr "無効化"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:588
+msgid "Activate"
+msgstr "有効化"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:595
+msgid "The license is valid."
+msgstr "ライセンスは有効です。"
+
+#. translators: 1: expiration date, 2: remaining days
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:624
+#, php-format
+msgid "License expiration date: %1$s (remaining %2$s days)"
+msgstr "ライセンス有効期限: %1$s (残り%2$s日)"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:637
+msgid "Unlimited"
+msgstr "無制限"
+
+#. translators: 1: times activated, 2: max activations
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:640
+#, php-format
+msgid "Activation count: %1$s / %2$s"
+msgstr "有効化されたサイト数: %1$s / %2$s"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:648
+msgid ""
+"Enter the license key you received at the time of purchase and press the "
+"\"Activate\" button."
+msgstr ""
+"購入時に受け取ったライセンスキーを入力し、「有効化」ボタンを押してください。"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:686
+msgid "Column Customization"
+msgstr "列のカスタマイズ"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:689
+msgid ""
+"Hook-based customization is active. Export columns are modified by code "
+"(fe_csv_import_export_export_headers)."
+msgstr ""
+"フックによるカスタマイズが適用されています。エクスポート列はコードによって変"
+"更されています (fe_csv_import_export_export_headers)。"
+
+#. translators: %s: post type used for the preview
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:698
+#, php-format
+msgid "Exported columns (post type \"%s\"):"
+msgstr "エクスポートされる項目 (投稿タイプ \"%s\"):"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:707
+msgid "No columns will be exported. The filter removes every column."
+msgstr "エクスポートされる項目がありません。フィルターですべての列が除外されています。"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:712
+msgid "Warning:"
+msgstr "警告:"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:713
+msgid ""
+"The \"ID\" column is not included, so re-importing this CSV cannot update "
+"existing posts (they would be created as new posts)."
+msgstr ""
+"\"ID\" 列が含まれていないため、このCSVを再インポートしても既存の投稿を更新で"
+"きません (新規投稿として作成されます)。"
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:718
+msgid "Added columns:"
+msgstr "追加された列:"
+
+#. translators: %d: number of additional columns not shown
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:780
+#, php-format
+msgid " (+%d more)"
+msgstr " (ほか %d 件)"
+
+#: includes/admin/class-fe-csv-import-export-license-handler.php:113
+msgid "License deactivated locally. Server-side activation remains active."
+msgstr ""
+"ライセンスがローカルで無効化されました。サーバーサイドの有効化は継続していま"
+"す。"
+
+#: includes/admin/class-fe-csv-import-export-license-handler.php:147
+msgid ""
+"FE CSV Import & Export Pro is not installed. Please install FE CSV Import & "
+"Export Pro to use license features."
+msgstr ""
+"FE CSV Import & Export Pro がインストールされていません。ライセンス機能を使用"
+"するには FE CSV Import & Export Pro をインストールしてください。"
+
+#: includes/admin/class-fe-csv-import-export-license-handler.php:150
+msgid ""
+"FE CSV Import & Export Pro is installed but not activated. Please activate "
+"FE CSV Import & Export Pro to use license features."
+msgstr ""
+"FE CSV Import & Export Pro がインストールされていますが有効化されていません。"
+"ライセンス機能を使用するには FE CSV Import & Export Pro を有効化してくださ"
+"い。"
+
+#: includes/admin/class-fe-csv-import-export-license-handler.php:153
+msgid "License server is not configured. Please contact support."
+msgstr ""
+"ライセンスサーバーが設定されていません。サポートにお問い合わせください。"
+
+#: includes/admin/class-fe-csv-import-export-license-handler.php:197
+msgid "Invalid response from license server."
+msgstr "ライセンスサーバーからの無効な応答です。"
+
+#. translators: 1: Batch number, 2: Number of posts processed
+#: includes/export/class-fe-csv-import-export-ajax-export-handler-wp-compatible.php:146
+#, php-format
+msgid "Batch %1$d: Bulk export %2$d posts"
+msgstr "バッチ %1$d: %2$d件の投稿を一括エクスポート"
+
+#. translators: 1: term name, 2: term ID, 3: taxonomy name
+#: includes/import/class-fe-csv-import-export-import-meta-tax.php:472
+#: includes/import/class-fe-csv-import-export-import-taxonomy-writer-wp.php:180
+#, php-format
+msgid "Existing term: %1$s (ID: %2$s, taxonomy: %3$s)"
+msgstr "既存ターム: %1$s (ID: %2$s、タクソノミー: %3$s)"
+
+#. translators: 1: term name, 2: taxonomy name
+#: includes/import/class-fe-csv-import-export-import-meta-tax.php:484
+#: includes/import/class-fe-csv-import-export-import-taxonomy-writer-wp.php:190
+#, php-format
+msgid "New term: %1$s (taxonomy: %2$s, would be created)"
+msgstr "新しいターム: %1$s (タクソノミー: %2$s、作成予定)"
+
+#. translators: 1: field name, 2: field value
+#: includes/import/class-fe-csv-import-export-import-meta-tax.php:836
+#: includes/import/class-fe-csv-import-export-import-meta-tax.php:1180
+#, php-format
+msgid "Custom field (multi-value): %1$s = %2$s"
+msgstr "カスタムフィールド (複数値): %1$s = %2$s"
+
+#. translators: 1: field name, 2: field value
+#: includes/import/class-fe-csv-import-export-import-meta-tax.php:849
+#: includes/import/class-fe-csv-import-export-import-meta-tax.php:1194
+#, php-format
+msgid "Custom field: %1$s = %2$s"
+msgstr "カスタムフィールド: %1$s = %2$s"
+
+#. translators: 1: post ID, 2: post title
+#: includes/import/class-fe-csv-import-export-import-persister.php:320
 #, php-format
 msgid "Update post: ID=%1$s, title=%2$s"
 msgstr "投稿を更新: ID = %1$s、タイトル = %2$s"
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:273
-msgid "Updated posts:"
-msgstr "更新した投稿:"
+#. translators: 1: post title
+#: includes/import/class-fe-csv-import-export-import-persister.php:361
+#, php-format
+msgid "New post: title=%1$s"
+msgstr "新規投稿: タイトル = %1$s"
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:355
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:265
-msgid "Updated:"
-msgstr "更新:"
+#. translators: %s: Error message from exception.
+#: includes/import/class-fe-csv-import-export-import-row-processor.php:236
+#, php-format
+msgid "Error: %1$s"
+msgstr "エラー: %1$s"
 
-#. %1$s: Hook name, %2$s: Documentation link text.
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:254
+#: includes/import/class-fe-csv-import-export-import-row-processor.php:251
+msgid "Error: Failed to save the post."
+msgstr "エラー: 投稿の保存に失敗しました。"
+
+#. translators: 1: taxonomy name, 2: UI format, 3: sample values
+#: includes/import/class-fe-csv-import-export-import-taxonomy-util.php:100
 #, php-format
 msgid ""
-"Use the %1$s hook to specify custom export items and order. See %2$s for "
-"details."
-msgstr "%1$s フックを使用してカスタムエクスポート項目と順序を指定します。詳細については %2$s を参照してください。"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:451
-msgid "View FE CSV Import & Export Pro Details"
-msgstr "FE CSV Import & Export Pro の詳細を表示"
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:429
-msgid ""
-"When used with the backup plugin 'Updraft Plus', automatic SQL backup is "
-"executed during import and import begins after completion. If problems are "
-"discovered after import, you can immediately restore from backup."
+"Format mismatch detected for taxonomy \"%1$s\". UI is set to \"Names\" but "
+"CSV contains only numeric values: %2$s. Please check your data format."
 msgstr ""
-"バックアッププラグイン 'Updraft Plus' "
-"と併用すると、インポート時に自動で SQL バックアップを実行し、バックアップ完了後に自動でインポートを開始します。インポート後に問題が発見された場合、バックアップから直ちに復元できます。"
+"タクソノミー \"%1$s\" の形式不一致が検出されました。UI は \"名前\" に設定され"
+"ていますが、CSV には数値のみが含まれています: %2$s。データ形式を確認してくだ"
+"さい。"
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:416
-msgid "With a Pro license, you can:"
-msgstr "Pro ライセンスで以下の機能が利用できます:"
+#. translators: 1: taxonomy name, 2: UI format, 3: sample values
+#: includes/import/class-fe-csv-import-export-import-taxonomy-util.php:118
+#, php-format
+msgid ""
+"Format mismatch detected for taxonomy \"%1$s\". UI is set to \"Term IDs\" "
+"but CSV contains only text values: %2$s. Please check your data format."
+msgstr ""
+"タクソノミー \"%1$s\" の形式不一致が検出されました。UI は \"ターム ID\" に設"
+"定されていますが、CSV にはテキストのみが含まれています: %2$s。データ形式を確"
+"認してください。"
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:300
-msgid "Yes"
-msgstr "はい"
+#~ msgid "Removed columns:"
+#~ msgstr "削除された列:"
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:357
-msgid "Diff:"
-msgstr "差分:"
+#~ msgid ""
+#~ "The filter is registered but does not change the column set for this post "
+#~ "type."
+#~ msgstr ""
+#~ "フィルターは登録されていますが、この投稿タイプでは列の構成は変更されていま"
+#~ "せん。"
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:373
-#: includes/admin/class-fe-csv-import-export-admin-assets.php
-msgid "Run a Dry Run to preview field changes."
-msgstr "テストを実行するとフィールドの変更をプレビューできます。"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php
-msgid "Diff summary"
-msgstr "差分サマリー"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php
-msgid "Rows with changes"
-msgstr "変更のある行"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php
-msgid "Rows without changes"
-msgstr "変更のない行"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php
-msgid "New rows"
-msgstr "新規行"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php
-msgid "Field changes"
-msgstr "フィールドごとの変更"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php
-msgid "No changes"
-msgstr "変更なし"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php
-msgid "(new)"
-msgstr "(新規)"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php
-msgid "(cleared)"
-msgstr "(クリア)"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php
-msgid "more rows"
-msgstr "行"
-
-#: includes/admin/class-fe-csv-import-export-admin-assets.php
-msgid "No diff data."
-msgstr "差分データがありません。"
+#, php-format
+#~ msgid ""
+#~ "Preview for post type \"%3$s\": %1$d columns exported (default: %2$d)."
+#~ msgstr ""
+#~ "投稿タイプ \"%3$s\" のプレビュー: %1$d 列をエクスポート (デフォルト: %2$d "
+#~ "列)。"
