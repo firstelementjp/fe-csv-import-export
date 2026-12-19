@@ -233,6 +233,8 @@ apply_filters( 'fe_csv_import_export_export_headers', array $headers, array $con
 - `$config` (`array`) Export config.
 - `$context` (`string`) Currently `standard` (WP compatible) or `direct_sql`.
 
+**Note:** The `ID` column is mandatory. Even when the filter removes it, it is automatically re-added at the beginning of the header list, because re-importing an exported CSV relies on `ID` to match and update existing posts.
+
 **Example:** (add a custom computed column)
 
 ```php

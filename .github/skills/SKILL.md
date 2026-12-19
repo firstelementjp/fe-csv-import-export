@@ -173,6 +173,7 @@ npm run format         # Prettier
 | 015 | PHP      | TypeError on import when CSV ID column is empty | `resolve_post_id_and_update_flag()` typed `int` while CSV values are strings | Keep CSV-derived values `string` at the boundary; cast only after emptiness checks |
 | 016 | PHP      | All posts lose author after re-import | Update path wrote display name string into `%d` column; `get_user_by()` never supported display_name | Resolve names via direct `$wpdb->users` lookup on update; drop empty author cells |
 | 017 | PHP      | Zero-valued meta rows vanish on round-trip | Callback-less `array_filter()` drops falsy string `"0"` | Use `array_filter( $arr, 'strlen' )` for non-empty-string semantics |
+| 018 | PHP      | Dry run diff repeats `a \| a` → `a` after unchanged re-import | Legacy duplicate postmeta rows (same key+value); diff pipe-joins all rows while export reads only the first, and import updates rows in place without deduping | Known limitation, normalization on scalar meta writes deferred to a future minor release; see Pro SKILL.md #017 for the full analysis |
 
 ## Detailed Documentation
 
