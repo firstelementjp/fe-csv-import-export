@@ -93,6 +93,15 @@ npm run format         # Prettier
 
 **After editing JS/CSS, always rebuild the minified files.**
 
+## Branching Discipline
+
+Before implementing a change, compare the task with the current branch name and purpose:
+
+- If the work matches the branch purpose (or you are on `main`/`develop`), proceed on the current branch.
+- If the work diverges from the branch purpose, STOP and propose creating a dedicated branch before writing code or committing. Do not silently stack unrelated work onto a topical branch — mixed-purpose branches have repeatedly caused confusion when reviewing and releasing.
+- When the work spans both plugins, each repository gets its own appropriately named branch.
+- If you inherit a dirty working tree or unpushed commits from a previous session, identify what they belong to before adding new work on top.
+
 ## Coding Rules
 
 ### PHP
