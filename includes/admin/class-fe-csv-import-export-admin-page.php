@@ -81,7 +81,7 @@ class FE_CSV_Import_Export_Admin_Page {
 		// Sanitize and validate tab parameter.
 		$tab                = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'export';
 		$can_manage_options = current_user_can( 'manage_options' );
-		if ( ! $can_manage_options && in_array( $tab, [ 'advanced', 'license' ], true ) ) {
+		if ( ! $can_manage_options && in_array( $tab, [ 'advanced', 'license', 'info' ], true ) ) {
 			$tab = 'export';
 		}
 
@@ -156,9 +156,11 @@ class FE_CSV_Import_Export_Admin_Page {
 						<?php echo wp_kses( $icon, $allowed_html ); ?>
 					</a>
 				<?php endif; ?>
-				<a href="?page=fe-csv-import-export&tab=info" class="nav-tab <?php echo 'info' === $tab ? 'nav-tab-active' : ''; ?>">
-					<?php esc_html_e( 'Info', 'fe-csv-import-export' ); ?>
-				</a>
+				<?php if ( $can_manage_options ) : ?>
+					<a href="?page=fe-csv-import-export&tab=info" class="nav-tab <?php echo 'info' === $tab ? 'nav-tab-active' : ''; ?>">
+						<?php esc_html_e( 'Info', 'fe-csv-import-export' ); ?>
+					</a>
+				<?php endif; ?>
 			</nav>
 
 			<div class="tab-content">
@@ -179,7 +181,7 @@ class FE_CSV_Import_Export_Admin_Page {
 					$this->render_advanced_tab_content();
 				} elseif ( 'license' === $tab && $can_manage_options ) {
 					$this->render_license_tab_content();
-				} elseif ( 'info' === $tab ) {
+				} elseif ( 'info' === $tab && $can_manage_options ) {
 					$this->render_info_tab_content();
 				}
 				// Custom tabs (like Pro version) will be handled by the hook below.
