@@ -49,13 +49,19 @@ Using filter hooks, you can output only necessary columns for external editing (
 
 = Note: =
 
-For custom field output, by default, the plugin picks up fields associated with the first post (first row). If the first post does not contain all necessary custom fields, those fields will be ignored. To avoid this, consider these two approaches:
+Custom field columns are detected differently depending on the field type:
+
+**ACF fields (Pro version)**
+When ACF integration is enabled, `acf_` columns are generated from the ACF field group definitions assigned to the selected post type. Registered ACF fields are therefore exported as columns even when the sampled posts do not contain saved values for them.
+
+**Other custom fields**
+Standard custom fields (`cf_` columns) are detected from meta keys present on sampled posts. With the free version, the most recent post is sampled by default, so custom fields that exist only on other posts may be omitted. To avoid this, consider these two approaches:
 
 **Pattern A**
-Create a dummy post immediately before export and fill it with dummy values for all necessary custom field items (this ensures all necessary custom field items are expanded as CSV columns)
+Create a temporary dummy post immediately before export and fill it with dummy values for all necessary custom field items. This ensures those items are expanded as CSV columns.
 
 **Pattern B**
-Use a filter hook to specify a sample post ID for extracting custom field items (by specifying a post ID that contains all custom field items, you ensure all necessary custom field items are expanded as CSV columns)
+Use the `fe_csv_import_export_export_sample_query_args` filter hook to customize the query that selects sample posts for meta key detection. For example, target a post known to contain all required custom field items.
 
 = Documentation and support resources: =
 
