@@ -67,7 +67,9 @@ Complex nested ACF structures, such as repeater, group, clone, and flexible cont
 
 **ACF fields with FE CSV Import & Export Pro**
 
-When the Pro version's ACF integration is enabled, registered ACF fields are exported as `acf_` columns generated from the ACF field group definitions assigned to the selected post type. These columns therefore appear even when the sampled posts do not contain saved values for them. The Pro version converts supported field types into editable representations and validates them on import instead of passing internal meta rows through unchanged.
+When the Pro version's ACF integration is enabled, registered ACF fields are exported as `acf_` columns generated from the ACF field group definitions assigned to the selected post type. These columns therefore appear even when the sampled posts do not contain saved values for them. For supported field types, the Pro version converts values into editable representations and validates structured input on import instead of passing internal meta rows through unchanged.
+
+In the current Pro implementation, type-aware handling includes simple scalar, true/false, single-value select/radio, and checkbox fields, taxonomy fields in term-name mode, user fields, image/file/gallery fields, and supported composite structures. Format-dependent types such as Post Object, Relationship, Page Link, Link, Google Map, oEmbed, date/time pickers, Button Group, and Icon Picker are not guaranteed to round-trip losslessly. Multi-value select fields, term-ID taxonomy output, and array-based sub-field values other than gallery and nested composite structures also have limitations. Exclude those columns or verify them with a Dry Run before importing edited data.
 
 **Custom field column discovery**
 
@@ -91,13 +93,13 @@ The free version is fully functional on its own. When combined with FE CSV Impor
 
 * **ACF integration** - Works with both the free and Pro versions of Advanced Custom Fields. The field types available depend on the ACF plugin installed on your site
 * **Schema-driven ACF columns** - Registered fields are exported as `acf_` columns based on the field group definitions assigned to the post type, even when no exported post contains a value yet
-* **Type-aware ACF round-trips** - Scalar fields use plain values, choice and multi-value fields use pipe-separated values, taxonomy fields use readable term names, user fields use display names, and image/file/gallery fields use attachment IDs
-* **Safe nested ACF field editing** - Repeater, group, and clone fields round-trip as compact JSON keyed by sub-field names. Flexible content fields round-trip as layout-validated JSON. Invalid JSON, unknown layouts, and legacy formats are left untouched rather than erasing existing data
-* **ACF import safety and review** - Internal ACF meta rows are kept out of `cf_` columns by default so stale raw meta cannot overwrite edited composite values. ACF field changes also appear in the Dry Run diff. Advanced users can customize type exclusions and internal-meta filtering through documented hooks
+* **Type-aware ACF handling** - Simple scalar, true/false, and single-value select/radio fields use plain values; checkbox fields use pipe-separated values, taxonomy fields use readable term names in term-name mode, user fields use display names, and image/file/gallery fields use attachment IDs
+* **Structured nested ACF editing** - Repeater, group, and clone fields use compact JSON keyed by sub-field names, with sanitization for scalar, media, and nested composite sub-field values. Flexible content fields use layout-validated JSON. Invalid JSON, unknown layouts, and legacy formats are left untouched rather than erasing existing data
+* **ACF import safety and review** - Internal ACF meta rows are kept out of `cf_` columns by default so stale raw meta cannot overwrite edited composite values. Scalar, media, and composite ACF field changes also appear in the Dry Run diff. Advanced users can customize type exclusions and internal-meta filtering through hooks
 * **Direct SQL Export Mode** - Query the database directly for maximum export performance and advanced high-volume workflows
-* **Scheduled one-time imports and exports** - Schedule an operation for later, run it through WP-Cron or a secret per-job trigger URL, and optionally receive email notification on completion or failure. Jobs can be run or cancelled, trigger URLs can be rotated, export results can be downloaded, and finished jobs can be deleted; operators manage their own jobs and administrators manage all jobs
+* **Scheduled one-time imports and exports** - Schedule a WP-compatible operation for later, run it through WP-Cron or a secret per-job trigger URL, and optionally receive email notification on completion or failure. Jobs can be run or cancelled, trigger URLs can be rotated, export results can be downloaded, and finished jobs can be deleted; operators manage their own jobs and administrators manage all jobs
 * **Full Dry Run diff CSV download** - Download the complete per-row field diff produced by a Dry Run, including rows beyond the on-screen preview limit
-* **UpdraftPlus Database Backup** - When UpdraftPlus is installed, automatically run a database backup before an import so you can restore quickly if a problem is discovered
+* **UpdraftPlus Database Backup** - When UpdraftPlus is installed, optionally run a database backup before an import so you can restore quickly if a problem is discovered
 * **Enhanced access control** - Restrict import/export tools to administrators or allow editors, with execution permissions enforced for both import and export operations
 * **Execution password protection** - Require a shared execution password independently for import and export, either on every execution or after a configurable time window
 * **Login password re-authentication** - Require operators to re-enter their own account password before running an import or export
@@ -151,7 +153,7 @@ Yes. Run a Dry Run to validate the CSV without writing posts. The diff preview s
 
 = Does the free version support ACF? =
 
-The free version does not inspect ACF field definitions. Simple ACF values may round-trip as raw postmeta in `cf_` columns, but array-based values are serialized and complex nested fields are not a safe editable round-trip format. For editable, validated ACF import/export, use FE CSV Import & Export Pro.
+The free version does not inspect ACF field definitions. Simple ACF values may round-trip as raw postmeta in `cf_` columns, but array-based values are serialized and complex nested fields are not a safe editable round-trip format. For type-aware handling of supported ACF field types, use FE CSV Import & Export Pro.
 
 = Can I use this plugin for large CSV files? =
 
