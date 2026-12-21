@@ -81,7 +81,7 @@ class FE_CSV_Import_Export_Admin_Page {
 		// Sanitize and validate tab parameter.
 		$tab                = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'export';
 		$can_manage_options = current_user_can( 'manage_options' );
-		if ( ! $can_manage_options && in_array( $tab, [ 'advanced', 'license' ], true ) ) {
+		if ( ! $can_manage_options && in_array( $tab, [ 'advanced', 'license', 'info' ], true ) ) {
 			$tab = 'export';
 		}
 
@@ -156,6 +156,11 @@ class FE_CSV_Import_Export_Admin_Page {
 						<?php echo wp_kses( $icon, $allowed_html ); ?>
 					</a>
 				<?php endif; ?>
+				<?php if ( $can_manage_options ) : ?>
+					<a href="?page=fe-csv-import-export&tab=info" class="nav-tab <?php echo 'info' === $tab ? 'nav-tab-active' : ''; ?>">
+						<?php esc_html_e( 'Info', 'fe-csv-import-export' ); ?>
+					</a>
+				<?php endif; ?>
 			</nav>
 
 			<div class="tab-content">
@@ -176,6 +181,8 @@ class FE_CSV_Import_Export_Admin_Page {
 					$this->render_advanced_tab_content();
 				} elseif ( 'license' === $tab && $can_manage_options ) {
 					$this->render_license_tab_content();
+				} elseif ( 'info' === $tab && $can_manage_options ) {
+					$this->render_info_tab_content();
 				}
 				// Custom tabs (like Pro version) will be handled by the hook below.
 				/**
@@ -468,6 +475,142 @@ class FE_CSV_Import_Export_Admin_Page {
 					<?php
 					endif;
 				?>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render info tab content
+	 *
+	 * Displays recommended related products and the integration scenario.
+	 *
+	 * @since 1.2.0
+	 * @return void
+	 */
+	private function render_info_tab_content() {
+		$current_locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+		$is_japanese    = is_string( $current_locale ) && 0 === strpos( strtolower( $current_locale ), 'ja' );
+
+		$products = [
+			[
+				'name'      => 'FE Search AI',
+				'badge'     => __( 'AI Search & Chatbot', 'fe-csv-import-export' ),
+				'image'     => 'assets/images/banner-ad-fesai-1200x630-80.jpg',
+				'image_fit' => 'cover',
+				'alt'       => 'FE Search AI',
+				'tagline'   => __( 'An AI concierge plugin that lets GPT, Claude, Gemini and other AI providers reference your site content and chat with your visitors.', 'fe-csv-import-export' ),
+				'use_cases' => [
+					__( 'Add a ChatGPT-like AI assistant to your site', 'fe-csv-import-export' ),
+					__( 'Guide visitors to the right information even from vague questions', 'fe-csv-import-export' ),
+					__( 'Combine filtering search and AI search to strengthen user flow', 'fe-csv-import-export' ),
+				],
+				'plans'     => [
+					__( 'Free: Free of charge', 'fe-csv-import-export' ),
+					__( 'Single (1 site): ¥9,800 (excl. tax) / year', 'fe-csv-import-export' ),
+					__( 'Pro (5 sites): ¥17,800 (excl. tax) / year', 'fe-csv-import-export' ),
+				],
+				'note'      => __( 'Requires an API key from an AI provider (BYOK). API usage fees apply separately.', 'fe-csv-import-export' ),
+				'url'       => $is_japanese
+					? 'https://www.firstelement.co.jp/products/fe-search-ai-plugin/'
+					: 'https://www.firstelement.co.jp/en/products/fe-search-ai-plugin/',
+			],
+			[
+				'name'      => 'FE Advanced Search',
+				'badge'     => __( 'Advanced Filtering Search', 'fe-csv-import-export' ),
+				'image'     => 'assets/images/icon-product-feas.png',
+				'image_fit' => 'contain',
+				'alt'       => 'FE Advanced Search',
+				'tagline'   => __( 'A filtering search plugin that builds advanced search forms narrowing down posts by taxonomy, custom fields, dates, and keywords - no coding required.', 'fe-csv-import-export' ),
+				'use_cases' => [
+					__( 'Build advanced filtering search forms without coding', 'fe-csv-import-export' ),
+					__( 'Let visitors search by custom fields and taxonomies', 'fe-csv-import-export' ),
+					__( 'Power database-driven sites such as real estate, job boards, and directories', 'fe-csv-import-export' ),
+				],
+				'plans'     => [
+					__( 'One-time purchase (unlimited installations)', 'fe-csv-import-export' ),
+					__( 'Permanent updates and unlimited technical support included', 'fe-csv-import-export' ),
+				],
+				'note'      => __( 'See the official product page for current pricing and details.', 'fe-csv-import-export' ),
+				'url'       => $is_japanese
+					? 'https://www.firstelement.co.jp/products/fe-advanced-search/'
+					: 'https://www.firstelement.co.jp/en/products/fe-advanced-search/',
+			],
+		];
+
+		$flow_steps = [
+			[
+				'name'        => 'FE CSV Import & Export',
+				'description' => __( 'Organize post data and custom fields efficiently via CSV so content is ready to be searched.', 'fe-csv-import-export' ),
+			],
+			[
+				'name'        => 'FE Advanced Search',
+				'description' => __( 'Build filtering search forms that use the organized data as conditions, helping visitors reach the right content fast.', 'fe-csv-import-export' ),
+			],
+			[
+				'name'        => 'FE Search AI',
+				'description' => __( 'Add a chatbot that lets visitors switch between filtering search and AI search (integration planned).', 'fe-csv-import-export' ),
+			],
+		];
+		?>
+		<div class="fe-csv-import-export-layout full-width">
+			<div class="fe-csv-import-export-settings">
+				<div class="card fe-csv-import-export-info">
+					<div class="fe-csv-import-export-info-heading">
+						<h3><?php esc_html_e( 'Related plugins for search and data operations', 'fe-csv-import-export' ); ?></h3>
+						<p><?php esc_html_e( 'Plugins that work with FE CSV Import & Export to streamline on-site search and content operations.', 'fe-csv-import-export' ); ?></p>
+					</div>
+
+					<div class="fe-csv-import-export-product-grid">
+						<?php foreach ( $products as $product ) : ?>
+							<article class="fe-csv-import-export-product-card">
+								<div class="fe-csv-import-export-product-media fit-<?php echo esc_attr( $product['image_fit'] ); ?>">
+									<img src="<?php echo esc_url( FE_CSV_IMPORT_EXPORT_PLUGIN_URL . $product['image'] ); ?>" alt="<?php echo esc_attr( $product['alt'] ); ?>">
+								</div>
+								<div class="fe-csv-import-export-product-body">
+									<span class="fe-csv-import-export-product-badge"><?php echo esc_html( $product['badge'] ); ?></span>
+									<h3><?php echo esc_html( $product['name'] ); ?></h3>
+									<p class="fe-csv-import-export-product-tagline"><?php echo esc_html( $product['tagline'] ); ?></p>
+
+									<h4><?php esc_html_e( 'Use cases', 'fe-csv-import-export' ); ?></h4>
+									<ul class="fe-csv-import-export-product-use-cases">
+										<?php foreach ( $product['use_cases'] as $use_case ) : ?>
+											<li><?php echo esc_html( $use_case ); ?></li>
+										<?php endforeach; ?>
+									</ul>
+
+									<h4><?php esc_html_e( 'Plans', 'fe-csv-import-export' ); ?></h4>
+									<ul class="fe-csv-import-export-product-plans">
+										<?php foreach ( $product['plans'] as $plan ) : ?>
+											<li><?php echo esc_html( $plan ); ?></li>
+										<?php endforeach; ?>
+									</ul>
+
+									<p class="fe-csv-import-export-product-note"><?php echo esc_html( $product['note'] ); ?></p>
+									<p class="fe-csv-import-export-product-action">
+										<a class="button button-primary" href="<?php echo esc_url( $product['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'fe-csv-import-export' ); ?></a>
+									</p>
+								</div>
+							</article>
+						<?php endforeach; ?>
+					</div>
+
+					<section class="fe-csv-import-export-product-flow">
+						<div class="fe-csv-import-export-info-heading">
+							<h3><?php esc_html_e( 'Integration scenario', 'fe-csv-import-export' ); ?></h3>
+							<p><?php esc_html_e( 'From data preparation to filtering search and AI search, you can build a continuous content utilization flow.', 'fe-csv-import-export' ); ?></p>
+						</div>
+						<ol class="fe-csv-import-export-product-flow-steps">
+							<?php foreach ( $flow_steps as $index => $step ) : ?>
+								<li>
+									<span class="fe-csv-import-export-flow-number"><?php echo esc_html( (string) ( $index + 1 ) ); ?></span>
+									<strong><?php echo esc_html( $step['name'] ); ?></strong>
+									<p><?php echo esc_html( $step['description'] ); ?></p>
+								</li>
+							<?php endforeach; ?>
+						</ol>
+					</section>
 				</div>
 			</div>
 		</div>

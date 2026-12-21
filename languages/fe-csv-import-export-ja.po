@@ -980,6 +980,150 @@ msgstr ""
 "定されていますが、CSV にはテキストのみが含まれています: %2$s。データ形式を確"
 "認してください。"
 
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Info"
+msgstr "参考情報"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "AI Search & Chatbot"
+msgstr "AI検索・チャットボット"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"An AI concierge plugin that lets GPT, Claude, Gemini and o"
+"ther AI providers reference your site content and chat wit"
+"h your visitors."
+msgstr ""
+"GPT・Claude・GeminiなどのAIにサイト内のコンテンツを参照させ、ユーザーと会話できるコンシェルジュのよ"
+"うなAI案内役を導入できるプラグインです。"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Add a ChatGPT-like AI assistant to your site"
+msgstr "ChatGPTのようなAIをサイトに導入したい"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"Guide visitors to the right information even from vague qu"
+"estions"
+msgstr "ユーザーがあいまいな質問をしても適切な情報を案内したい"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"Combine filtering search and AI search to strengthen user "
+"flow"
+msgstr "絞り込み検索とAI検索を併用して導線を強化したい"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Free: Free of charge"
+msgstr "Free: 無料"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Single (1 site): ¥9,800 (excl. tax) / year"
+msgstr "Single (1サイト): ¥9,800 (税別) / 1年間"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Pro (5 sites): ¥17,800 (excl. tax) / year"
+msgstr "Pro (5サイト): ¥17,800 (税別) / 1年間"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"Requires an API key from an AI provider (BYOK). API usage "
+"fees apply separately."
+msgstr "AIプロバイダー各社のAPIキーが必要です（BYOK）。API利用料は別途発生します。"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Advanced Filtering Search"
+msgstr "高度な絞り込み検索"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"A filtering search plugin that builds advanced search form"
+"s narrowing down posts by taxonomy, custom fields, dates, "
+"and keywords - no coding required."
+msgstr ""
+"タクソノミー・カスタムフィールド・日付・キーワードで投稿を絞り込む高度な検索フォームを、コーディング不要で構築できる"
+"絞り込み検索プラグインです。"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Build advanced filtering search forms without coding"
+msgstr "コーディングなしで高度な絞り込み検索フォームを作りたい"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Let visitors search by custom fields and taxonomies"
+msgstr "カスタムフィールドやタクソノミーで検索させたい"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"Power database-driven sites such as real estate, job board"
+"s, and directories"
+msgstr "不動産・求人・ディレクトリなどデータベース型サイトを構築したい"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "One-time purchase (unlimited installations)"
+msgstr "買い切り（インストール無制限）"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Permanent updates and unlimited technical support included"
+msgstr "永久アップデート・無制限の技術サポート付き"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"See the official product page for current pricing and deta"
+"ils."
+msgstr "最新の料金と詳細は公式ページでご確認ください。"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"Organize post data and custom fields efficiently via CSV s"
+"o content is ready to be searched."
+msgstr "投稿データやカスタムフィールドをCSVで効率よく整備し、検索しやすい状態にします。"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"Build filtering search forms that use the organized data a"
+"s conditions, helping visitors reach the right content fas"
+"t."
+msgstr "整備したデータを条件に使い、目的のコンテンツへ素早く到達できる絞り込み検索フォームを作ります。"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"Add a chatbot that lets visitors switch between filtering "
+"search and AI search (integration planned)."
+msgstr "チャットボットを追加し、絞り込み検索とAI検索を切り替えながら利用できます（統合は実装予定）。"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Related plugins for search and data operations"
+msgstr "検索・データ運用を強化する関連プラグイン"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"Plugins that work with FE CSV Import & Export to streamlin"
+"e on-site search and content operations."
+msgstr "FE CSV Import & Export と組み合わせて、サイト内検索とコンテンツ運用を効率化できるプラグインです。"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Use cases"
+msgstr "こんな用途に"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Plans"
+msgstr "プラン"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Learn more"
+msgstr "詳しく見る"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid "Integration scenario"
+msgstr "連携シナリオ"
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php
+msgid ""
+"From data preparation to filtering search and AI search, y"
+"ou can build a continuous content utilization flow."
+msgstr "データ整備から絞り込み検索、AI検索までを一連のコンテンツ活用フローとして構築できます。"
+
 #~ msgid "Removed columns:"
 #~ msgstr "削除された列:"
 
