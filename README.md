@@ -23,7 +23,7 @@ For end-user guides and full documentation, see the links below.
 
 FE CSV Import & Export provides:
 
-- CSV import/export for WordPress content
+- CSV import/export for WordPress content (including UTF-8 CSV files with a BOM before a quoted header)
 - Support for custom post types, taxonomies, and custom fields
 - Batch processing for large CSV files
 - Real-time progress logging
