@@ -8,32 +8,39 @@ Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Import and export WordPress posts, custom post types, taxonomies, and custom fields as CSV with batch processing.
+Import and export WordPress posts, custom post types, taxonomies, and custom fields as CSV with batch processing and dry-run previews.
 
 == Description ==
 
 FE CSV Import & Export helps you import and export WordPress content as CSV from the admin area.
 It is designed for site owners who want a stress-free CSV workflow for daily operations and for developers who need extensibility through WordPress hooks.
 
+The free version provides the core workflow for round-tripping standard post data, taxonomies, and simple custom fields, with progress feedback, test imports, and safety protections for large datasets.
+
 = Main features: =
 
-* Import and export WordPress content as CSV
+* Import and export posts, pages, and custom post types as CSV
 * Fast export of approximately 10,000 posts in about 15 seconds (depending on site configuration and server environment)
-* Support for posts, pages, and custom post types
-* Option to include or exclude custom taxonomies
-* Support for term ID or term name input/output
-* Proper handling of hierarchical terms
-* Import of unregistered terms (currently uses term name as slug)
-* Option to include or exclude custom fields
-* Option to include or exclude private meta
-* New custom field items can be registered with the "cf_" prefix
-* Option to target published status or all post statuses
-* Option to export only frequently edited "basic fields" or "all fields"
-* Option to update (overwrite) existing posts with the same ID or create new ones
-* Dry run functionality with a per-field before/after diff preview for every row
-* Batch processing for large CSV files
-* Real-time progress display in the admin interface
-* Option to enable/disable logging (speed priority)
+* Export either frequently edited basic post fields or all post fields
+* Create new posts or update existing posts by ID; the ID column is always retained in exports for round-trip updates
+* Option to target published posts or all post statuses, plus an optional export row limit
+* Include or exclude custom taxonomy columns
+* Export and import taxonomy terms by name or term ID
+* Proper handling of hierarchical terms, with missing terms created on import (currently using the term name as the slug)
+* Include or exclude custom field columns and private meta; volatile internal meta such as `_edit_lock` is excluded by default
+* Create or update custom fields with the `cf_` prefix, including pipe-separated multi-value fields
+* Automatic detection of comma, semicolon, and tab delimiters, with standard double-quote CSV parsing
+* Drag-and-drop CSV upload in the admin interface
+* Dry Run functionality with a per-field before/after diff preview for post fields, taxonomy terms, and custom fields (100 rows on screen by default)
+* Automatic batch sizing based on server execution and memory limits
+* Memory-conscious CSV streaming, batched meta writes, and optimized taxonomy updates for large datasets
+* Real-time progress display, categorized created/updated/error/diff logs, and cancellation during processing
+* Optional detailed logging, which can be disabled when speed is the priority
+* Optional removal of plugin data on uninstall
+* Protected temporary storage for uploaded import CSVs, with automatic cleanup
+* Protection against spreadsheet formula injection in exported CSV files
+* Validation of serialized custom field values to prevent PHP object injection
+* Includes Japanese translations
 * Extensibility through filter/action hooks for custom workflows
 
 = FE CSV Import & Export is suitable for tasks such as: =
@@ -42,20 +49,37 @@ It is designed for site owners who want a stress-free CSV workflow for daily ope
 * Exporting content for reporting or external processing
 * Importing structured content into custom post types
 * Migrating content between sites
+* Validating bulk changes with a Dry Run before applying them
 
 For large imports, this plugin processes data in batches to reduce memory usage and improve reliability. It automatically adjusts batch size based on server settings (max_execution_time, memory_limit) to efficiently process large datasets without timeout.
 
-Using filter hooks, you can output only necessary columns for external editing (e.g., title and content only) or add custom processing when exporting ACF (Advanced Custom Fields) related custom fields.
+Using filter hooks, you can output only necessary columns for external editing, customize which posts are sampled for custom field detection, transform row data, adjust batch sizes, and integrate import/export processing into custom workflows.
 
-= Note: =
+= Note: Custom fields and ACF data =
 
-For custom field output, by default, the plugin picks up fields associated with the first post (first row). If the first post does not contain all necessary custom fields, those fields will be ignored. To avoid this, consider these two approaches:
+**Custom fields in the free version**
+
+The free version treats custom field values as raw WordPress postmeta. It does not inspect ACF field definitions, even when Advanced Custom Fields is active. ACF field values therefore use the same `cf_` columns as regular custom fields.
+
+Simple scalar values usually round-trip unchanged. Array-based values, such as checkbox or multi-select values, are exported as PHP serialized data. They can often be re-imported correctly when left unchanged, but they are difficult and risky to edit manually in a spreadsheet.
+
+Complex nested ACF structures, such as repeater, group, clone, and flexible content fields, are stored across multiple internal meta rows. The free version does not understand that structure, so raw `cf_` columns for these fields are not a safe editable round-trip format. If you only need to update standard post fields, exclude custom field columns from the export or remove ACF-related `cf_` columns before importing.
+
+**ACF fields with FE CSV Import & Export Pro**
+
+When the Pro version's ACF integration is enabled, registered ACF fields are exported as `acf_` columns generated from the ACF field group definitions assigned to the selected post type. These columns therefore appear even when the sampled posts do not contain saved values for them. For supported field types, the Pro version converts values into editable representations and validates structured input on import instead of passing internal meta rows through unchanged.
+
+In the current Pro implementation, type-aware handling includes simple scalar, true/false, single-value select/radio, and checkbox fields, taxonomy fields in term-name mode, user fields, image/file/gallery fields, and supported composite structures. Format-dependent types such as Post Object, Relationship, Page Link, Link, Google Map, oEmbed, date/time pickers, Button Group, and Icon Picker are not guaranteed to round-trip losslessly. Multi-value select fields, term-ID taxonomy output, and array-based sub-field values other than gallery and nested composite structures also have limitations. Exclude those columns or verify them with a Dry Run before importing edited data.
+
+**Custom field column discovery**
+
+Standard custom field (`cf_`) columns are detected from meta keys present on sampled posts. In the free version, the most recent post is sampled by default, so custom fields that exist only on other posts may be omitted. To avoid this, consider these two approaches:
 
 **Pattern A**
-Create a dummy post immediately before export and fill it with dummy values for all necessary custom field items (this ensures all necessary custom field items are expanded as CSV columns)
+Create a temporary dummy post immediately before export and fill it with dummy values for all necessary custom field items. This ensures those items are expanded as CSV columns.
 
 **Pattern B**
-Use a filter hook to specify a sample post ID for extracting custom field items (by specifying a post ID that contains all custom field items, you ensure all necessary custom field items are expanded as CSV columns)
+Use the `fe_csv_import_export_export_sample_query_args` filter hook to customize the query that selects sample posts for meta key detection. For example, target a post known to contain all required custom field items.
 
 = Documentation and support resources: =
 
@@ -65,14 +89,23 @@ Use a filter hook to specify a sample post ID for extracting custom field items 
 
 = Pro Version: =
 
-This plugin works completely on its own with the free version and provides sufficient functionality, but when used with the Pro version, you can access these convenient features:
+The free version is fully functional on its own. When combined with FE CSV Import & Export Pro and an active license, you can access these advanced features:
 
-* **ACF Integration** - Import and export ACF data while preserving field formatting. Export taxonomy values as readable names and handle multi-value fields with pipe-separated values. Support major ACF field types including Taxonomy, User, File, Relationship, Repeater, and Flexible Content fields
-* **Direct SQL Export Mode** - Customize export queries directly for advanced workflows and integrations
-* **UpdraftPlus Database Backup** - When used with the backup plugin 'UpdraftPlus', automatic SQL backup is executed during import and import begins after completion. If problems are discovered after import, you can immediately restore from backup
-* **Enhanced Security** - Import/export execution permissions can be assigned to editors in addition to administrators. You can set a shared password for import/export execution. You can require users to enter their login password for import/export execution
+* **ACF integration** - Works with both the free and Pro versions of Advanced Custom Fields. The field types available depend on the ACF plugin installed on your site
+* **Schema-driven ACF columns** - Registered fields are exported as `acf_` columns based on the field group definitions assigned to the post type, even when no exported post contains a value yet
+* **Type-aware ACF handling** - Simple scalar, true/false, and single-value select/radio fields use plain values; checkbox fields use pipe-separated values, taxonomy fields use readable term names in term-name mode, user fields use display names, and image/file/gallery fields use attachment IDs
+* **Structured nested ACF editing** - Repeater, group, and clone fields use compact JSON keyed by sub-field names, with sanitization for scalar, media, and nested composite sub-field values. Flexible content fields use layout-validated JSON. Invalid JSON, unknown layouts, and legacy formats are left untouched rather than erasing existing data
+* **ACF import safety and review** - Internal ACF meta rows are kept out of `cf_` columns by default so stale raw meta cannot overwrite edited composite values. Scalar, media, and composite ACF field changes also appear in the Dry Run diff. Advanced users can customize type exclusions and internal-meta filtering through hooks
+* **Direct SQL Export Mode** - Query the database directly for maximum export performance and advanced high-volume workflows
+* **Scheduled one-time imports and exports** - Schedule a WP-compatible operation for later, run it through WP-Cron or a secret per-job trigger URL, and optionally receive email notification on completion or failure. Jobs can be run or cancelled, trigger URLs can be rotated, export results can be downloaded, and finished jobs can be deleted; operators manage their own jobs and administrators manage all jobs
+* **Full Dry Run diff CSV download** - Download the complete per-row field diff produced by a Dry Run, including rows beyond the on-screen preview limit
+* **UpdraftPlus Database Backup** - When UpdraftPlus is installed, optionally run a database backup before an import so you can restore quickly if a problem is discovered
+* **Enhanced access control** - Restrict import/export tools to administrators or allow editors, with execution permissions enforced for both import and export operations
+* **Execution password protection** - Require a shared execution password independently for import and export, either on every execution or after a configurable time window
+* **Login password re-authentication** - Require operators to re-enter their own account password before running an import or export
+* **Authenticator app (TOTP) authentication** - Use a time-based one-time code from an authenticator app as an alternative step-up authentication method. Secrets are stored encrypted, replayed codes are rejected, repeated failures are rate limited, and administrators can reset a user's registration when a device is lost
 * **Dedicated Support** - Priority customer support from the development team
-* **Automatic Updates** - Seamless updates from our update server
+* **Automatic Updates** - License-based seamless updates from our update server
 
 [Pro Version](https://www.firstelement.co.jp/en/products/fe-csv-import-export-plugin/)
 
@@ -95,43 +128,55 @@ The license API service is operated by FirstElement K.K. and is used exclusively
 
 1. Search for the plugin from the WordPress admin plugin add screen, or upload the plugin ZIP file.
 2. Activate the plugin.
-3. Open the FE CSV Import & Export screen from the WordPress admin area.
+3. Open **Tools > FE CSV Import & Export** from the WordPress admin area.
 4. Run a small import or export test first.
 
 = Manual Installation =
 
 1. Upload the `fe-csv-import-export` folder to the `/wp-content/plugins/` directory.
 2. Activate the plugin through the WordPress Plugins screen.
-3. Open the FE CSV Import & Export screen from the admin area.
+3. Open **Tools > FE CSV Import & Export** from the admin area.
 
 == Frequently Asked Questions ==
 
 = What content can I import or export? =
 
-This plugin supports standard WordPress posts and can also work with custom post types, taxonomies, and custom fields.
+This plugin supports posts, pages, custom post types, taxonomies, and custom fields. The free version handles custom fields as raw WordPress postmeta with the `cf_` prefix. With the Pro version, ACF fields can also be handled as type-aware `acf_` columns.
+
+= What CSV format does an import require? =
+
+The first row must contain headers. The `ID` column is required: leave it empty to create a new post, or use an existing post ID when updating. Taxonomy columns use the `tax_` prefix, custom field columns use `cf_`, and Pro ACF columns use `acf_`. Regular multi-value custom fields use the pipe (`|`) separator; serialized array values must remain valid serialized data.
+
+= Can I test an import before applying it? =
+
+Yes. Run a Dry Run to validate the CSV without writing posts. The diff preview shows before/after values for post fields, taxonomy terms, and custom fields so you can review the changes first.
+
+= Does the free version support ACF? =
+
+The free version does not inspect ACF field definitions. Simple ACF values may round-trip as raw postmeta in `cf_` columns, but array-based values are serialized and complex nested fields are not a safe editable round-trip format. For type-aware handling of supported ACF field types, use FE CSV Import & Export Pro.
 
 = Can I use this plugin for large CSV files? =
 
-Yes. This plugin uses batch processing to improve reliability and reduce memory usage during large imports and exports.
+Yes. This plugin uses batch processing to improve reliability and reduce memory usage during large imports and exports. Batch size is adjusted automatically based on server execution and memory limits.
 
 = Does it support updating existing posts? =
 
-Yes. CSV workflows can be used for both creating new content and updating existing content depending on your data and mapping.
+Yes. CSV workflows can be used for both creating new content and updating existing content. Exports always retain the ID column so exported posts can be matched again on import.
 
 = Is this plugin developer-friendly? =
 
-Yes. This plugin provides WordPress hooks so developers can customize import/export behavior.
+Yes. This plugin provides WordPress hooks for customizing headers, row data, sample post selection, batch sizes, validation, and other import/export behavior.
 
 = Is the Pro version required? =
 
-No. The free version works on its own. A Pro version is available separately for advanced use cases.
+No. The free version works on its own. The Pro version adds type-aware ACF integration, Direct SQL export, scheduled jobs, full diff downloads, UpdraftPlus backup integration, enhanced execution security, dedicated support, and automatic updates.
 
 == Screenshots ==
 
-1. Export interface with post type and field selection
-2. Import interface with CSV upload and configuration options
-3. Additional settings for import/export configuration
-4. License management and Pro version features
+1. Export interface with post type, taxonomy, custom field, and export limit settings
+2. Import interface with CSV upload, update mode, taxonomy format, and Dry Run options
+3. Advanced settings for logging and uninstall data removal
+4. License management and Pro feature overview
 
 == Changelog ==
 
