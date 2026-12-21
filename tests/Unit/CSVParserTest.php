@@ -15,6 +15,23 @@ use PHPUnit\Framework\TestCase;
 class CSVParserTest extends TestCase {
 
 	/**
+	 * Excel may put a BOM immediately before a quoted first header.
+	 */
+	public function test_bom_before_quoted_header(): void {
+		require_once dirname( __DIR__, 2 ) . '/includes/import/class-fe-csv-import-export-import-csv.php';
+		require_once dirname( __DIR__, 2 ) . '/includes/class-fe-csv-import-export-helper.php';
+
+		$csv = new FE_CSV_Import_Export_Import_Csv();
+		foreach ( [ ',', ';', "\t" ] as $delimiter ) {
+			$lines    = [ "\xEF\xBB\xBF" . '"ID"' . $delimiter . '"post_title"', 'next' ];
+			$expected = [ 'ID', 'post_title' ];
+			$this->assertSame( $expected, FE_CSV_Import_Export_Helper::read_and_normalize_headers( $lines, $delimiter ) );
+			$this->assertSame( $expected, $csv->read_and_normalize_headers( $lines, $delimiter ) );
+			$this->assertSame( [ 'next' ], $lines );
+		}
+	}
+
+	/**
 	 * Test basic CSV row parsing
 	 *
 	 * @since 0.9.7
