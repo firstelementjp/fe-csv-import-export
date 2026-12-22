@@ -6,9 +6,44 @@
  */
 
 /**
+ * Restore and persist the Update Existing checkbox state with localStorage.
+ *
+ * The checkbox defaults to checked on first use because most imports are
+ * round-trip edits of exported posts; afterwards the last choice is restored.
+ */
+function initUpdateExistingPersistence() {
+	const checkbox = document.querySelector(
+		'input[name="fe_csv_import_export_import_update_existing"]'
+	);
+	if (!checkbox || checkbox.dataset.feCsvImportExportPersistInit === 'true') {
+		return;
+	}
+	checkbox.dataset.feCsvImportExportPersistInit = 'true';
+
+	const storageKey = 'feCsvImportExportUpdateExisting';
+	let saved = null;
+	try {
+		saved = window.localStorage.getItem(storageKey);
+	} catch (e) {
+		// localStorage may be unavailable; fall back to the checked default.
+	}
+	checkbox.checked = saved === null ? true : saved === '1';
+
+	checkbox.addEventListener('change', () => {
+		try {
+			window.localStorage.setItem(storageKey, checkbox.checked ? '1' : '0');
+		} catch (e) {
+			// Persistence is best effort; ignore storage failures.
+		}
+	});
+}
+
+/**
  * Initialize file upload drag/drop interactions and button bindings.
  */
 function initFileUpload() {
+	initUpdateExistingPersistence();
+
 	const uploadArea = document.querySelector('#csv-file-upload');
 	const fileInput = document.querySelector('#ajax_csv_file');
 
@@ -1422,6 +1457,7 @@ function initializeLogTabs() {
 
 // Export for use in main script
 window.FeCsvImportExportImport = {
+	initUpdateExistingPersistence,
 	initFileUpload,
 	handleFileSelect,
 	handleAjaxImport,

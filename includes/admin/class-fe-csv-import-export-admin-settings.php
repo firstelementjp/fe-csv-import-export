@@ -425,7 +425,7 @@ class FE_CSV_Import_Export_Admin_Settings {
 			</dt>
 			<dd>
 				<label>
-					<input type="checkbox" name="fe_csv_import_export_import_update_existing" value="1">
+					<input type="checkbox" name="fe_csv_import_export_import_update_existing" value="1" checked>
 				<?php esc_html_e( 'Update existing posts if they match by ID', 'fe-csv-import-export' ); ?>
 				</label>
 				<p class="description"><?php esc_html_e( 'If checked, existing posts will be updated. If unchecked, only new posts will be created.', 'fe-csv-import-export' ); ?></p>
