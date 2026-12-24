@@ -182,6 +182,7 @@
 	margin-bottom: -2px;
 	line-height: 1.9;
 	border-bottom: none;
+	box-shadow: inset 0 1px 0 var(--wp-admin-theme-color);
 }
 
 a.nav-tab:last-of-type {
