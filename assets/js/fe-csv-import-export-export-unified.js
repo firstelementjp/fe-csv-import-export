@@ -17,6 +17,15 @@ const FeCsvImportExportExportUnified = {
 		if (!FeCsvImportExportExportUnifiedModulesReady) {
 			return;
 		}
+		if (
+			window.FeCsvImportExportCore &&
+			window.FeCsvImportExportCore.initFormStatePersistence
+		) {
+			window.FeCsvImportExportCore.initFormStatePersistence(
+				'#fe-csv-import-export-ajax-export-form',
+				'feCsvImportExportExportFormState'
+			);
+		}
 		this.bindEvents();
 	},
 

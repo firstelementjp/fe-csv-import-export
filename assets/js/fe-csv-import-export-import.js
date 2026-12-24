@@ -6,36 +6,50 @@
  */
 
 /**
- * Restore and persist the Update Existing checkbox state with localStorage.
+ * Restore and persist the import form state with localStorage.
  *
- * The checkbox defaults to checked on first use because most imports are
- * round-trip edits of exported posts; afterwards the last choice is restored.
+ * The last touched state of user-editable fields (post type, Update Existing,
+ * taxonomy format, ...) is restored on load. The Dry Run checkbox is
+ * deliberately excluded so every import starts as a real import unless the
+ * user explicitly opts in again.
+ *
+ * Update Existing defaults to checked on first use because most imports are
+ * round-trip edits of exported posts; the legacy single-key storage is
+ * migrated into the shared form state key.
  */
 function initUpdateExistingPersistence() {
-	const checkbox = document.querySelector(
-		'input[name="fe_csv_import_export_import_update_existing"]'
-	);
-	if (!checkbox || checkbox.dataset.feCsvImportExportPersistInit === 'true') {
+	if (
+		!window.FeCsvImportExportCore ||
+		!window.FeCsvImportExportCore.initFormStatePersistence
+	) {
 		return;
 	}
-	checkbox.dataset.feCsvImportExportPersistInit = 'true';
 
-	const storageKey = 'feCsvImportExportUpdateExisting';
-	let saved = null;
+	const storageKey = 'feCsvImportExportImportFormState';
+	const legacyKey = 'feCsvImportExportUpdateExisting';
+
 	try {
-		saved = window.localStorage.getItem(storageKey);
-	} catch (e) {
-		// localStorage may be unavailable; fall back to the checked default.
-	}
-	checkbox.checked = saved === null ? true : saved === '1';
-
-	checkbox.addEventListener('change', () => {
-		try {
-			window.localStorage.setItem(storageKey, checkbox.checked ? '1' : '0');
-		} catch (e) {
-			// Persistence is best effort; ignore storage failures.
+		if (window.localStorage.getItem(storageKey) === null) {
+			const legacy = window.localStorage.getItem(legacyKey);
+			if (legacy !== null) {
+				window.localStorage.setItem(
+					storageKey,
+					JSON.stringify({
+						fe_csv_import_export_import_update_existing: legacy,
+					})
+				);
+			}
 		}
-	});
+		window.localStorage.removeItem(legacyKey);
+	} catch (e) {
+		// localStorage may be unavailable; migration is best effort.
+	}
+
+	window.FeCsvImportExportCore.initFormStatePersistence(
+		'#fe-csv-import-export-ajax-import-form',
+		storageKey,
+		[ 'fe_csv_import_export_import_dry_run' ]
+	);
 }
 
 /**
