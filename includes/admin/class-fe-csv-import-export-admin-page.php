@@ -493,6 +493,21 @@ class FE_CSV_Import_Export_Admin_Page {
 		$current_locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
 		$is_japanese    = is_string( $current_locale ) && 0 === strpos( strtolower( $current_locale ), 'ja' );
 
+		// FE Search AI plan pricing differs by currency: JPY for Japanese locales, USD otherwise.
+		if ( $is_japanese ) {
+			$fesai_plans = [
+				__( 'Free: Free of charge', 'fe-csv-import-export' ),
+				__( 'Single (1 site): ¥9,800 (excl. tax) / year', 'fe-csv-import-export' ),
+				__( 'Pro (5 sites): ¥17,800 (excl. tax) / year', 'fe-csv-import-export' ),
+			];
+		} else {
+			$fesai_plans = [
+				__( 'Free: Free of charge', 'fe-csv-import-export' ),
+				__( 'Single (1 site): $69 (excl. tax) / year', 'fe-csv-import-export' ),
+				__( 'Pro (5 sites): $119 (excl. tax) / year', 'fe-csv-import-export' ),
+			];
+		}
+
 		$products = [
 			[
 				'name'      => 'FE Search AI',
@@ -506,11 +521,7 @@ class FE_CSV_Import_Export_Admin_Page {
 					__( 'Guide visitors to the right information even from vague questions', 'fe-csv-import-export' ),
 					__( 'Combine filtering search and AI search to strengthen user flow', 'fe-csv-import-export' ),
 				],
-				'plans'     => [
-					__( 'Free: Free of charge', 'fe-csv-import-export' ),
-					__( 'Single (1 site): ¥9,800 (excl. tax) / year', 'fe-csv-import-export' ),
-					__( 'Pro (5 sites): ¥17,800 (excl. tax) / year', 'fe-csv-import-export' ),
-				],
+				'plans'     => $fesai_plans,
 				'note'      => __( 'Requires an API key from an AI provider (BYOK). API usage fees apply separately.', 'fe-csv-import-export' ),
 				'url'       => $is_japanese
 					? 'https://www.firstelement.co.jp/products/fe-search-ai-plugin/'
