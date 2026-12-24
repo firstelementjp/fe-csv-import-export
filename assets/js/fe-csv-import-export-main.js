@@ -144,6 +144,36 @@ document.addEventListener('DOMContentLoaded', function () {
 					window.FeCsvImportExportLicense.initLicense();
 				}
 
+				// Reset saved form state button (Advanced Settings tab)
+				const resetFormStateButton = document.getElementById(
+					'fe-csv-import-export-reset-form-state'
+				);
+				if (
+					resetFormStateButton &&
+					resetFormStateButton.dataset.feCsvImportExportBound !== 'true'
+				) {
+					resetFormStateButton.dataset.feCsvImportExportBound = 'true';
+					resetFormStateButton.addEventListener('click', function () {
+						const confirmMessage =
+							(window.feCsvImportExport &&
+								window.feCsvImportExport.messages &&
+								window.feCsvImportExport.messages.resetFormStateConfirm) ||
+							'Reset the saved export/import form settings to their defaults? The page will reload.';
+						if (!window.confirm(confirmMessage)) {
+							return;
+						}
+						try {
+							window.localStorage.removeItem('feCsvImportExportExportFormState');
+							window.localStorage.removeItem('feCsvImportExportImportFormState');
+							// Legacy key kept for cleanliness in case migration never ran.
+							window.localStorage.removeItem('feCsvImportExportUpdateExisting');
+						} catch (e) {
+							// localStorage may be unavailable; reset is best effort.
+						}
+						window.location.reload();
+					});
+				}
+
 				const taxonomyHierarchyCheckbox = document.getElementById(
 					'fe_csv_import_export_taxonomy_hierarchical'
 				);

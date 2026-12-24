@@ -166,6 +166,14 @@ class FE_CSV_Import_Export_Admin_Settings {
 			'fe_csv_import_export_advanced_section'
 		);
 
+		add_settings_field(
+			'fe_csv_import_export_advanced_reset_form_state',
+			'',
+			[ $this, 'reset_form_state_field_html' ],
+			'fe-csv-import-export',
+			'fe_csv_import_export_advanced_section'
+		);
+
 		// License section.
 		add_settings_section(
 			'fe_csv_import_export_license_section',
@@ -508,6 +516,31 @@ class FE_CSV_Import_Export_Admin_Settings {
 					<?php esc_html_e( 'Remove all plugin data when uninstalling', 'fe-csv-import-export' ); ?>
 				</label>
 				<p class="description"><?php esc_html_e( 'If checked, all plugin settings, transients, and custom database tables will be removed when the plugin is uninstalled. Uncheck to preserve data for future reinstallation.', 'fe-csv-import-export' ); ?></p>
+			</dd>
+		</dl>
+		<?php
+	}
+
+	/**
+	 * Reset saved form state field callback
+	 *
+	 * Renders a button that clears the export/import form values persisted
+	 * in browser localStorage and restores the default settings.
+	 *
+	 * @since 1.2.0
+	 * @return void
+	 */
+	public function reset_form_state_field_html() {
+		?>
+		<dl>
+			<dt>
+			<?php esc_html_e( 'Saved Form Settings', 'fe-csv-import-export' ); ?>
+			</dt>
+			<dd>
+				<button type="button" class="button button-small" id="fe-csv-import-export-reset-form-state">
+					<?php esc_html_e( 'Reset to Default Settings', 'fe-csv-import-export' ); ?>
+				</button>
+				<p class="description"><?php esc_html_e( 'The export and import forms remember the last used settings in your browser. Click to clear the saved settings and restore the defaults.', 'fe-csv-import-export' ); ?></p>
 			</dd>
 		</dl>
 		<?php
