@@ -67,56 +67,56 @@ FE CSV Import & Export provides:
 
 ## 💻 Local Development
 
+Clone the repository into the `wp-content/plugins/` directory of your local WordPress site. The PHPUnit bootstrap detects the WordPress installation relative to the plugin location.
+
 ```bash
+cd /path/to/wordpress/wp-content/plugins
 git clone https://github.com/firstelementjp/fe-csv-import-export.git
 cd fe-csv-import-export
 composer install
-npm install
+npm ci
 ```
 
-After installing dependencies, place the plugin in your local WordPress environment and activate it from the admin dashboard.
+Activate the plugin from the WordPress admin dashboard. The plugin falls back to the unminified source files when minified assets are absent, so it works without a build; run `npm run build` after changing files under `assets/`.
 
 ## 🧪 Testing
 
-PHPUnit for FE CSV Import & Export is designed to run in a local WordPress environment.
+PHPUnit tests are WordPress integration tests. They expect the plugin checkout to be located at `wp-content/plugins/fe-csv-import-export` and create `wptests_` tables in the configured database. Use a disposable local development site.
 
 ### PHPUnit setup for Local by Flywheel
 
-1. Copy `wp-tests-config.php.example` to `wp-tests-config.php`
-2. If you use `direnv`, copy or create a `.envrc` file for `fe-csv-import-export`
-3. Set `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, and `MYSQL_UNIX_PORT` for your Local site
-4. Approve the environment with `direnv allow`
-5. Run `composer install`
+1. Start the site in Local.
+2. Install Composer dependencies if you have not already:
 
-Example setup command:
+   ```bash
+   composer install
+   ```
 
-```bash
-cp wp-tests-config.php.example wp-tests-config.php
-```
+3. Copy the test configuration template:
 
-Example environment values:
+   ```bash
+   cp wp-tests-config.php.example wp-tests-config.php
+   ```
 
-```bash
-export DB_HOST=localhost
-export DB_NAME=local
-export DB_USER=root
-export DB_PASSWORD=root
-export MYSQL_UNIX_PORT="/Users/your-name/Library/Application Support/Local/run/xxxxxxx/mysql/mysqld.sock"
-```
+4. Configure the database connection for the test process. Local's default database name, user, and password are `local`, `root`, and `root`; usually only `DB_HOST` needs to include the MySQL socket path shown in Local's **Database** tab:
 
-Verify the MySQL socket path from the **Database** tab in Local before running tests.
+   ```bash
+   export DB_HOST="localhost:/Users/your-name/Library/Application Support/Local/run/xxxxxxx/mysql/mysqld.sock"
+   export DB_NAME=local
+   export DB_USER=root
+   export DB_PASSWORD=root
+   ```
 
-Run PHPUnit from the plugin root:
+   You can export these variables in the current shell, add them to a gitignored `.envrc` when using `direnv`, or edit the defaults in `wp-tests-config.php` directly. If you use `direnv`, copy `.envrc.example` to `.envrc`, adjust the database values, and run `direnv allow`.
 
-```bash
-cd wp-content/plugins/fe-csv-import-export
-```
+5. Run the test suite from the plugin root:
 
-Run all tests:
+   ```bash
+   composer test
+   ```
 
-```bash
-composer test
-```
+> [!NOTE]
+> `wp-tests-config.php` also supports the `MYSQL_UNIX_PORT` variable for setting the mysqli socket instead of embedding the socket path in `DB_HOST`.
 
 The equivalent direct PHPUnit command is:
 
@@ -124,30 +124,28 @@ The equivalent direct PHPUnit command is:
 ./vendor/bin/phpunit
 ```
 
-Run coverage
+Run coverage:
 
 ```bash
 composer run test-coverage
 ```
 
-Run specific test suites
+Coverage reports are generated in `tests/coverage/`.
+
+Run specific test suites:
 
 ```bash
 composer run test-unit
 composer run test-integration
-composer run test-standalone
 ```
 
-Coverage reports are generated in:
+> [!NOTE]
+> The `test-integration` suite currently has no tests (`tests/Integration/` is empty) and is a placeholder for future integration tests.
 
-```
-tests/coverage/
-```
-
-If the test database connection fails in Local, confirm that `MYSQL_UNIX_PORT` is loaded in the current shell:
+If the test database connection fails in Local, confirm that the database variables are loaded in the current shell:
 
 ```bash
-printenv | grep MYSQL_UNIX_PORT
+printenv | grep '^DB_'
 ```
 
 If `.envrc` was updated, reload it before running PHPUnit:
@@ -155,7 +153,7 @@ If `.envrc` was updated, reload it before running PHPUnit:
 ```bash
 direnv allow
 direnv reload
-composer test-unit
+composer test
 ```
 
 ## 🛠️ Development Commands
@@ -170,8 +168,8 @@ composer phpcbf            # Fix coding standards automatically
 npm run build              # Build/minify frontend assets
 npm run lint:js            # Check JavaScript coding standards
 npm run lint:js:fix        # Fix JavaScript coding standards
-npm run dev                # Development build with source maps
-npm run watch:all          # Watch for changes and rebuild automatically
+npm run dev                # Watch mode: rebuild JavaScript and CSS on change (alias for watch:all)
+npm run format             # Format files with Prettier
 
 # Release
 ./test-release.sh          # Create a release ZIP locally
