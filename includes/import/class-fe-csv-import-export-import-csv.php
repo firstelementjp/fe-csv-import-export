@@ -135,7 +135,8 @@ class FE_CSV_Import_Export_Import_Csv {
 	 * @return array<int, string>
 	 */
 	public function read_and_normalize_headers( array &$lines, string $delimiter ): array {
-		$headers = str_getcsv( (string) array_shift( $lines ), $delimiter, '"', '' );
+		$line    = (string) preg_replace( '/^\xEF\xBB\xBF/', '', (string) array_shift( $lines ) );
+		$headers = str_getcsv( $line, $delimiter, '"', '' );
 		// Normalize headers - remove BOM and control characters.
 		$headers = array_map(
 			function ( $header ): string {

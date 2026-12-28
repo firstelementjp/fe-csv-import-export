@@ -82,6 +82,9 @@ class FE_CSV_Import_Export_Import_Csv_Parser {
 				return null;
 			}
 
+			// Strip the UTF-8 BOM before parsing so the first quote opens a field.
+			$first_line = (string) preg_replace( '/^\xEF\xBB\xBF/', '', $first_line );
+
 			// Detect CSV delimiter from first line.
 			$delimiter = $this->get_csv_util()->detect_csv_delimiter( [ $first_line ] );
 
