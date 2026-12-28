@@ -106,14 +106,7 @@ async function wpPost(action, data) {
  *
  * @type {string[]}
  */
-const FE_CSV_FORM_STATE_SKIP_TYPES = [
-	'file',
-	'hidden',
-	'submit',
-	'button',
-	'reset',
-	'image',
-];
+const FE_CSV_FORM_STATE_SKIP_TYPES = ['file', 'hidden', 'submit', 'button', 'reset', 'image'];
 
 /**
  * Collect the current state of persistable fields inside a form.
@@ -199,10 +192,11 @@ function initFormStatePersistence(formSelector, storageKey, excludeNames = []) {
 		} else if (field.tagName === 'SELECT') {
 			// Only restore values that still exist as options.
 			const escaped =
-				typeof CSS !== 'undefined' && CSS.escape
-					? CSS.escape(saved[name])
-					: saved[name];
-			if (saved[name] !== '' && form.querySelector(`select[name="${name}"] option[value="${escaped}"]`)) {
+				typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(saved[name]) : saved[name];
+			if (
+				saved[name] !== '' &&
+				form.querySelector(`select[name="${name}"] option[value="${escaped}"]`)
+			) {
 				field.value = saved[name];
 			}
 		} else {

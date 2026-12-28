@@ -95,7 +95,6 @@ function initLicense() {
 			location.reload();
 		} catch (error) {
 			console.error('License error:', error);
-			// eslint-disable-next-line no-alert
 			alert(
 				error.message ||
 					FeCsvImportExportCore.__(

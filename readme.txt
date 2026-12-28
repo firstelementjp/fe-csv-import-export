@@ -4,7 +4,7 @@ Tags: csv, import, export, custom post types, custom fields
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -179,6 +179,13 @@ No. The free version works on its own. The Pro version adds type-aware ACF integ
 4. License management and Pro feature overview
 
 == Changelog ==
+
+= 1.2.0 =
+
+* **Fixed UTF-8 BOM handling for quoted CSV headers** - BOM-prefixed files with quoted headers now recognize the required ID column correctly across comma, semicolon, and tab delimiters.
+* **Export/import forms remember last used settings** - Settings are restored in the browser, and Advanced Settings includes a reset button. Dry Run is intentionally not remembered.
+* **Update Existing is enabled by default** - The choice is remembered with the import form settings; uncheck it when importing only new posts.
+* **Added an Info tab and UI refinements** - Administrators can view related product information, and active tabs are easier to identify.
 
 = 1.1.3 =
 

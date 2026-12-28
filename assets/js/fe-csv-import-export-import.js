@@ -18,10 +18,7 @@
  * migrated into the shared form state key.
  */
 function initUpdateExistingPersistence() {
-	if (
-		!window.FeCsvImportExportCore ||
-		!window.FeCsvImportExportCore.initFormStatePersistence
-	) {
+	if (!window.FeCsvImportExportCore || !window.FeCsvImportExportCore.initFormStatePersistence) {
 		return;
 	}
 
@@ -48,7 +45,7 @@ function initUpdateExistingPersistence() {
 	window.FeCsvImportExportCore.initFormStatePersistence(
 		'#fe-csv-import-export-ajax-import-form',
 		storageKey,
-		[ 'fe_csv_import_export_import_dry_run' ]
+		['fe_csv_import_export_import_dry_run']
 	);
 }
 

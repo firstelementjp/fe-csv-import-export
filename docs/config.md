@@ -12,6 +12,7 @@ This page describes the current behavior of FE CSV Import & Export as implemente
 - Leave the `ID` column empty to create new posts from the CSV file.
 - Delimiters (comma, semicolon, or tab) are auto-detected.
 - The CSV enclosure is the standard double quote format.
+- UTF-8 files may start with a BOM, including files whose header row is enclosed in quotes.
 
 ### Supported Header Types
 
@@ -82,6 +83,8 @@ During import and export, the admin UI provides:
 - Real-time progress updates
 - Processing details while a job is running
 - During import, displays a summary of processed posts categorized as new, updated, or errors
+- Export and import forms restore the last used settings in the browser; administrators can reset them from **Advanced Settings**
+- Administrators can open the **Info** tab for related product and Pro version information
 
 ## License and Pro Integration
 
