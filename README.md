@@ -1,7 +1,10 @@
 # FE CSV Import & Export
 
+**English** | [日本語](README.ja.md)
+
 ![FE CSV Import & Export Banner](https://firstelementjp.github.io/fe-csv-import-export/assets/images/img-sns-banner-80.jpg)
 
+[![WordPress.org Plugin](https://img.shields.io/badge/WordPress.org-Plugin-21759B?logo=wordpress&logoColor=white)](https://wordpress.org/plugins/fe-csv-import-export/)
 [![Version](https://img.shields.io/badge/version-1.2.0-green.svg)](https://github.com/firstelementjp/fe-csv-import-export/releases)
 [![License](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress](https://img.shields.io/badge/WordPress-6.6%2B-blue.svg)](https://wordpress.org/)
@@ -29,14 +32,29 @@ FE CSV Import & Export provides:
 - Real-time progress logging
 - Hook-based extensibility for developers
 
+![Admin screen](docs/assets/images/fecsv-admin-01.png)
+
+## ⭐ Pro Version
+
+A commercial add-on, [FE CSV Import & Export Pro](https://www.firstelement.co.jp/en/products/fe-csv-import-export-plugin/), extends this plugin with advanced features:
+
+- **Advanced Custom Fields (ACF) support** — import/export ACF field values with `acf_` prefixed columns, covering all core field types
+- **Direct SQL export** — a high-performance export method for very large datasets
+- **Scheduled jobs** — run imports/exports once at a future time via WP-Cron or an external trigger
+- **Dry Run diff CSV download** — download the complete per-row field diff from the Dry Run preview
+- **UpdraftPlus integration** — automatic database backup before import operations
+- **Security features** — execution passwords, re-authentication, and authenticator app (TOTP) step-up authentication
+
+See the [Pro version documentation](https://firstelementjp.github.io/fe-csv-import-export/#/pro) for details.
+
 ## ⚡ Quick Links
 
 - **Documentation**: https://firstelementjp.github.io/fe-csv-import-export/
-- **Installation Guide**: https://firstelementjp.github.io/fe-csv-import-export/#/installation
-- **Getting Started**: https://firstelementjp.github.io/fe-csv-import-export/#/getting-started
-- **Configuration**: https://firstelementjp.github.io/fe-csv-import-export/#/configuration
-- **Examples**: https://firstelementjp.github.io/fe-csv-import-export/#/examples
-- **Troubleshooting**: https://firstelementjp.github.io/fe-csv-import-export/#/troubleshooting
+- **Installation Guide**: https://firstelementjp.github.io/fe-csv-import-export/#/install
+- **Getting Started**: https://firstelementjp.github.io/fe-csv-import-export/#/start
+- **Configuration**: https://firstelementjp.github.io/fe-csv-import-export/#/config
+- **Examples**: https://firstelementjp.github.io/fe-csv-import-export/#/example
+- **Troubleshooting**: https://firstelementjp.github.io/fe-csv-import-export/#/help
 - **Releases**: https://github.com/firstelementjp/fe-csv-import-export/releases
 - **Issues**: https://github.com/firstelementjp/fe-csv-import-export/issues
 
@@ -48,19 +66,20 @@ FE CSV Import & Export provides:
 
 ## 🚀 Installation
 
-### From WordPress Admin
+### From the WordPress Plugin Directory (Recommended)
 
-1. Download the latest release ZIP from the [Releases page](https://github.com/firstelementjp/fe-csv-import-export/releases)
-2. Go to **Plugins → Add New → Upload Plugin**
-3. Select the ZIP file and upload it
-4. Activate the plugin
+The plugin is available in the [official WordPress plugin directory](https://wordpress.org/plugins/fe-csv-import-export/):
+
+1. Go to **Plugins → Add New** in your WordPress admin
+2. Search for **FE CSV Import & Export**
+3. Click **Install Now**, then **Activate**
 
 ### Manual Installation
 
 1. Download the latest release ZIP from the [Releases page](https://github.com/firstelementjp/fe-csv-import-export/releases)
-2. Extract the ZIP file
-3. Upload the `fe-csv-import-export/` directory to `/wp-content/plugins/`
-4. Activate the plugin from the WordPress admin screen
+2. Go to **Plugins → Add New → Upload Plugin** in your WordPress admin
+3. Select the ZIP file and upload it
+4. Activate the plugin
 
 > [!IMPORTANT]
 > Use the release ZIP file for installation, not **Source code (zip)**.
@@ -192,6 +211,7 @@ For detailed implementation notes, see:
 - [Developer documentation](https://firstelementjp.github.io/fe-csv-import-export/#/developer)
 - [Architecture overview](https://firstelementjp.github.io/fe-csv-import-export/#/architecture)
 - [Hooks documentation](https://firstelementjp.github.io/fe-csv-import-export/#/hooks)
+- [DeepWiki](https://deepwiki.com/firstelementjp/fe-csv-import-export) — AI-powered interactive documentation for this codebase
 
 ## 🤝 Contributing
 
