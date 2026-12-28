@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: FE CSV Import & Export 1.1.2\n"
+"Project-Id-Version: FE CSV Import & Export 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fe-csv-import-export\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-19T01:48:00+00:00\n"
+"POT-Creation-Date: 2026-12-24T06:49:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: fe-csv-import-export\n"
@@ -72,9 +72,9 @@ msgid "High-Speed Import"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:346
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:392
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:393
 #: includes/admin/class-fe-csv-import-export-admin-page.php:120
-#: includes/admin/class-fe-csv-import-export-admin-page.php:336
+#: includes/admin/class-fe-csv-import-export-admin-page.php:343
 msgid "Import"
 msgstr ""
 
@@ -87,342 +87,346 @@ msgid "Import Failed"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:350
-msgid "Export CSV"
+msgid "Reset the saved export/import form settings to their defaults? The page will reload."
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:351
-msgid "Start Export"
+msgid "Export CSV"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:352
-msgid "Import CSV"
+msgid "Start Export"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:353
-msgid "Start Import"
+msgid "Import CSV"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:354
-msgid "Exporting..."
+msgid "Start Import"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:355
-msgid "Importing..."
+msgid "Exporting..."
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:356
-#: includes/admin/class-fe-csv-import-export-admin-page.php:253
-msgid "Ready to start export..."
+msgid "Importing..."
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:357
-#: includes/admin/class-fe-csv-import-export-admin-page.php:362
-#: includes/admin/class-fe-csv-import-export-admin-page.php:367
-#: includes/admin/class-fe-csv-import-export-admin-page.php:372
-msgid "Ready to start import..."
+#: includes/admin/class-fe-csv-import-export-admin-page.php:260
+msgid "Ready to start export..."
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:358
-msgid "Import Complete!"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:369
+#: includes/admin/class-fe-csv-import-export-admin-page.php:374
+#: includes/admin/class-fe-csv-import-export-admin-page.php:379
+msgid "Ready to start import..."
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:359
-msgid "Import completed successfully!"
+msgid "Import Complete!"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:360
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:419
-msgid "An error occurred. Please try again."
+msgid "Import completed successfully!"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:361
-msgid "Operation completed successfully!"
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:420
+msgid "An error occurred. Please try again."
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:362
-msgid "Export cancelled"
+msgid "Operation completed successfully!"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:363
-msgid "Export failed"
+msgid "Export cancelled"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-assets.php:364
-#: includes/admin/class-fe-csv-import-export-admin-page.php:298
+msgid "Export failed"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:365
+#: includes/admin/class-fe-csv-import-export-admin-page.php:305
 #: includes/admin/class-fe-csv-import-export-admin-settings.php:108
 msgid "Import Settings"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:365
-#: includes/admin/class-fe-csv-import-export-admin-page.php:309
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:366
+#: includes/admin/class-fe-csv-import-export-admin-page.php:316
 msgid "Drop CSV file here or click to browse"
 msgstr ""
 
 #. translators: %s: Maximum file size (e.g., 10MB).
 #. translators: %s: File size (e.g., 10MB)
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:367
-#: includes/admin/class-fe-csv-import-export-admin-page.php:315
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:368
+#: includes/admin/class-fe-csv-import-export-admin-page.php:322
 #, php-format
 msgid "Maximum file size: %s"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:368
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:369
 msgid "Custom"
 msgstr ""
 
 #. translators: %1$s: Hook name, %2$s: Documentation link text.
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:370
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:371
 #, php-format
 msgid "Use the %1$s hook to specify custom export items and order. See %2$s for details."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:371
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:372
 msgid "documentation"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:372
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:373
 msgid "Starting import process..."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:373
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:374
 msgid "File:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:374
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:375
 msgid "File Size:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:375
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:401
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:376
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:402
 msgid "Post Type:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:376
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:377
 msgid "Update Existing:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:377
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:378
 msgid "Chunk processing start position (row):"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:378
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:406
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:379
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:407
 msgid "Processed"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:379
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:380
 msgid "rows"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:380
-#: includes/admin/class-fe-csv-import-export-admin-page.php:354
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:381
+#: includes/admin/class-fe-csv-import-export-admin-page.php:361
 msgid "Created:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:381
-#: includes/admin/class-fe-csv-import-export-admin-page.php:355
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:382
+#: includes/admin/class-fe-csv-import-export-admin-page.php:362
 msgid "Updated:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:382
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:390
-#: includes/admin/class-fe-csv-import-export-admin-page.php:356
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:383
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:391
+#: includes/admin/class-fe-csv-import-export-admin-page.php:363
 msgid "Errors:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:383
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:384
 msgid "Sync Progress"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:384
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:385
 msgid "Import cancelled by user"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:385
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:386
 msgid "Import error:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:386
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:387
 msgid "Test import without creating posts or modifying data."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:387
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:388
 msgid "Test completed!"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:388
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:389
 msgid "Created posts:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:389
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:390
 msgid "Updated posts:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:391
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:526
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:392
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:559
 msgid "Dry Run"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:393
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:394
 msgid "New"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:394
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:395
 msgid "Update"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:395
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:396
 msgid "Error"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:396
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:397
 msgid "No file selected"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:397
-#: includes/admin/class-fe-csv-import-export-admin-page.php:326
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:398
+#: includes/admin/class-fe-csv-import-export-admin-page.php:333
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:398
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:273
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:399
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:281
 msgid "Basic Fields"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:399
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:277
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:400
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:285
 msgid "All Fields"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:400
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:401
 msgid "Starting export process..."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:402
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:403
 msgid "Export Content:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:403
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:404
 msgid "Include Private Meta:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:404
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:405
 msgid "Export Limit:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:405
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:406
 msgid "Export cancelled by user"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:407
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:408
 msgid "Export error:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:408
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:409
 msgid "Export completed successfully!"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:409
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:410
 msgid "Download ready:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:410
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:411
 msgid "Batch export started"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:411
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:412
 msgid "Exported"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:412
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:413
 #: includes/admin/class-fe-csv-import-export-admin-page.php:117
-#: includes/admin/class-fe-csv-import-export-admin-page.php:233
+#: includes/admin/class-fe-csv-import-export-admin-page.php:240
 msgid "Export"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:413
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:414
 msgid "Starting export process (SQL)..."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:414
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:415
 msgid "s"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:415
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:416
 msgid "Row"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:416
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:417
 msgid "Yes"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:417
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:418
 msgid "No"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:418
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:419
 msgid "No limit"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:420
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:421
 msgid "Imported"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:421
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:422
 msgid "Errors"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:422
-#: includes/admin/class-fe-csv-import-export-admin-page.php:377
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:423
+#: includes/admin/class-fe-csv-import-export-admin-page.php:384
 msgid "Run a Dry Run to preview field changes."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:423
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:424
 msgid "Diff summary"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:424
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:425
 msgid "Rows with changes"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:425
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:426
 msgid "Rows without changes"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:426
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:427
 msgid "New rows"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:427
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:428
 msgid "Field changes"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:428
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:429
 msgid "No changes"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:429
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:430
 msgid "(new)"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:430
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:431
 msgid "(cleared)"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:431
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:432
 msgid "more rows"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:432
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:433
 msgid "No diff data."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:433
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:583
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:434
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:616
 msgid "Show"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-assets.php:434
+#: includes/admin/class-fe-csv-import-export-admin-assets.php:435
 msgid "Hide"
 msgstr ""
 
@@ -440,364 +444,513 @@ msgstr ""
 msgid "License"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:213
+#: includes/admin/class-fe-csv-import-export-admin-page.php:161
+msgid "Info"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:220
 #: includes/admin/class-fe-csv-import-export-admin-settings.php:52
 msgid "Export Settings"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:236
-#: includes/admin/class-fe-csv-import-export-admin-page.php:339
+#: includes/admin/class-fe-csv-import-export-admin-page.php:243
+#: includes/admin/class-fe-csv-import-export-admin-page.php:346
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:246
+#: includes/admin/class-fe-csv-import-export-admin-page.php:253
 msgid "Export Log"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:265
-#: includes/admin/class-fe-csv-import-export-admin-page.php:390
+#: includes/admin/class-fe-csv-import-export-admin-page.php:272
+#: includes/admin/class-fe-csv-import-export-admin-page.php:397
 msgid "rows processed"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:270
+#: includes/admin/class-fe-csv-import-export-admin-page.php:277
 msgid "Download CSV"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:349
+#: includes/admin/class-fe-csv-import-export-admin-page.php:356
 msgid "Import Log"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:357
+#: includes/admin/class-fe-csv-import-export-admin-page.php:364
 msgid "Diff:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:422
+#: includes/admin/class-fe-csv-import-export-admin-page.php:429
 msgid "Unlock more with FE CSV Import & Export Pro"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:423
+#: includes/admin/class-fe-csv-import-export-admin-page.php:430
 msgid "With a Pro license, you can:"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:426
+#: includes/admin/class-fe-csv-import-export-admin-page.php:433
 msgid "ACF Integration"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:428
-msgid "Import and export ACF data while preserving field formatting"
-msgstr ""
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:429
-msgid "Export taxonomy values as readable names and handle multi-value fields with pipe-separated values"
-msgstr ""
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:430
-msgid "Support major ACF field types including Taxonomy, User, File, Relationship, Repeater, and Flexible Content fields"
-msgstr ""
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:434
-msgid "Security"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:435
+msgid "Round-trip support for every core ACF field type: export, edit, and re-import your data"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-page.php:436
-msgid "When used with the backup plugin 'Updraft Plus', automatic SQL backup is executed during import and import begins after completion. If problems are discovered after import, you can immediately restore from backup."
+msgid "Composite and media fields (Repeater, Flexible Content, Gallery, and more) restore correctly from JSON or attachment IDs"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-page.php:437
-msgid "Shared execution-only password protection for import and export operations"
+msgid "Location-aware columns: ACF fields are offered only where their field group applies"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:438
-msgid "Require the logged-in user password at execution time"
-msgstr ""
-
-#: includes/admin/class-fe-csv-import-export-admin-page.php:439
-msgid "Access control for the tools page and execution permissions"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:441
+msgid "Performance & Advanced Export"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-page.php:443
-msgid "Support & Updates"
+msgid "Direct SQL export bypasses WordPress core functions for maximum performance on large datasets"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:445
-msgid "Dedicated customer support"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:444
+msgid "Download the complete Dry Run diff as CSV, covering every row beyond the 100-row preview limit"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:446
-msgid "Automatic updates from our update server"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:448
+msgid "Scheduled Jobs"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-page.php:450
+msgid "Schedule one-time imports and exports via WP-Cron or a secret trigger URL"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:451
+msgid "Email notification on completion or failure"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:455
+msgid "Security"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:457
+msgid "When used with the backup plugin 'Updraft Plus', automatic SQL backup is executed during import and import begins after completion. If problems are discovered after import, you can immediately restore from backup."
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:458
+msgid "Shared execution-only password protection for import and export operations"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:459
+msgid "Require the logged-in user password or an authenticator app (TOTP) code at execution time"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:460
+msgid "Access control for the tools page and execution permissions"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:464
+msgid "Support & Updates"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:466
+msgid "Dedicated customer support"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:467
+msgid "Automatic updates from our update server"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:471
 msgid "Upcoming Features"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:452
+#: includes/admin/class-fe-csv-import-export-admin-page.php:473
 msgid "Downloadable detailed export/import operation logs"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:453
+#: includes/admin/class-fe-csv-import-export-admin-page.php:474
 msgid "AI (LLM)-powered data checks"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:465
+#: includes/admin/class-fe-csv-import-export-admin-page.php:486
 msgid "View FE CSV Import & Export Pro Details"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:529
-msgid "Go to the instruction manual"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:513
+#: includes/admin/class-fe-csv-import-export-admin-page.php:519
+msgid "Free: Free of charge"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:530
-msgid "Documentation"
+#: includes/admin/class-fe-csv-import-export-admin-page.php:514
+msgid "Single (1 site): ¥9,800 (excl. tax) / year"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:515
+msgid "Pro (5 sites): ¥17,800 (excl. tax) / year"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:520
+msgid "Single (1 site): $69 (excl. tax) / year"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:521
+msgid "Pro (5 sites): $119 (excl. tax) / year"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:528
+msgid "AI Search & Chatbot"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:532
+msgid "An AI concierge plugin that lets GPT, Claude, Gemini and other AI providers reference your site content and chat with your visitors."
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-page.php:534
-msgid "Go to DeepWiki documentation"
+msgid "Add a ChatGPT-like AI assistant to your site"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-page.php:535
-msgid "DeepWiki"
+msgid "Guide visitors to the right information even from vague questions"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:536
+msgid "Combine filtering search and AI search to strengthen user flow"
 msgstr ""
 
 #: includes/admin/class-fe-csv-import-export-admin-page.php:539
+msgid "Requires an API key from an AI provider (BYOK). API usage fees apply separately."
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:546
+msgid "Advanced Filtering Search"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:550
+msgid "A filtering search plugin that builds advanced search forms narrowing down posts by taxonomy, custom fields, dates, and keywords - no coding required."
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:552
+msgid "Build advanced filtering search forms without coding"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:553
+msgid "Let visitors search by custom fields and taxonomies"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:554
+msgid "Power database-driven sites such as real estate, job boards, and directories"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:557
+msgid "One-time purchase (unlimited installations)"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:558
+msgid "Permanent updates and unlimited technical support included"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:560
+msgid "See the official product page for current pricing and details."
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:570
+msgid "Organize post data and custom fields efficiently via CSV so content is ready to be searched."
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:574
+msgid "Build filtering search forms that use the organized data as conditions, helping visitors reach the right content fast."
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:578
+msgid "Add a chatbot that lets visitors switch between filtering search and AI search (integration planned)."
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:586
+msgid "Related plugins for search and data operations"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:587
+msgid "Plugins that work with FE CSV Import & Export to streamline on-site search and content operations."
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:601
+msgid "Use cases"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:608
+msgid "Plans"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:617
+msgid "Learn more"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:626
+msgid "Integration scenario"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:627
+msgid "From data preparation to filtering search and AI search, you can build a continuous content utilization flow."
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:697
+msgid "Go to the instruction manual"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:698
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:702
+msgid "Go to DeepWiki documentation"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:703
+msgid "DeepWiki"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-page.php:707
 msgid "Go to GitHub repository"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:556
+#: includes/admin/class-fe-csv-import-export-admin-page.php:724
 msgid "Go to X"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:572
+#: includes/admin/class-fe-csv-import-export-admin-page.php:740
 msgid "Go to Facebook page"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-page.php:577
+#: includes/admin/class-fe-csv-import-export-admin-page.php:745
 msgid "Go to contact form"
 msgstr ""
 
 #. translators: 1: imported count, 2: updated count, 3: error count
-#: includes/admin/class-fe-csv-import-export-admin-page.php:633
+#: includes/admin/class-fe-csv-import-export-admin-page.php:801
 #, php-format
 msgid "Import finished. Created: %1$s, Updated: %2$s, Errors: %3$s"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:193
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:201
 msgid "Configure your CSV export settings below."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:202
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:210
 msgid "Configure advanced settings below."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:216
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:399
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:224
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:407
 msgid "Post Type"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:241
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:249
 msgid "Post Status"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:246
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:254
 msgid "Published posts only"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:250
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:258
 msgid "All statuses"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:268
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:276
 msgid "Export Content"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:281
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:289
 msgid "Hook-based customization is active. Export fields may be modified by code."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:299
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:307
 msgid "Taxonomies"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:304
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:312
 msgid "Include taxonomy columns"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:310
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:318
 msgid "Names (name)"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:314
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:322
 msgid "Term IDs (term_id)"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:318
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:326
 msgid "Display hierarchy"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:320
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:328
 msgid "Choose how taxonomy terms are exported: names for readability or term IDs for data integrity."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:338
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:346
 msgid "Custom Fields"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:343
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:351
 msgid "Include custom field columns"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:349
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:357
 msgid "Include private meta fields"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:368
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:376
 msgid "Export Limit"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:371
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:379
 msgid "No limit (0 = all)"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:372
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:380
 msgid "Maximum number of posts to export. Enter 0 for no limit."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:385
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:393
 msgid "Configure your CSV import settings below."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:424
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:432
 msgid "Update Existing"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:429
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:437
 msgid "Update existing posts if they match by ID"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:431
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:439
 msgid "If checked, existing posts will be updated. If unchecked, only new posts will be created."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:447
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:455
 msgid "Taxonomy Format"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:452
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:460
 msgid "Names"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:456
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:464
 msgid "Term IDs"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:458
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:466
 msgid "Select whether the term values in the CSV are names (text) or term IDs (numeric)."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:477
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:485
 msgid "Log Output"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:482
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:490
 msgid "Output logs during import and export"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:484
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:492
 msgid "If checked, detailed per-row logs will be generated and displayed during import and export. Disable for maximum speed."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:503
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:511
 msgid "Data Removal on Uninstall"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:508
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:516
 msgid "Remove all plugin data when uninstalling"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:510
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:518
 msgid "If checked, all plugin settings, transients, and custom database tables will be removed when the plugin is uninstalled. Uncheck to preserve data for future reinstallation."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:531
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:537
+msgid "Saved Form Settings"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:541
+msgid "Reset to Default Settings"
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:543
+msgid "The export and import forms remember the last used settings in your browser. Click to clear the saved settings and restore the defaults."
+msgstr ""
+
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:564
 msgid "Test import without creating posts"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:533
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:566
 msgid "Run a test import to preview changes without modifying your data. (Dry Run)"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:546
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:579
 msgid "Configure your license settings below."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:566
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:599
 msgid "Pro License Key"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:586
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:619
 msgid "Deactivate"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:588
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:621
 msgid "Activate"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:595
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:628
 msgid "The license is valid."
 msgstr ""
 
 #. translators: 1: expiration date, 2: remaining days
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:624
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:657
 #, php-format
 msgid "License expiration date: %1$s (remaining %2$s days)"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:637
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:670
 msgid "Unlimited"
 msgstr ""
 
 #. translators: 1: times activated, 2: max activations
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:640
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:673
 #, php-format
 msgid "Activation count: %1$s / %2$s"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:648
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:681
 msgid "Enter the license key you received at the time of purchase and press the \"Activate\" button."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:686
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:720
 msgid "Column Customization"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:689
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:721
 msgid "Hook-based customization is active. Export columns are modified by code (fe_csv_import_export_export_headers)."
 msgstr ""
 
 #. translators: %s: post type used for the preview
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:698
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:730
 #, php-format
 msgid "Exported columns (post type \"%s\"):"
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:707
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:739
 msgid "No columns will be exported. The filter removes every column."
 msgstr ""
 
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:712
-msgid "Warning:"
-msgstr ""
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:713
-msgid "The \"ID\" column is not included, so re-importing this CSV cannot update existing posts (they would be created as new posts)."
-msgstr ""
-
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:718
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:744
 msgid "Added columns:"
 msgstr ""
 
 #. translators: %d: number of additional columns not shown
-#: includes/admin/class-fe-csv-import-export-admin-settings.php:780
+#: includes/admin/class-fe-csv-import-export-admin-settings.php:805
 #, php-format
 msgid " (+%d more)"
 msgstr ""

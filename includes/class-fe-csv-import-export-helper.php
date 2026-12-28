@@ -165,7 +165,7 @@ class FE_CSV_Import_Export_Helper {
 			return $headers;
 		}
 
-		$first_line  = $lines[0];
+		$first_line  = (string) preg_replace( '/^\xEF\xBB\xBF/', '', (string) $lines[0] );
 		$header_data = str_getcsv( $first_line, $delimiter, '"', '' );
 
 		foreach ( $header_data as $header ) {

@@ -73,7 +73,6 @@ Thumbs.db export-ignore
 # Exclude test files
 tests/ export-ignore
 phpunit.xml export-ignore
-phpunit-standalone.xml export-ignore
 wp-tests-config.php.example export-ignore
 
 # Exclude development directories

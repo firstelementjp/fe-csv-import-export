@@ -6,9 +6,55 @@
  */
 
 /**
+ * Restore and persist the import form state with localStorage.
+ *
+ * The last touched state of user-editable fields (post type, Update Existing,
+ * taxonomy format, ...) is restored on load. The Dry Run checkbox is
+ * deliberately excluded so every import starts as a real import unless the
+ * user explicitly opts in again.
+ *
+ * Update Existing defaults to checked on first use because most imports are
+ * round-trip edits of exported posts; the legacy single-key storage is
+ * migrated into the shared form state key.
+ */
+function initUpdateExistingPersistence() {
+	if (!window.FeCsvImportExportCore || !window.FeCsvImportExportCore.initFormStatePersistence) {
+		return;
+	}
+
+	const storageKey = 'feCsvImportExportImportFormState';
+	const legacyKey = 'feCsvImportExportUpdateExisting';
+
+	try {
+		if (window.localStorage.getItem(storageKey) === null) {
+			const legacy = window.localStorage.getItem(legacyKey);
+			if (legacy !== null) {
+				window.localStorage.setItem(
+					storageKey,
+					JSON.stringify({
+						fe_csv_import_export_import_update_existing: legacy,
+					})
+				);
+			}
+		}
+		window.localStorage.removeItem(legacyKey);
+	} catch (e) {
+		// localStorage may be unavailable; migration is best effort.
+	}
+
+	window.FeCsvImportExportCore.initFormStatePersistence(
+		'#fe-csv-import-export-ajax-import-form',
+		storageKey,
+		['fe_csv_import_export_import_dry_run']
+	);
+}
+
+/**
  * Initialize file upload drag/drop interactions and button bindings.
  */
 function initFileUpload() {
+	initUpdateExistingPersistence();
+
 	const uploadArea = document.querySelector('#csv-file-upload');
 	const fileInput = document.querySelector('#ajax_csv_file');
 
@@ -1422,6 +1468,7 @@ function initializeLogTabs() {
 
 // Export for use in main script
 window.FeCsvImportExportImport = {
+	initUpdateExistingPersistence,
 	initFileUpload,
 	handleFileSelect,
 	handleAjaxImport,

@@ -51,7 +51,8 @@ Notes:
 - The `ID` column is required.
 - Use an empty `ID` value for new posts.
 - Use an existing post ID only when you intend to update a post.
-- Save the file as UTF-8 when possible.
+- Save the file as UTF-8 when possible. UTF-8 files with or without a BOM are supported.
+- **Update Existing** is enabled by default. Turn it off when you intentionally want to create only new posts.
 
 ### Import CSV Rules
 

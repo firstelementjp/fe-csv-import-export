@@ -1,5 +1,30 @@
 # 📋 Changelog
 
+## [1.2.0] - 2026-12-28
+
+### ✨ New Features
+
+- **Info tab for related products** - Administrators now have an Info tab introducing related First Element products and the Pro version. Pricing is shown in yen for Japanese locales and in USD for other locales.
+- **Remembered export/import form settings** - The export and import forms now restore the last used settings in the browser, reducing repetitive setup for recurring CSV work. The safety-sensitive Dry Run option is intentionally not remembered.
+- **Reset saved form settings** - Advanced Settings now includes a button that clears the remembered export/import form settings and restores the defaults.
+
+### 🐛 Bug Fixes
+
+- **UTF-8 BOM no longer breaks quoted CSV headers** - Files that start with a UTF-8 BOM before a quoted header row could fail with `Invalid CSV format: ID column is required` because the BOM was parsed as part of the first header field. The BOM is now stripped before header parsing for comma, semicolon, and tab-delimited CSVs. Thanks @trailwww-cell.
+
+### 🎨 UI Improvements
+
+- **Update Existing is enabled by default** - The import option now starts enabled because most CSV round-trips update exported posts, and the last used choice is remembered with the other form settings. Uncheck it when you intentionally want to create only new posts.
+- **Clearer active tab state** - Active settings tabs now have a colored top edge so the current tab is easier to identify.
+
+### 📚 Documentation and Maintenance
+
+- Expanded the ACF round-trip and Pro feature descriptions in the plugin readme and documentation.
+- Updated Japanese translations.
+- Updated contributor setup documentation and removed the obsolete standalone PHPUnit script.
+
+---
+
 ## [1.1.3] - 2026-12-19
 
 ### 🐛 Bug Fixes

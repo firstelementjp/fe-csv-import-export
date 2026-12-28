@@ -347,6 +347,7 @@ class FE_CSV_Import_Export_Admin_Assets {
 					'importCompleteText'    => esc_html__( 'Import Complete', 'fe-csv-import-export' ),
 					'importFailedText'      => esc_html__( 'Import Failed', 'fe-csv-import-export' ),
 					'messages'              => [
+						'resetFormStateConfirm'   => esc_html__( 'Reset the saved export/import form settings to their defaults? The page will reload.', 'fe-csv-import-export' ),
 						'exportCsv'               => esc_html__( 'Export CSV', 'fe-csv-import-export' ),
 						'startExport'             => esc_html__( 'Start Export', 'fe-csv-import-export' ),
 						'importCsv'               => esc_html__( 'Import CSV', 'fe-csv-import-export' ),
