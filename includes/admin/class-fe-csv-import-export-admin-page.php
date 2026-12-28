@@ -432,9 +432,23 @@ class FE_CSV_Import_Export_Admin_Page {
 							<li>
 								<h4><?php esc_html_e( 'ACF Integration', 'fe-csv-import-export' ); ?></h4>
 								<ul>
-									<li><?php esc_html_e( 'Import and export ACF data while preserving field formatting', 'fe-csv-import-export' ); ?></li>
-									<li><?php esc_html_e( 'Export taxonomy values as readable names and handle multi-value fields with pipe-separated values', 'fe-csv-import-export' ); ?></li>
-									<li><?php esc_html_e( 'Support major ACF field types including Taxonomy, User, File, Relationship, Repeater, and Flexible Content fields', 'fe-csv-import-export' ); ?></li>
+									<li><?php esc_html_e( 'Round-trip support for every core ACF field type: export, edit, and re-import your data', 'fe-csv-import-export' ); ?></li>
+									<li><?php esc_html_e( 'Composite and media fields (Repeater, Flexible Content, Gallery, and more) restore correctly from JSON or attachment IDs', 'fe-csv-import-export' ); ?></li>
+									<li><?php esc_html_e( 'Location-aware columns: ACF fields are offered only where their field group applies', 'fe-csv-import-export' ); ?></li>
+								</ul>
+							</li>
+							<li>
+								<h4><?php esc_html_e( 'Performance & Advanced Export', 'fe-csv-import-export' ); ?></h4>
+								<ul>
+									<li><?php esc_html_e( 'Direct SQL export bypasses WordPress core functions for maximum performance on large datasets', 'fe-csv-import-export' ); ?></li>
+									<li><?php esc_html_e( 'Download the complete Dry Run diff as CSV, covering every row beyond the 100-row preview limit', 'fe-csv-import-export' ); ?></li>
+								</ul>
+							</li>
+							<li>
+								<h4><?php esc_html_e( 'Scheduled Jobs', 'fe-csv-import-export' ); ?></h4>
+								<ul>
+									<li><?php esc_html_e( 'Schedule one-time imports and exports via WP-Cron or a secret trigger URL', 'fe-csv-import-export' ); ?></li>
+									<li><?php esc_html_e( 'Email notification on completion or failure', 'fe-csv-import-export' ); ?></li>
 								</ul>
 							</li>
 							<li>
@@ -442,7 +456,7 @@ class FE_CSV_Import_Export_Admin_Page {
 								<ul>
 									<li><?php esc_html_e( 'When used with the backup plugin \'Updraft Plus\', automatic SQL backup is executed during import and import begins after completion. If problems are discovered after import, you can immediately restore from backup.', 'fe-csv-import-export' ); ?></li>
 									<li><?php esc_html_e( 'Shared execution-only password protection for import and export operations', 'fe-csv-import-export' ); ?></li>
-									<li><?php esc_html_e( 'Require the logged-in user password at execution time', 'fe-csv-import-export' ); ?></li>
+									<li><?php esc_html_e( 'Require the logged-in user password or an authenticator app (TOTP) code at execution time', 'fe-csv-import-export' ); ?></li>
 									<li><?php esc_html_e( 'Access control for the tools page and execution permissions', 'fe-csv-import-export' ); ?></li>
 								</ul>
 							</li>
