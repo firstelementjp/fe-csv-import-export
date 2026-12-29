@@ -196,6 +196,7 @@ Use local time, not UTC.
 ## Related Files
 
 - `SKILL.md` — Past bug fixes and troubleshooting knowledge base
+- `ROADMAP.md` — Long-term plans, including the PSR-4/namespace migration plan (covers both Free and Pro)
 - `docs/` — User-facing documentation (Docsify)
 - `README.md` — Project overview and setup instructions
 - `phpcs.xml.dist` — PHP CodeSniffer configuration
